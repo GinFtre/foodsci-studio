@@ -1,0 +1,877 @@
+{
+  "schemaVersion": 1,
+  "project": "deacidification-pilot-twin-100L",
+  "edition": "dark-studio-showroom-v2",
+  "blenderVersion": "4.5.10 LTS",
+  "scriptPath": "scripts/blender/build_pilot_plant.py",
+  "scriptSha256": "3d40f5fec2f2b2bd6a86dc4787fd4943fee517dbe452fdf3089ebe6f801570d0",
+  "contractsSha256": {
+    "equipmentTree": "f760cee98582a0b629dc92ce9e4cea3937e9318d9be89d49b3324faa9324ad8a",
+    "ports": "40f6a7176acc7336022785781e6175cad1e5539d777fca13814a3918ac6e1ca9"
+  },
+  "outputs": {
+    "blend": "assets/source/reactor_pilot_100l.blend",
+    "blendBytes": 12235429,
+    "glb": "public/models/reactor_pilot_100l.glb",
+    "glbBytes": 1370732,
+    "glbSizeMB": 1.3072,
+    "dracoEnabled": true
+  },
+  "stats": {
+    "gltfNodeCount": 146,
+    "gltfMeshCount": 95,
+    "gltfMaterialCount": 22,
+    "totalTriangles": 179680
+  },
+  "kinematicChecks": {
+    "REACTOR_100L": {
+      "centerTurbineToHomogenizerClearanceM": 0.065,
+      "anchorToHomogenizerVerticalClearanceM": 0.08,
+      "homogenizerToInnerWallClearanceM": 0.265,
+      "anchorToInnerWallClearanceM": 0.2,
+      "homogenizerToBafflesClearanceM": 0.163,
+      "passed": true
+    }
+  },
+  "units": [
+    {
+      "equipmentId": "RAW_OIL_TANK",
+      "code": "V-101",
+      "rootNode": "UNIT_V101__RAW_OIL_TANK",
+      "expectedOriginThree": [
+        -9.5,
+        0.14,
+        0.2
+      ],
+      "measuredOriginThree": [
+        -9.5,
+        0.14,
+        0.2
+      ],
+      "bboxThree": {
+        "min": [
+          -10.276,
+          0.14,
+          -0.576
+        ],
+        "max": [
+          -8.724,
+          3.259,
+          1.092
+        ]
+      }
+    },
+    {
+      "equipmentId": "PREMIX_TANK",
+      "code": "V-102",
+      "rootNode": "UNIT_V102__PREMIX_TANK",
+      "expectedOriginThree": [
+        -7.2,
+        0.14,
+        0.2
+      ],
+      "measuredOriginThree": [
+        -7.2,
+        0.14,
+        0.2
+      ],
+      "bboxThree": {
+        "min": [
+          -7.882,
+          0.14,
+          -0.482
+        ],
+        "max": [
+          -6.518,
+          3.673,
+          0.882
+        ]
+      }
+    },
+    {
+      "equipmentId": "VACUUM_CONDENSER",
+      "code": "VC-101",
+      "rootNode": "UNIT_VC101__VACUUM_CONDENSER",
+      "expectedOriginThree": [
+        -3.1,
+        3.31,
+        -2.1
+      ],
+      "measuredOriginThree": [
+        -3.1,
+        3.31,
+        -2.1
+      ],
+      "bboxThree": {
+        "min": [
+          -4.718,
+          3.31,
+          -2.618
+        ],
+        "max": [
+          -1.25,
+          4.994,
+          -1.582
+        ]
+      }
+    },
+    {
+      "equipmentId": "REACTOR_100L",
+      "code": "R-201",
+      "rootNode": "UNIT_R201__REACTOR_100L",
+      "expectedOriginThree": [
+        -3.4,
+        0.14,
+        0.2
+      ],
+      "measuredOriginThree": [
+        -3.4,
+        0.14,
+        0.2
+      ],
+      "bboxThree": {
+        "min": [
+          -4.923,
+          0.14,
+          -1.226
+        ],
+        "max": [
+          -1.877,
+          4.7002,
+          1.502
+        ]
+      }
+    },
+    {
+      "equipmentId": "SETTLER_1",
+      "code": "S-301",
+      "rootNode": "UNIT_S301__SETTLER_1",
+      "expectedOriginThree": [
+        0.6,
+        0.14,
+        0.2
+      ],
+      "measuredOriginThree": [
+        0.6,
+        0.14,
+        0.2
+      ],
+      "bboxThree": {
+        "min": [
+          -0.198,
+          0.14,
+          -0.598
+        ],
+        "max": [
+          1.426,
+          3.556,
+          1.017
+        ]
+      }
+    },
+    {
+      "equipmentId": "SETTLER_2",
+      "code": "S-302",
+      "rootNode": "UNIT_S302__SETTLER_2",
+      "expectedOriginThree": [
+        3.8,
+        0.14,
+        0.2
+      ],
+      "measuredOriginThree": [
+        3.8,
+        0.14,
+        0.2
+      ],
+      "bboxThree": {
+        "min": [
+          3.002,
+          0.14,
+          -0.598
+        ],
+        "max": [
+          4.626,
+          3.326,
+          1.017
+        ]
+      }
+    },
+    {
+      "equipmentId": "RECOVERY_TANK",
+      "code": "V-401",
+      "rootNode": "UNIT_V401__RECOVERY_TANK",
+      "expectedOriginThree": [
+        6.8,
+        0.14,
+        0.2
+      ],
+      "measuredOriginThree": [
+        6.8,
+        0.14,
+        0.2
+      ],
+      "bboxThree": {
+        "min": [
+          6.138,
+          0.14,
+          -0.462
+        ],
+        "max": [
+          7.486,
+          3.8431,
+          0.862
+        ]
+      }
+    },
+    {
+      "equipmentId": "FINISHED_TANK",
+      "code": "V-501",
+      "rootNode": "UNIT_V501__FINISHED_TANK",
+      "expectedOriginThree": [
+        9.8,
+        0.14,
+        0.2
+      ],
+      "measuredOriginThree": [
+        9.8,
+        0.14,
+        0.2
+      ],
+      "bboxThree": {
+        "min": [
+          8.915,
+          0.14,
+          -0.685
+        ],
+        "max": [
+          10.854,
+          3.589,
+          1.085
+        ]
+      }
+    }
+  ],
+  "ports": [
+    {
+      "portId": "P-V101-OUT",
+      "nodeName": "PORT_P-V101-OUT",
+      "equipmentId": "RAW_OIL_TANK",
+      "expectedXyz": [
+        -9.5,
+        0.42,
+        0.2
+      ],
+      "measuredXyz": [
+        -9.5,
+        0.42,
+        0.2
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        0,
+        -1,
+        0
+      ],
+      "measuredNormal": [
+        0.0,
+        -1.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-V102-OUT",
+      "nodeName": "PORT_P-V102-OUT",
+      "equipmentId": "PREMIX_TANK",
+      "expectedXyz": [
+        -7.2,
+        0.48,
+        0.2
+      ],
+      "measuredXyz": [
+        -7.2,
+        0.48,
+        0.2
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        0,
+        -1,
+        0
+      ],
+      "measuredNormal": [
+        0.0,
+        -1.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-R201-FEED",
+      "nodeName": "PORT_P-R201-FEED",
+      "equipmentId": "REACTOR_100L",
+      "expectedXyz": [
+        -4.55,
+        3.05,
+        0.2
+      ],
+      "measuredXyz": [
+        -4.55,
+        3.05,
+        0.2
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        -1,
+        0,
+        0
+      ],
+      "measuredNormal": [
+        -1.0,
+        0.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-R201-VAC",
+      "nodeName": "PORT_P-R201-VAC",
+      "equipmentId": "REACTOR_100L",
+      "expectedXyz": [
+        -4.1,
+        3.3,
+        -0.35
+      ],
+      "measuredXyz": [
+        -4.1,
+        3.3,
+        -0.35
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        0,
+        1,
+        0
+      ],
+      "measuredNormal": [
+        0.0,
+        1.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-VC101-IN",
+      "nodeName": "PORT_P-VC101-IN",
+      "equipmentId": "VACUUM_CONDENSER",
+      "expectedXyz": [
+        -4.2,
+        4.95,
+        -2.1
+      ],
+      "measuredXyz": [
+        -4.2,
+        4.95,
+        -2.1
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        0,
+        1,
+        0
+      ],
+      "measuredNormal": [
+        0.0,
+        1.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-VC101-COND-OUT",
+      "nodeName": "PORT_P-VC101-COND-OUT",
+      "equipmentId": "VACUUM_CONDENSER",
+      "expectedXyz": [
+        -3.75,
+        4.45,
+        -2.1
+      ],
+      "measuredXyz": [
+        -3.75,
+        4.45,
+        -2.1
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        1,
+        0,
+        0
+      ],
+      "measuredNormal": [
+        1.0,
+        0.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-VC101-PUMP-IN",
+      "nodeName": "PORT_P-VC101-PUMP-IN",
+      "equipmentId": "VACUUM_CONDENSER",
+      "expectedXyz": [
+        -2.45,
+        4.45,
+        -2.1
+      ],
+      "measuredXyz": [
+        -2.45,
+        4.45,
+        -2.1
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        -1,
+        0,
+        0
+      ],
+      "measuredNormal": [
+        -1.0,
+        0.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-R201-PSV",
+      "nodeName": "PORT_P-R201-PSV",
+      "equipmentId": "REACTOR_100L",
+      "expectedXyz": [
+        -2.38,
+        3.56,
+        0.45
+      ],
+      "measuredXyz": [
+        -2.38,
+        3.56,
+        0.45
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        0,
+        1,
+        0
+      ],
+      "measuredNormal": [
+        0.0,
+        1.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-R201-DISCH",
+      "nodeName": "PORT_P-R201-DISCH",
+      "equipmentId": "REACTOR_100L",
+      "expectedXyz": [
+        -3.4,
+        0.56,
+        0.2
+      ],
+      "measuredXyz": [
+        -3.4,
+        0.56,
+        0.2
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        0,
+        -1,
+        0
+      ],
+      "measuredNormal": [
+        0.0,
+        -1.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-S301-IN",
+      "nodeName": "PORT_P-S301-IN",
+      "equipmentId": "SETTLER_1",
+      "expectedXyz": [
+        0.6,
+        3.32,
+        0.2
+      ],
+      "measuredXyz": [
+        0.6,
+        3.32,
+        0.2
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        0,
+        1,
+        0
+      ],
+      "measuredNormal": [
+        0.0,
+        1.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-S301-OFFSPEC-IN",
+      "nodeName": "PORT_P-S301-OFFSPEC-IN",
+      "equipmentId": "SETTLER_1",
+      "expectedXyz": [
+        0.2,
+        3.55,
+        0.2
+      ],
+      "measuredXyz": [
+        0.2,
+        3.55,
+        0.2
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        0,
+        1,
+        0
+      ],
+      "measuredNormal": [
+        0.0,
+        1.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-S301-OIL-OUT",
+      "nodeName": "PORT_P-S301-OIL-OUT",
+      "equipmentId": "SETTLER_1",
+      "expectedXyz": [
+        1.42,
+        1.55,
+        0.2
+      ],
+      "measuredXyz": [
+        1.42,
+        1.55,
+        0.2
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        1,
+        0,
+        0
+      ],
+      "measuredNormal": [
+        1.0,
+        0.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-S301-ENZ-OUT",
+      "nodeName": "PORT_P-S301-ENZ-OUT",
+      "equipmentId": "SETTLER_1",
+      "expectedXyz": [
+        0.6,
+        0.34,
+        0.2
+      ],
+      "measuredXyz": [
+        0.6,
+        0.34,
+        0.2
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        0,
+        -1,
+        0
+      ],
+      "measuredNormal": [
+        0.0,
+        -1.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-S302-IN",
+      "nodeName": "PORT_P-S302-IN",
+      "equipmentId": "SETTLER_2",
+      "expectedXyz": [
+        3.8,
+        3.32,
+        0.2
+      ],
+      "measuredXyz": [
+        3.8,
+        3.32,
+        0.2
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        0,
+        1,
+        0
+      ],
+      "measuredNormal": [
+        0.0,
+        1.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-S302-OIL-OUT",
+      "nodeName": "PORT_P-S302-OIL-OUT",
+      "equipmentId": "SETTLER_2",
+      "expectedXyz": [
+        4.62,
+        1.55,
+        0.2
+      ],
+      "measuredXyz": [
+        4.62,
+        1.55,
+        0.2
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        1,
+        0,
+        0
+      ],
+      "measuredNormal": [
+        1.0,
+        0.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-S302-ENZ-OUT",
+      "nodeName": "PORT_P-S302-ENZ-OUT",
+      "equipmentId": "SETTLER_2",
+      "expectedXyz": [
+        3.8,
+        0.34,
+        0.2
+      ],
+      "measuredXyz": [
+        3.8,
+        0.34,
+        0.2
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        0,
+        -1,
+        0
+      ],
+      "measuredNormal": [
+        0.0,
+        -1.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-V401-IN",
+      "nodeName": "PORT_P-V401-IN",
+      "equipmentId": "RECOVERY_TANK",
+      "expectedXyz": [
+        6.8,
+        2.75,
+        0.2
+      ],
+      "measuredXyz": [
+        6.8,
+        2.75,
+        0.2
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        0,
+        1,
+        0
+      ],
+      "measuredNormal": [
+        0.0,
+        1.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-V401-OUT",
+      "nodeName": "PORT_P-V401-OUT",
+      "equipmentId": "RECOVERY_TANK",
+      "expectedXyz": [
+        7.48,
+        1.25,
+        0.2
+      ],
+      "measuredXyz": [
+        7.48,
+        1.25,
+        0.2
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        1,
+        0,
+        0
+      ],
+      "measuredNormal": [
+        1.0,
+        0.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-R201-RECYCLE",
+      "nodeName": "PORT_P-R201-RECYCLE",
+      "equipmentId": "REACTOR_100L",
+      "expectedXyz": [
+        -2.75,
+        3.45,
+        0.0
+      ],
+      "measuredXyz": [
+        -2.75,
+        3.45,
+        -0.0
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        0,
+        1,
+        0
+      ],
+      "measuredNormal": [
+        0.0,
+        1.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-V501-IN",
+      "nodeName": "PORT_P-V501-IN",
+      "equipmentId": "FINISHED_TANK",
+      "expectedXyz": [
+        9.8,
+        3.55,
+        0.2
+      ],
+      "measuredXyz": [
+        9.8,
+        3.55,
+        0.2
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        0,
+        1,
+        0
+      ],
+      "measuredNormal": [
+        0.0,
+        1.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-V501-OUT",
+      "nodeName": "PORT_P-V501-OUT",
+      "equipmentId": "FINISHED_TANK",
+      "expectedXyz": [
+        9.8,
+        0.34,
+        0.2
+      ],
+      "measuredXyz": [
+        9.8,
+        0.34,
+        0.2
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        0,
+        -1,
+        0
+      ],
+      "measuredNormal": [
+        0.0,
+        -1.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-V501-SAMPLE",
+      "nodeName": "PORT_P-V501-SAMPLE",
+      "equipmentId": "FINISHED_TANK",
+      "expectedXyz": [
+        10.75,
+        1.54,
+        0.35
+      ],
+      "measuredXyz": [
+        10.75,
+        1.54,
+        0.35
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        1,
+        0,
+        0
+      ],
+      "measuredNormal": [
+        1.0,
+        0.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "BL-FILL-OUT",
+      "nodeName": "PORT_BL-FILL-OUT",
+      "equipmentId": "FINISHED_TANK",
+      "expectedXyz": [
+        11.6,
+        0.26,
+        0.9
+      ],
+      "measuredXyz": [
+        11.6,
+        0.26,
+        0.9
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        1,
+        0,
+        0
+      ],
+      "measuredNormal": [
+        1.0,
+        0.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    }
+  ]
+}

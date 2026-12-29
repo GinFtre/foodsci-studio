@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "project": "deacidification-pilot-twin",
+  "generatedAt": "2026-12-29T02:48:30.383Z",
+  "overallStatus": "PASS",
+  "cliGatesPassed": true,
+  "steps": [
+    {
+      "id": "V08-GLB",
+      "name": "GLB 与端口契约校验 (scripts/verify_glb.mjs)",
+      "command": "node scripts/verify_glb.mjs",
+      "startedAt": "2026-12-29T02:48:17.556Z",
+      "durationMs": 74,
+      "exitCode": 0,
+      "status": "PASS",
+      "outputSummary": "=== GLB Contract Verification Summary (R01) ===\nGLB Path          : public\\models\\reactor_pilot_100l.glb\nGLB Size          : 1.307 MB (1,370,732 bytes) [limit < 15 MB]\nDraco Compression : ENABLED\nNodes / Meshes    : 146 nodes, 95 meshes, 22 materials\nUnits Verified    : 8/8 (max pos err = 0.000000 m < 0.005 m)\nPorts Verified    : 23/23 (max pos err = 0.000000 m, min normal dot = 1.000000 > 0.999)\nScale Check       : ALL [1,1,1], zero negative scales\n\nPASS: All R01 GLB contract, geometry, transform, port normal, and offline Draco checks passed."
+    },
+    {
+      "id": "TYPECHECK",
+      "name": "TypeScript 全仓类型检查 (vue-tsc --noEmit)",
+      "command": "npm.cmd run typecheck",
+      "startedAt": "2026-12-29T02:48:17.631Z",
+      "durationMs": 2582,
+      "exitCode": 0,
+      "status": "PASS",
+      "outputSummary": "> deacidification-pilot-twin@1.0.0 typecheck\n> vue-tsc --noEmit"
+    },
+    {
+      "id": "BUILD",
+      "name": "离线分包生产构建 (vite build)",
+      "command": "npm.cmd run build",
+      "startedAt": "2026-12-29T02:48:20.213Z",
+      "durationMs": 7896,
+      "exitCode": 0,
+      "status": "PASS",
+      "outputSummary": "transforming...\n\u001b[32m✓\u001b[39m 2197 modules transformed.\nrendering chunks...\ncomputing gzip size...\n\u001b[2mdist/\u001b[22m\u001b[32mindex.html                              \u001b[39m\u001b[1m\u001b[2m    1.29 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   0.68 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[35massets/index-D8ljOkoC.css               \u001b[39m\u001b[1m\u001b[2m   44.10 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   7.38 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[36massets/vendor-three-addons-DCm453SK.js  \u001b[39m\u001b[1m\u001b[2m   91.57 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  24.81 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[36massets/vendor-vue-_E0Hq-sz.js           \u001b[39m\u001b[1m\u001b[2m  101.63 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  36.36 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[36massets/index-BAD_bvBu.js                \u001b[39m\u001b[1m\u001b[2m  282.98 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  90.23 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[36massets/vendor-three-core-DVJU0nUb.js    \u001b[39m\u001b[1m\u001b[2m  551.12 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip: 139.84 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[36massets/vendor-echarts-BXBWTZL5.js       \u001b[39m\u001b[1m\u001b[33m1,036.32 kB\u001b[39m\u001b[22m\u001b[2m │ gzip: 343.39 kB\u001b[22m\n\u001b[32m✓ built in 4.73s\u001b[39m"
+    },
+    {
+      "id": "VITEST",
+      "name": "工艺与工程自动化验收测试 (V01-V07, V09)",
+      "command": "npx.cmd vitest run --reporter=json --outputFile=docs/.vitest-last.json",
+      "startedAt": "2026-12-29T02:48:28.109Z",
+      "durationMs": 2272,
+      "exitCode": 0,
+      "status": "PASS",
+      "outputSummary": "JSON report written to D:/ANTYGRITIVE/小玩意/reactor-twin/docs/.vitest-last.json"
+    }
+  ],
+  "vitestSummary": {
+    "numTotalTestSuites": 4,
+    "numPassedTestSuites": 4,
+    "numTotalTests": 13,
+    "numPassedTests": 13,
+    "numFailedTests": 0,
+    "assertions": [
+      {
+        "file": "src\\core\\__tests__\\acceptance.test.ts",
+        "title": "R06 Acceptance Suite (V01–V07, V09) V01: unified 36-parameter schema has unique IDs/PLC addresses, valid normal/allowed bounds, and discrete enums",
+        "status": "passed",
+        "durationMs": 3.5932999999999993
+      },
+      {
+        "file": "src\\core\\__tests__\\acceptance.test.ts",
+        "title": "R06 Acceptance Suite (V01–V07, V09) V02: default steady-state over 600s stays in operating window with <1% trailing 60s drift and zero false alarms",
+        "status": "passed",
+        "durationMs": 19.26740000000001
+      },
+      {
+        "file": "src\\core\\__tests__\\acceptance.test.ts",
+        "title": "R06 Acceptance Suite (V01–V07, V09) V03: dry-run 25%/30% hysteresis latch matches identically between LocalSimulator and mock-gateway",
+        "status": "passed",
+        "durationMs": 2.008100000000013
+      },
+      {
+        "file": "src\\core\\__tests__\\acceptance.test.ts",
+        "title": "R06 Acceptance Suite (V01–V07, V09) V04: JACKET_OVERHEAT over 15s triggers TIC-01 >= 78°C, PI-01 >= 30 kPa, PSV-01=1, feed cutoff, and >=2 critical alarms",
+        "status": "passed",
+        "durationMs": 1.5366999999999962
+      },
+      {
+        "file": "src\\core\\__tests__\\acceptance.test.ts",
+        "title": "R06 Acceptance Suite (V01–V07, V09) V05: VACUUM_LOSS and OFFSPEC_ACID trigger expected alarms, moisture rise, and off-spec diversion",
+        "status": "passed",
+        "durationMs": 0.8397000000000503
+      },
+      {
+        "file": "src\\core\\__tests__\\acceptance.test.ts",
+        "title": "R06 Acceptance Suite (V01–V07, V09) V06: 30-minute extreme allowed lower & upper bound stress test produces zero NaN/Infinity or unclamped values",
+        "status": "passed",
+        "durationMs": 92.96089999999998
+      },
+      {
+        "file": "src\\core\\__tests__\\acceptance.test.ts",
+        "title": "R06 Acceptance Suite (V01–V07, V09) V07: 3600s (14,400 fixed substeps) single-thread runtime < 1.0s and deterministic speed parity < 1e-6",
+        "status": "passed",
+        "durationMs": 64.11739999999998
+      },
+      {
+        "file": "src\\core\\__tests__\\acceptance.test.ts",
+        "title": "R06 Acceptance Suite (V01–V07, V09) R04/R05: What-if 5min preview is zero-pollution; AlarmTracker separates Ack from Cleared; CSV 3-case check; snapshot t=30s resume parity < 1e-6",
+        "status": "passed",
+        "durationMs": 17.856899999999996
+      },
+      {
+        "file": "src\\core\\__tests__\\acceptance.test.ts",
+        "title": "R06 Acceptance Suite (V01–V07, V09) V09: WebSocketSource handles real mock-gateway frames, malformed JSON without crash, disconnect reconnect, and 0 outbound frames when unconfirmed",
+        "status": "passed",
+        "durationMs": 375.04039999999986
+      },
+      {
+        "file": "src\\core\\__tests__\\simulator.test.ts",
+        "title": "100L Deacidification Pilot Plant Simulator registers all P&ID instrument tags with unique PLC addresses",
+        "status": "passed",
+        "durationMs": 0.7128999999999905
+      },
+      {
+        "file": "src\\core\\__tests__\\simulator.test.ts",
+        "title": "100L Deacidification Pilot Plant Simulator trips dual high-shear homogenizers when LI-03 drops below 25% (dry-run interlock)",
+        "status": "passed",
+        "durationMs": 1.7509999999999764
+      },
+      {
+        "file": "src\\core\\__tests__\\simulator.test.ts",
+        "title": "100L Deacidification Pilot Plant Simulator triggers PSV-01 relief and cuts feed when jacket overheats and overpressurizes",
+        "status": "passed",
+        "durationMs": 0.6073000000000093
+      },
+      {
+        "file": "src\\core\\__tests__\\simulator.test.ts",
+        "title": "100L Deacidification Pilot Plant Simulator diverts off-spec oil back to Stage 1 settler when acid value exceeds spec",
+        "status": "passed",
+        "durationMs": 0.12029999999998608
+      }
+    ]
+  },
+  "v10Browser": {
+    "id": "V10",
+    "status": "PASS",
+    "verifiedAt": "2026-12-29T02:48:17Z",
+    "server": "scripts/preview-offline.mjs (dist/)",
+    "checks": {
+      "checkHtmlLoaded": true,
+      "defaultDarkClean": true,
+      "sixPresetsVisited": true,
+      "cutawayNoForcedInspector": true,
+      "cutawayAutoTranslucent": true,
+      "explodeNoForcedInspector": true,
+      "toolbarInspectorZeroOverlap": true,
+      "uiModesAndThemeSwitch": true,
+      "whatIfPreviewZeroPollution": true,
+      "tourClosesDrawersAndInterrupts": true,
+      "zeroConsoleErrors": true,
+      "zeroPageErrors": true,
+      "zeroFailedRequests": true,
+      "zeroExternalRequests": true
+    },
+    "screenshots": [
+      "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\fb3b4d53-fdeb-47b5-81a6-678e5a915a8c\\scratch\\dark-showroom-v2\\02_r201_cutaway120_vortex_v2.png",
+      "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\fb3b4d53-fdeb-47b5-81a6-678e5a915a8c\\scratch\\dark-showroom-v2\\03_r201_explode_v2.png"
+    ],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "externalRequests": []
+  }
+}

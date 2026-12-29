@@ -1,0 +1,411 @@
+{
+  "schemaVersion": 1,
+  "project": "deacidification-pilot-twin-100L",
+  "hierarchyStandard": "A04-Unit-Equipment-Movable-Port",
+  "layers": [
+    "shell",
+    "jacket",
+    "liquid",
+    "internals",
+    "instruments",
+    "pipes"
+  ],
+  "units": [
+    {
+      "equipmentId": "RAW_OIL_TANK",
+      "code": "V-101",
+      "name": "原料油罐",
+      "rootNode": "UNIT_V101__RAW_OIL_TANK",
+      "originThree": [-9.5, 0.14, 0.2],
+      "cameraPreset": "feed",
+      "tags": ["LI-01"],
+      "disassemblyModes": ["overview", "solo", "cutaway120"],
+      "children": {
+        "shell": [
+          "SHELL_BACK_V101",
+          "SHELL_CUT120_V101",
+          "HEAD_TOP_V101",
+          "CONE_BOTTOM_V101",
+          "LEGS_V101"
+        ],
+        "jacket": [],
+        "liquid": ["LIQ_V101_RAW_OIL"],
+        "internals": [],
+        "instruments": [
+          "SIGHT_V101_LI01",
+          "NAMEPLATE_V101"
+        ],
+        "movables": [],
+        "ports": ["PORT_P-V101-OUT"]
+      }
+    },
+    {
+      "equipmentId": "PREMIX_TANK",
+      "code": "V-102",
+      "name": "甘油-酶预混罐",
+      "rootNode": "UNIT_V102__PREMIX_TANK",
+      "originThree": [-7.2, 0.14, 0.2],
+      "cameraPreset": "feed",
+      "tags": ["TI-01", "LI-02"],
+      "disassemblyModes": ["overview", "solo", "cutaway120"],
+      "children": {
+        "shell": [
+          "SHELL_BACK_V102",
+          "SHELL_CUT120_V102",
+          "HEAD_TOP_V102",
+          "CONE_BOTTOM_V102",
+          "LEGS_V102"
+        ],
+        "jacket": [],
+        "liquid": ["LIQ_V102_PREMIX"],
+        "internals": ["MOV_V102_AGITATOR_SHAFT"],
+        "instruments": [
+          "MOTOR_V102_TOP",
+          "STATUS_LAMP_V102",
+          "NAMEPLATE_V102"
+        ],
+        "movables": [
+          {
+            "node": "MOV_V102_AGITATOR_SHAFT",
+            "motion": "rotate",
+            "axis": "Y",
+            "pivotLocal": [0, 1.55, 0],
+            "drivenBy": "PREMIX_RUN_STATE"
+          }
+        ],
+        "ports": ["PORT_P-V102-OUT"]
+      }
+    },
+    {
+      "equipmentId": "VACUUM_CONDENSER",
+      "code": "VC-101",
+      "name": "冷凝捕集与真空系统",
+      "rootNode": "UNIT_VC101__VACUUM_CONDENSER",
+      "originThree": [-3.1, 3.31, -2.1],
+      "cameraPreset": "reactor",
+      "tags": ["LI-04", "TI-02", "PIC-01"],
+      "disassemblyModes": ["overview", "solo", "cutaway120"],
+      "children": {
+        "shell": [
+          "SHELL_BACK_VC101_COND",
+          "SHELL_CUT120_VC101_COND",
+          "CAP_VC101_COND",
+          "CABINET_VC101_PUMP",
+          "MOTOR_VC101_PUMP"
+        ],
+        "jacket": [],
+        "liquid": ["LIQ_VC101_CONDENSATE"],
+        "internals": ["COIL_VC101_CONDENSER"],
+        "instruments": [
+          "METER_VC101_PIC01",
+          "STATUS_LAMP_VC101",
+          "NAMEPLATE_VC101"
+        ],
+        "movables": [],
+        "ports": [
+          "PORT_P-VC101-IN",
+          "PORT_P-VC101-COND-OUT",
+          "PORT_P-VC101-PUMP-IN"
+        ]
+      }
+    },
+    {
+      "equipmentId": "REACTOR_100L",
+      "code": "R-201",
+      "name": "100 L 三电机反应釜",
+      "rootNode": "UNIT_R201__REACTOR_100L",
+      "originThree": [-3.4, 0.14, 0.2],
+      "cameraPreset": "reactor",
+      "tags": [
+        "SI-01",
+        "SI-01A",
+        "SI-01I",
+        "PSV-01",
+        "PI-01",
+        "TIC-01",
+        "LI-03",
+        "AI-01",
+        "AI-02",
+        "AI-03",
+        "MI-01",
+        "VI-01"
+      ],
+      "disassemblyModes": ["overview", "solo", "cutaway120", "explode"],
+      "explodeSpec": {
+        "topGroupNode": "EXPLODE_TOP_R201",
+        "topGroupRole": "neutral_transform_container",
+        "topGroupLayerPolicy": "layer=null; toggling shell layer only affects leaf meshes with userData.layer==='shell' and must not hide topGroupNode or child motors",
+        "topGroupChildren": [
+          "FLANGE_TOP_R201",
+          "HEAD_TOP_R201",
+          "MOTOR_R201_CENTER",
+          "MOTOR_R201_HOMOG_L",
+          "MOTOR_R201_HOMOG_R"
+        ],
+        "topOffset": [0, 0.8, 0],
+        "frontShellNode": "SHELL_CUT120_R201",
+        "frontShellOffset": [0, 0, 0.9],
+        "frontJacketNode": "JACKET_CUT120_R201",
+        "frontJacketOffset": [0, 0, 1.15]
+      },
+      "transformContainers": ["EXPLODE_TOP_R201"],
+      "children": {
+        "shell": [
+          "SHELL_BACK_R201",
+          "SHELL_CUT120_R201",
+          "HEAD_BOTTOM_R201",
+          "FLANGE_TOP_R201",
+          "HEAD_TOP_R201",
+          "LEGS_R201"
+        ],
+        "jacket": [
+          "JACKET_BACK_R201",
+          "JACKET_CUT120_R201",
+          "JACKET_COIL_R201"
+        ],
+        "liquid": ["LIQ_R201_EMULSION"],
+        "internals": [
+          "MOV_R201_CENTER_AGITATOR",
+          "MOV_R201_HOMOG_L",
+          "MOV_R201_HOMOG_R",
+          "BAFFLES_R201"
+        ],
+        "instruments": [
+          "MOTOR_R201_CENTER",
+          "MOTOR_R201_HOMOG_L",
+          "MOTOR_R201_HOMOG_R",
+          "PROBE_R201_AI01",
+          "PROBE_R201_AI02",
+          "PROBE_R201_AI03",
+          "PROBE_R201_MI01",
+          "PROBE_R201_VI01",
+          "VALVE_R201_PSV01",
+          "MOV_R201_PSV01_DISC",
+          "METER_R201_PANEL",
+          "STATUS_LAMP_R201_MOTORS",
+          "NAMEPLATE_R201"
+        ],
+        "movables": [
+          {
+            "node": "MOV_R201_CENTER_AGITATOR",
+            "motion": "rotate",
+            "axis": "Y",
+            "pivotLocal": [0, 1.9, 0],
+            "drivenBy": "SI-01A"
+          },
+          {
+            "node": "MOV_R201_HOMOG_L",
+            "motion": "rotate",
+            "axis": "Y",
+            "pivotLocal": [-0.64, 1.9, 0],
+            "drivenBy": "SI-01"
+          },
+          {
+            "node": "MOV_R201_HOMOG_R",
+            "motion": "rotate",
+            "axis": "Y",
+            "pivotLocal": [0.64, 1.9, 0],
+            "drivenBy": "SI-01",
+            "direction": -1
+          },
+          {
+            "node": "MOV_R201_PSV01_DISC",
+            "motion": "translate",
+            "axis": "Y",
+            "range": [0, 0.08],
+            "drivenBy": "PSV-01"
+          },
+          {
+            "node": "EXPLODE_TOP_R201",
+            "motion": "translate",
+            "axis": "Y",
+            "range": [0, 0.8],
+            "drivenBy": "UI_EXPLODE_RATIO"
+          }
+        ],
+        "ports": [
+          "PORT_P-R201-FEED",
+          "PORT_P-R201-VAC",
+          "PORT_P-R201-DISCH",
+          "PORT_P-R201-RECYCLE",
+          "PORT_P-R201-PSV"
+        ]
+      }
+    },
+    {
+      "equipmentId": "SETTLER_1",
+      "code": "S-301",
+      "name": "一级静置分层罐",
+      "rootNode": "UNIT_S301__SETTLER_1",
+      "originThree": [0.6, 0.14, 0.2],
+      "cameraPreset": "settlers",
+      "tags": ["TIC-02", "LI-05", "LG-01"],
+      "disassemblyModes": ["overview", "solo", "cutaway120"],
+      "children": {
+        "shell": [
+          "SHELL_BACK_S301",
+          "SHELL_CUT120_S301",
+          "HEAD_TOP_S301",
+          "CONE_BOTTOM_S301",
+          "LEGS_S301"
+        ],
+        "jacket": [
+          "JACKET_BACK_S301",
+          "JACKET_CUT120_S301"
+        ],
+        "liquid": [
+          "LIQ_S301_OIL",
+          "LIQ_S301_INTERFACE",
+          "LIQ_S301_ENZYME"
+        ],
+        "internals": [
+          "BAFFLE_S301_INLET",
+          "DIP_PIPE_S301_OIL_DRAW"
+        ],
+        "instruments": [
+          "SIGHT_FRAME_S301_LG01",
+          "SIGHT_GLASS_S301_LG01",
+          "SIGHT_SCALE_S301_LG01",
+          "METER_S301_PANEL",
+          "NAMEPLATE_S301"
+        ],
+        "movables": [],
+        "ports": [
+          "PORT_P-S301-IN",
+          "PORT_P-S301-OFFSPEC-IN",
+          "PORT_P-S301-OIL-OUT",
+          "PORT_P-S301-ENZ-OUT"
+        ]
+      }
+    },
+    {
+      "equipmentId": "SETTLER_2",
+      "code": "S-302",
+      "name": "二级静置分层罐",
+      "rootNode": "UNIT_S302__SETTLER_2",
+      "originThree": [3.8, 0.14, 0.2],
+      "cameraPreset": "settlers",
+      "tags": ["TIC-03", "LI-06", "LG-02"],
+      "disassemblyModes": ["overview", "solo", "cutaway120"],
+      "children": {
+        "shell": [
+          "SHELL_BACK_S302",
+          "SHELL_CUT120_S302",
+          "HEAD_TOP_S302",
+          "CONE_BOTTOM_S302",
+          "LEGS_S302"
+        ],
+        "jacket": [
+          "JACKET_BACK_S302",
+          "JACKET_CUT120_S302"
+        ],
+        "liquid": [
+          "LIQ_S302_OIL",
+          "LIQ_S302_INTERFACE",
+          "LIQ_S302_ENZYME"
+        ],
+        "internals": [
+          "BAFFLE_S302_INLET",
+          "DIP_PIPE_S302_OIL_DRAW"
+        ],
+        "instruments": [
+          "SIGHT_FRAME_S302_LG02",
+          "SIGHT_GLASS_S302_LG02",
+          "SIGHT_SCALE_S302_LG02",
+          "METER_S302_PANEL",
+          "NAMEPLATE_S302"
+        ],
+        "movables": [],
+        "ports": [
+          "PORT_P-S302-IN",
+          "PORT_P-S302-OIL-OUT",
+          "PORT_P-S302-ENZ-OUT"
+        ]
+      }
+    },
+    {
+      "equipmentId": "RECOVERY_TANK",
+      "code": "V-401",
+      "name": "甘油-酶回收罐",
+      "rootNode": "UNIT_V401__RECOVERY_TANK",
+      "originThree": [6.8, 0.14, 0.2],
+      "cameraPreset": "recovery",
+      "tags": ["PI-02", "LI-07", "TI-03"],
+      "disassemblyModes": ["overview", "solo", "cutaway120"],
+      "children": {
+        "shell": [
+          "SHELL_BACK_V401",
+          "SHELL_CUT120_V401",
+          "HEAD_TOP_V401",
+          "CONE_BOTTOM_V401",
+          "LEGS_V401"
+        ],
+        "jacket": [],
+        "liquid": ["LIQ_V401_ENZYME"],
+        "internals": ["MOV_V401_AGITATOR_SHAFT"],
+        "instruments": [
+          "MOTOR_V401_TOP",
+          "STATUS_LAMP_V401",
+          "NAMEPLATE_V401"
+        ],
+        "movables": [
+          {
+            "node": "MOV_V401_AGITATOR_SHAFT",
+            "motion": "rotate",
+            "axis": "Y",
+            "pivotLocal": [0, 1.65, 0],
+            "drivenBy": "SP_RECYCLE_ENZYME"
+          }
+        ],
+        "ports": [
+          "PORT_P-V401-IN",
+          "PORT_P-V401-OUT"
+        ]
+      }
+    },
+    {
+      "equipmentId": "FINISHED_TANK",
+      "code": "V-501",
+      "name": "成品罐",
+      "rootNode": "UNIT_V501__FINISHED_TANK",
+      "originThree": [9.8, 0.14, 0.2],
+      "cameraPreset": "finished",
+      "tags": ["LI-08"],
+      "disassemblyModes": ["overview", "solo", "cutaway120"],
+      "children": {
+        "shell": [
+          "SHELL_BACK_V501",
+          "SHELL_CUT120_V501",
+          "HEAD_TOP_V501",
+          "CONE_BOTTOM_V501",
+          "LEGS_V501"
+        ],
+        "jacket": [],
+        "liquid": ["LIQ_V501_FINISHED_OIL"],
+        "internals": [],
+        "instruments": [
+          "SAMPLE_PORT_V501_S02",
+          "NAMEPLATE_V501"
+        ],
+        "movables": [],
+        "ports": [
+          "PORT_P-V501-IN",
+          "PORT_P-V501-OUT",
+          "PORT_P-V501-SAMPLE",
+          "PORT_BL-FILL-OUT"
+        ]
+      }
+    }
+  ],
+  "skidAndPlatform": {
+    "rootNode": "SKID_PLATFORM_ROOT",
+    "parts": [
+      "SKID_BASE_PLINTH",
+      "SKID_SPILL_BUND",
+      "MEZZANINE_VACUUM_DECK",
+      "MEZZANINE_GUARDRAILS",
+      "MEZZANINE_LADDER",
+      "OVERHEAD_PIPE_RACKS"
+    ]
+  }
+}

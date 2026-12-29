@@ -1,0 +1,65 @@
+name: Deploy FoodSci Studio to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: projects/deacidification-pilot-twin/package-lock.json
+
+      - name: Install dependencies and build deacidification-pilot-twin
+        working-directory: projects/deacidification-pilot-twin
+        run: |
+          npm ci
+          npm run build
+
+      - name: Assemble GitHub Pages site artifact
+        run: |
+          rm -rf _site
+          mkdir -p _site/projects/deacidification-pilot-twin
+          cp index.html _site/index.html
+          cp -r projects/deacidification-pilot-twin/dist/. _site/projects/deacidification-pilot-twin/
+          touch _site/.nojekyll
+          ls -la _site
+          ls -la _site/projects/deacidification-pilot-twin
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

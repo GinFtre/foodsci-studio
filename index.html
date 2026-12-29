@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FoodSci Studio · 食品科学交互与数字孪生作品集</title>
+    <meta
+      name="description"
+      content="FoodSci Studio — 食品科学工艺仿真、交互式分析工具与工业 3D 数字孪生作品集。"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090f1c'/%3E%3Crect x='14' y='18' width='36' height='32' rx='8' fill='none' stroke='%2338bdf8' stroke-width='4'/%3E%3Cpath d='M32 10v32M22 34h20' stroke='%23f59e0b' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='10' r='3.5' fill='%2338bdf8'/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        --bg-canvas: #060b16;
+        --bg-surface: rgba(10, 17, 32, 0.88);
+        --bg-surface-solid: #0b1324;
+        --bg-elevated: #111c33;
+        --border-subtle: rgba(148, 163, 184, 0.18);
+        --border-strong: rgba(148, 163, 184, 0.34);
+        --border-accent: rgba(56, 189, 248, 0.38);
+        --text-primary: #f8fafc;
+        --text-secondary: #94a3b8;
+        --text-muted: #64748b;
+        --accent-cyan: #38bdf8;
+        --accent-blue: #2563eb;
+        --accent-amber: #f59e0b;
+        --accent-emerald: #22c55e;
+        --shadow-card: 0 18px 42px rgba(2, 6, 23, 0.62), inset 0 1px 0 rgba(56, 189, 248, 0.14);
+        --radius-lg: 16px;
+        --radius-md: 12px;
+        --radius-sm: 8px;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        color-scheme: dark;
+      }
+
+      body {
+        min-height: 100vh;
+        background-color: var(--bg-canvas);
+        background-image:
+          radial-gradient(ellipse 80% 50% at 50% -10%, rgba(37, 99, 235, 0.2), transparent 70%),
+          radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.08), transparent 40%),
+          linear-gradient(rgba(148, 163, 184, 0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+        background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+        color: var(--text-primary);
+        font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.6;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .page {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 28px 20px 64px;
+        display: flex;
+        flex-direction: column;
+        gap: 36px;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        padding: 14px 20px;
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-md);
+        background: var(--bg-surface);
+        backdrop-filter: blur(12px);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .brand-mark {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(37, 99, 235, 0.24));
+        border: 1px solid var(--border-accent);
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+      }
+
+      .brand-title {
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+      }
+
+      .brand-sub {
+        font-size: 12px;
+        color: var(--text-secondary);
+      }
+
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 0 18px;
+        border-radius: 10px;
+        border: 1px solid var(--border-subtle);
+        background: var(--bg-elevated);
+        color: var(--text-primary);
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: border-color 160ms ease, background-color 160ms ease, transform 140ms ease;
+      }
+
+      .btn:hover {
+        border-color: var(--border-accent);
+        background: rgba(56, 189, 248, 0.12);
+      }
+
+      .btn:active {
+        transform: translateY(1px);
+      }
+
+      .btn:focus-visible {
+        outline: 2px solid var(--accent-cyan);
+        outline-offset: 2px;
+      }
+
+      .btn-primary {
+        background: linear-gradient(180deg, #0284c7, #0369a1);
+        border-color: rgba(56, 189, 248, 0.65);
+        color: #ffffff;
+        box-shadow: 0 8px 22px rgba(2, 132, 199, 0.28);
+      }
+
+      .btn-primary:hover {
+        background: linear-gradient(180deg, #0ea5e9, #0284c7);
+        border-color: #7dd3fc;
+      }
+
+      .btn-ghost {
+        background: transparent;
+      }
+
+      .hero {
+        padding: 36px 32px;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border-subtle);
+        background:
+          linear-gradient(145deg, rgba(17, 28, 51, 0.84), rgba(9, 15, 28, 0.94));
+        box-shadow: var(--shadow-card);
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.65fr);
+        gap: 28px;
+        align-items: center;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 4px 11px;
+        border-radius: 999px;
+        border: 1px solid rgba(56, 189, 248, 0.3);
+        background: rgba(56, 189, 248, 0.1);
+        color: #7dd3fc;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        margin-bottom: 16px;
+      }
+
+      .eyebrow-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--accent-cyan);
+        box-shadow: 0 0 10px rgba(56, 189, 248, 0.9);
+      }
+
+      .hero h1 {
+        font-size: clamp(26px, 4vw, 38px);
+        line-height: 1.22;
+        font-weight: 650;
+        letter-spacing: -0.01em;
+        margin-bottom: 14px;
+      }
+
+      .hero-desc {
+        font-size: 15px;
+        color: var(--text-secondary);
+        max-width: 60ch;
+      }
+
+      .hero-stats {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .stat-tile {
+        padding: 14px 16px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border-subtle);
+        background: rgba(6, 11, 22, 0.72);
+      }
+
+      .stat-value {
+        font-size: 20px;
+        font-weight: 650;
+        color: var(--text-primary);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .stat-value.cyan {
+        color: var(--accent-cyan);
+      }
+
+      .stat-value.amber {
+        color: var(--accent-amber);
+      }
+
+      .stat-label {
+        font-size: 12px;
+        color: var(--text-secondary);
+        margin-top: 2px;
+      }
+
+      .section-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+      }
+
+      .section-title {
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+      }
+
+      .section-note {
+        font-size: 13px;
+        color: var(--text-secondary);
+      }
+
+      .projects-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+      }
+
+      .project-card {
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border-subtle);
+        background: var(--bg-surface);
+        box-shadow: var(--shadow-card);
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: minmax(260px, 0.9fr) minmax(0, 1.4fr);
+      }
+
+      .project-visual {
+        position: relative;
+        min-height: 240px;
+        background:
+          radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.18), transparent 64%),
+          radial-gradient(circle at 50% 82%, rgba(245, 158, 11, 0.14), transparent 55%),
+          #071021;
+        border-right: 1px solid var(--border-subtle);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 20px;
+      }
+
+      .visual-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        align-self: flex-start;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 500;
+        color: #86efac;
+        background: rgba(34, 197, 94, 0.12);
+        border: 1px solid rgba(34, 197, 94, 0.32);
+      }
+
+      .visual-badge-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent-emerald);
+      }
+
+      .schematic {
+        width: 100%;
+        max-width: 280px;
+        margin: 14px auto;
+        display: block;
+      }
+
+      .visual-caption {
+        font-size: 12px;
+        color: var(--text-secondary);
+        font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        border-top: 1px solid rgba(148, 163, 184, 0.14);
+        padding-top: 10px;
+      }
+
+      .project-body {
+        padding: 26px 28px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .project-meta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        font-size: 12px;
+        color: var(--text-secondary);
+        margin-bottom: 8px;
+      }
+
+      .project-index {
+        color: var(--accent-cyan);
+        font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+        font-weight: 600;
+      }
+
+      .project-title {
+        font-size: 22px;
+        font-weight: 650;
+        line-height: 1.3;
+        margin-bottom: 10px;
+      }
+
+      .project-summary {
+        font-size: 14.5px;
+        color: var(--text-secondary);
+        margin-bottom: 16px;
+      }
+
+      .feature-list {
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px 16px;
+        margin-bottom: 18px;
+      }
+
+      .feature-list li {
+        font-size: 13px;
+        color: #cbd5e1;
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .feature-bullet {
+        width: 6px;
+        height: 6px;
+        border-radius: 2px;
+        background: var(--accent-cyan);
+        margin-top: 7px;
+        flex-shrink: 0;
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .tag {
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-size: 12px;
+        color: #cbd5e1;
+        background: rgba(30, 41, 59, 0.72);
+        border: 1px solid var(--border-subtle);
+      }
+
+      .card-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding-top: 16px;
+        border-top: 1px solid var(--border-subtle);
+      }
+
+      .placeholder-card {
+        padding: 22px 26px;
+        border-radius: var(--radius-lg);
+        border: 1px dashed rgba(148, 163, 184, 0.26);
+        background: rgba(9, 15, 28, 0.52);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .placeholder-card h3 {
+        font-size: 15px;
+        font-weight: 600;
+        color: #e2e8f0;
+      }
+
+      .placeholder-card p {
+        font-size: 13px;
+        color: var(--text-secondary);
+        margin-top: 4px;
+      }
+
+      .code-pill {
+        font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+        font-size: 12.5px;
+        color: #7dd3fc;
+        background: rgba(56, 189, 248, 0.08);
+        border: 1px solid rgba(56, 189, 248, 0.24);
+        padding: 6px 12px;
+        border-radius: 8px;
+      }
+
+      .footer {
+        padding-top: 20px;
+        border-top: 1px solid var(--border-subtle);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        font-size: 12.5px;
+        color: var(--text-muted);
+      }
+
+      .footer a {
+        color: var(--text-secondary);
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        padding: 0 4px;
+      }
+
+      .footer a:hover {
+        color: var(--accent-cyan);
+      }
+
+      @media (max-width: 860px) {
+        .hero {
+          grid-template-columns: 1fr;
+          padding: 26px 22px;
+        }
+
+        .project-card {
+          grid-template-columns: 1fr;
+        }
+
+        .project-visual {
+          border-right: none;
+          border-bottom: 1px solid var(--border-subtle);
+          min-height: 210px;
+        }
+
+        .project-body {
+          padding: 22px 20px;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .page {
+          padding: 18px 14px 48px;
+          gap: 24px;
+        }
+
+        .feature-list {
+          grid-template-columns: 1fr;
+        }
+
+        .card-actions .btn {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <rect x="4" y="6" width="16" height="14" rx="3.5" stroke="#38bdf8" stroke-width="1.8" />
+              <path d="M12 2.5v13M8 13.5h8" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round" />
+              <circle cx="12" cy="2.5" r="1.5" fill="#38bdf8" />
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">FoodSci Studio</div>
+            <div class="brand-sub">食品科学交互工具与数字孪生实验场</div>
+          </div>
+        </div>
+        <nav class="nav-actions" aria-label="快捷入口">
+          <a class="btn btn-ghost" href="https://github.com/GinFtre/foodsci-studio" target="_blank" rel="noopener noreferrer">
+            GitHub 源码仓库
+          </a>
+          <a class="btn btn-primary" href="./projects/deacidification-pilot-twin/">
+            启动 3D 数字孪生
+          </a>
+        </nav>
+      </header>
+
+      <section class="hero" aria-labelledby="hero-heading">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Food Process Engineering &amp; Digital Twins
+          </div>
+          <h1 id="hero-heading">食品科学工艺仿真与 3D 数字孪生作品集</h1>
+          <p class="hero-desc">
+            聚焦食品加工、油脂精炼与中试装备的交互式可视化原型。将工艺流程、热力学动力学模型、设备结构拆解与 PLC 测控逻辑整合到纯前端浏览器环境，支持零安装在线演示与本地联调。
+          </p>
+        </div>
+        <div class="hero-stats" aria-label="作品集概览指标">
+          <div class="stat-tile">
+            <div class="stat-value cyan">01</div>
+            <div class="stat-label">已上线交互原型</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-value amber">100 L</div>
+            <div class="stat-label">首期中试反应装置</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-value">28 Tags</div>
+            <div class="stat-label">工艺位号与联锁监测</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-value">WebGL</div>
+            <div class="stat-label">Three.js + Blender GLB</div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="works-heading">
+        <div class="section-head">
+          <h2 class="section-title" id="works-heading">精选交互作品</h2>
+          <span class="section-note">纯静态托管，直接点击进入在线运行</span>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-visual">
+              <span class="visual-badge">
+                <span class="visual-badge-dot" aria-hidden="true"></span>
+                Online · Live Interactive
+              </span>
+
+              <svg
+                class="schematic"
+                viewBox="0 0 280 156"
+                fill="none"
+                role="img"
+                aria-label="100 L 界面强化脱酸中试装置三电机反应釜工艺简图"
+              >
+                <defs>
+                  <linearGradient id="vesselGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#1e3a5f" stop-opacity="0.7" />
+                    <stop offset="100%" stop-color="#0b1324" stop-opacity="0.95" />
+                  </linearGradient>
+                  <linearGradient id="liquidGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.58" />
+                    <stop offset="100%" stop-color="#d97706" stop-opacity="0.28" />
+                  </linearGradient>
+                </defs>
+                <!-- Process piping -->
+                <path d="M26 52 H84 V68" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" />
+                <path d="M196 68 V52 H254" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" />
+                <path d="M140 130 V146 H224 V118" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4 4" />
+                <!-- Auxiliary tanks -->
+                <rect x="18" y="64" width="34" height="58" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1.5" />
+                <rect x="22" y="90" width="26" height="28" rx="3" fill="rgba(56,189,248,0.22)" />
+                <rect x="228" y="64" width="34" height="58" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1.5" />
+                <rect x="232" y="84" width="26" height="34" rx="3" fill="rgba(245,158,11,0.25)" />
+                <!-- Three motors on top -->
+                <rect x="103" y="20" width="16" height="20" rx="3" fill="#1e293b" stroke="#38bdf8" stroke-width="1.4" />
+                <rect x="131" y="12" width="18" height="28" rx="3" fill="#1e293b" stroke="#38bdf8" stroke-width="1.6" />
+                <rect x="161" y="20" width="16" height="20" rx="3" fill="#1e293b" stroke="#38bdf8" stroke-width="1.4" />
+                <!-- Main 100L reactor vessel -->
+                <rect x="92" y="42" width="96" height="88" rx="18" fill="url(#vesselGrad)" stroke="#38bdf8" stroke-width="2" />
+                <rect x="98" y="76" width="84" height="48" rx="12" fill="url(#liquidGrad)" />
+                <!-- Shafts and impellers -->
+                <line x1="111" y1="40" x2="111" y2="108" stroke="#94a3b8" stroke-width="1.5" />
+                <line x1="140" y1="40" x2="140" y2="114" stroke="#e2e8f0" stroke-width="2" />
+                <line x1="169" y1="40" x2="169" y2="108" stroke="#94a3b8" stroke-width="1.5" />
+                <line x1="126" y1="96" x2="154" y2="96" stroke="#f8fafc" stroke-width="2.2" stroke-linecap="round" />
+                <line x1="129" y1="110" x2="151" y2="110" stroke="#f8fafc" stroke-width="2.2" stroke-linecap="round" />
+                <circle cx="84" cy="52" r="3" fill="#38bdf8" />
+                <circle cx="196" cy="52" r="3" fill="#f59e0b" />
+              </svg>
+
+              <div class="visual-caption">
+                <span>R-201 · 3-MOTOR REACTOR</span>
+                <span>GLB + DRACO</span>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div>
+                <div class="project-meta">
+                  <span class="project-index">PROJECT 01</span>
+                  <span>·</span>
+                  <span>油脂精炼中试 / 数字孪生</span>
+                </div>
+                <h3 class="project-title">100 L 界面强化脱酸中试装置（三电机反应釜）数字孪生</h3>
+                <p class="project-summary">
+                  完整复现 8 大工艺单元、28 个测点位号与双闭环管网的交互式 3D 数字孪生展厅。内置热力学与脱酸动力学仿真引擎、壳体剖切与爆炸拆解、PFD 导航联动、报警回放与模拟 PLC WebSocket 接口。
+                </p>
+
+                <ul class="feature-list">
+                  <li>
+                    <span class="feature-bullet" aria-hidden="true"></span>
+                    <span>Blender 精模导出与可拆解壳体剖切</span>
+                  </li>
+                  <li>
+                    <span class="feature-bullet" aria-hidden="true"></span>
+                    <span>28 路位号 ECharts 实时曲线与批次账本</span>
+                  </li>
+                  <li>
+                    <span class="feature-bullet" aria-hidden="true"></span>
+                    <span>顶部 PFD 工艺流程导航与贴管流向视效</span>
+                  </li>
+                  <li>
+                    <span class="feature-bullet" aria-hidden="true"></span>
+                    <span>安全联锁告警回放与 PLC 网关双数据源</span>
+                  </li>
+                </ul>
+
+                <div class="tags" aria-label="技术栈">
+                  <span class="tag">Vue 3</span>
+                  <span class="tag">TypeScript</span>
+                  <span class="tag">Three.js</span>
+                  <span class="tag">ECharts</span>
+                  <span class="tag">Pinia</span>
+                  <span class="tag">Blender GLB</span>
+                </div>
+              </div>
+
+              <div class="card-actions">
+                <a class="btn btn-primary" href="./projects/deacidification-pilot-twin/">
+                  进入 3D 数字孪生主界面
+                </a>
+                <a class="btn" href="./projects/deacidification-pilot-twin/check.html">
+                  离线资源与渲染自检
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <div class="placeholder-card">
+            <div>
+              <h3>更多食品科学交互原型持续扩展中</h3>
+              <p>新作品按独立子目录挂载，统一由 GitHub Actions 自动构建并发布至本门户。</p>
+            </div>
+            <span class="code-pill">projects/&lt;project-slug&gt;/</span>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>FoodSci Studio · Built for Food Science Process Visualization</span>
+        <a href="https://github.com/GinFtre/foodsci-studio" target="_blank" rel="noopener noreferrer">
+          github.com/GinFtre/foodsci-studio
+        </a>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,302 @@
+/* 默认暗夜科技展厅主题（html[data-theme='dark'] 或未指定时默认暗夜） */
+:root,
+html[data-theme='dark'] {
+  --bg-canvas: #060b16;
+  --bg-surface: rgba(9, 15, 28, 0.92);
+  --bg-surface-solid: #0b1324;
+  --bg-surface-elevated: #111c33;
+  --bg-muted: rgba(30, 41, 59, 0.68);
+  --bg-hover: rgba(51, 65, 85, 0.56);
+  --border-subtle: rgba(148, 163, 184, 0.18);
+  --border-strong: rgba(148, 163, 184, 0.34);
+  --border-highlight: rgba(56, 189, 248, 0.28);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --accent-cyan: #38bdf8;
+  --accent-blue: #2563eb;
+  --accent-blue-hover: #3b82f6;
+  --accent-blue-soft: rgba(56, 189, 248, 0.14);
+  --accent-blue-border: rgba(56, 189, 248, 0.36);
+  --accent-amber: #f59e0b;
+  --accent-amber-soft: rgba(245, 158, 11, 0.14);
+  --accent-amber-border: rgba(245, 158, 11, 0.36);
+  --accent-red: #ef4444;
+  --accent-red-soft: rgba(239, 68, 68, 0.16);
+  --accent-red-border: rgba(239, 68, 68, 0.42);
+  --flow-gold: #f59e0b;
+  --flow-blue: #38bdf8;
+  --flow-vacuum: #94a3b8;
+  --flow-amber: #fb923c;
+  --shadow-card: 0 14px 36px rgba(2, 6, 23, 0.62), inset 0 1px 0 rgba(56, 189, 248, 0.14);
+  --shadow-pill: 0 10px 28px rgba(2, 6, 23, 0.56), inset 0 1px 0 rgba(56, 189, 248, 0.16);
+  --svg-node-fill: #0f172a;
+  --svg-node-core-fill: #13203b;
+  --svg-node-stroke: rgba(148, 163, 184, 0.3);
+  --svg-node-hover-fill: #172554;
+  --svg-node-selected-fill: rgba(37, 99, 235, 0.28);
+  --svg-node-warn-fill: rgba(245, 158, 11, 0.18);
+  --svg-node-crit-fill: rgba(239, 68, 68, 0.22);
+  --svg-text-primary: #f8fafc;
+  --svg-text-secondary: #cbd5e1;
+  --svg-text-metric: #7dd3fc;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --radius-pill: 999px;
+}
+
+/* 洁净浅棚主题（一键切换） */
+html[data-theme='light'] {
+  --bg-canvas: #f8fafc;
+  --bg-surface: rgba(255, 255, 255, 0.96);
+  --bg-surface-solid: #ffffff;
+  --bg-surface-elevated: #f8fafc;
+  --bg-muted: #f1f5f9;
+  --bg-hover: #e2e8f0;
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --border-highlight: rgba(37, 99, 235, 0.18);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent-cyan: #0284c7;
+  --accent-blue: #2563eb;
+  --accent-blue-hover: #1d4ed8;
+  --accent-blue-soft: #eff6ff;
+  --accent-blue-border: #bfdbfe;
+  --accent-amber: #d97706;
+  --accent-amber-soft: #fffbeb;
+  --accent-amber-border: #fde68a;
+  --accent-red: #dc2626;
+  --accent-red-soft: #fef2f2;
+  --accent-red-border: #fecaca;
+  --flow-gold: #c88722;
+  --flow-blue: #1d6fa5;
+  --flow-vacuum: #64748b;
+  --flow-amber: #d97706;
+  --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --shadow-pill: 0 6px 20px rgba(15, 23, 42, 0.09);
+  --svg-node-fill: #ffffff;
+  --svg-node-core-fill: #f8fafc;
+  --svg-node-stroke: #cbd5e1;
+  --svg-node-hover-fill: #eff6ff;
+  --svg-node-selected-fill: #eff6ff;
+  --svg-node-warn-fill: #fffbeb;
+  --svg-node-crit-fill: #fef2f2;
+  --svg-text-primary: #0f172a;
+  --svg-text-secondary: #334155;
+  --svg-text-metric: #475569;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 11px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-solid);
+  color: var(--text-primary);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 150ms ease,
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.btn:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-hover);
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn-primary {
+  background: var(--accent-blue);
+  border-color: var(--accent-blue);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--accent-blue-hover);
+  border-color: var(--accent-blue-hover);
+}
+
+.btn-accent {
+  background: var(--accent-blue-soft);
+  border-color: var(--accent-blue-border);
+  color: var(--accent-cyan);
+}
+
+.btn-accent:hover {
+  background: var(--accent-blue);
+  border-color: var(--accent-blue);
+  color: #ffffff;
+}
+
+.btn-danger {
+  background: var(--accent-red-soft);
+  border-color: var(--accent-red-border);
+  color: var(--accent-red);
+}
+
+.btn-danger:hover {
+  background: var(--accent-red);
+  border-color: var(--accent-red);
+  color: #ffffff;
+}
+
+.btn-danger.active {
+  background: var(--accent-red);
+  border-color: var(--accent-red);
+  color: #ffffff;
+}
+
+.panel-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.hud-pill {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-pill);
+}
+
+/* Smooth panel morph/slide transitions (transform + opacity only, <= 280ms) */
+.slide-left-enter-active,
+.slide-left-leave-active,
+.slide-right-enter-active,
+.slide-right-leave-active,
+.pop-up-enter-active,
+.pop-up-leave-active,
+.pfd-fold-enter-active,
+.pfd-fold-leave-active,
+.toolbar-drop-enter-active,
+.toolbar-drop-leave-active {
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms ease;
+}
+
+.slide-left-enter-from,
+.slide-left-leave-to {
+  opacity: 0;
+  transform: translateX(-18px) scale(0.98);
+}
+
+.slide-right-enter-from,
+.slide-right-leave-to {
+  opacity: 0;
+  transform: translateX(18px) scale(0.98);
+}
+
+.pop-up-enter-from,
+.pop-up-leave-to {
+  opacity: 0;
+  transform: translate(-50%, 14px) scale(0.97);
+}
+
+.pfd-fold-enter-from,
+.pfd-fold-leave-to {
+  opacity: 0;
+  transform: translateY(-10px) scale(0.985);
+}
+
+.toolbar-drop-enter-from,
+.toolbar-drop-leave-to {
+  opacity: 0;
+  transform: translateY(6px) scale(0.98);
+}
+
+/* 电影运镜脉冲微光点（仅 opacity + transform） */
+@keyframes hudPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.76);
+  }
+}
+
+.pulse-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--accent-cyan);
+  animation: hudPulse 1.5s ease-in-out infinite;
+}
+
+input[type='range'] {
+  width: 100%;
+  accent-color: var(--accent-cyan);
+  cursor: pointer;
+}
+
+input[type='text'] {
+  font-size: 16px;
+}
+
+/* 暗夜细滚动条 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+@media (max-width: 900px) {
+  .btn {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

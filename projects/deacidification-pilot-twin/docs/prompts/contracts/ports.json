@@ -1,0 +1,605 @@
+{
+  "schemaVersion": 1,
+  "project": "deacidification-pilot-twin-100L",
+  "units": "meter",
+  "coordinateSystem": {
+    "threeJs": {
+      "x": "east (+X process flow direction)",
+      "y": "up (+Y elevation, skid top = 0.14, vacuum mezzanine top = 3.31)",
+      "z": "south (+Z front viewing side)"
+    },
+    "blenderToThree": "(x_three, y_three, z_three) = (x_bl, z_bl, -y_bl)"
+  },
+  "ports": [
+    {
+      "portId": "P-V101-OUT",
+      "equipmentId": "RAW_OIL_TANK",
+      "equipmentCode": "V-101",
+      "role": "outlet",
+      "medium": "raw_oil",
+      "from": "RAW_OIL_TANK",
+      "to": "TEE-FEED-01",
+      "xyz": [-9.5, 0.42, 0.2],
+      "diameter": 0.13,
+      "normal": [0, -1, 0],
+      "flowKey": "feedOil",
+      "description": "原料油罐锥底出料口（接原料计量泵）"
+    },
+    {
+      "portId": "P-V102-OUT",
+      "equipmentId": "PREMIX_TANK",
+      "equipmentCode": "V-102",
+      "role": "outlet",
+      "medium": "glycerol_enzyme_premix",
+      "from": "PREMIX_TANK",
+      "to": "TEE-FEED-01",
+      "xyz": [-7.2, 0.48, 0.2],
+      "diameter": 0.12,
+      "normal": [0, -1, 0],
+      "flowKey": "feedOil",
+      "description": "甘油-酶预混罐锥底出料口（接预混计量泵）"
+    },
+    {
+      "portId": "P-R201-FEED",
+      "equipmentId": "REACTOR_100L",
+      "equipmentCode": "R-201",
+      "role": "inlet",
+      "medium": "raw_oil_premix_feed",
+      "from": "TEE-FEED-01",
+      "to": "REACTOR_100L",
+      "xyz": [-4.55, 3.05, 0.2],
+      "diameter": 0.13,
+      "normal": [-1, 0, 0],
+      "flowKey": "feedOil",
+      "description": "100 L 三电机反应釜顶左投料法兰口"
+    },
+    {
+      "portId": "P-R201-VAC",
+      "equipmentId": "REACTOR_100L",
+      "equipmentCode": "R-201",
+      "role": "outlet",
+      "medium": "vacuum_vapor",
+      "from": "REACTOR_100L",
+      "to": "VACUUM_CONDENSER",
+      "xyz": [-4.1, 3.3, -0.35],
+      "diameter": 0.124,
+      "normal": [0, 1, 0],
+      "flowKey": "vacuumExhaust",
+      "description": "反应釜顶部气相抽真空脱水口"
+    },
+    {
+      "portId": "P-VC101-IN",
+      "equipmentId": "VACUUM_CONDENSER",
+      "equipmentCode": "VC-101",
+      "role": "inlet",
+      "medium": "vacuum_vapor",
+      "from": "REACTOR_100L",
+      "to": "VACUUM_CONDENSER",
+      "xyz": [-4.2, 4.95, -2.1],
+      "diameter": 0.124,
+      "normal": [0, 1, 0],
+      "flowKey": "vacuumExhaust",
+      "description": "冷凝捕集罐顶部水汽入口"
+    },
+    {
+      "portId": "P-VC101-COND-OUT",
+      "equipmentId": "VACUUM_CONDENSER",
+      "equipmentCode": "VC-101",
+      "role": "internal_outlet",
+      "medium": "vacuum_tail_gas",
+      "from": "VACUUM_CONDENSER",
+      "to": "VACUUM_CONDENSER",
+      "xyz": [-3.75, 4.45, -2.1],
+      "diameter": 0.112,
+      "normal": [1, 0, 0],
+      "flowKey": "vacuumExhaust",
+      "description": "冷凝捕集罐尾气出口（至真空泵组）"
+    },
+    {
+      "portId": "P-VC101-PUMP-IN",
+      "equipmentId": "VACUUM_CONDENSER",
+      "equipmentCode": "VC-101",
+      "role": "internal_inlet",
+      "medium": "vacuum_tail_gas",
+      "from": "VACUUM_CONDENSER",
+      "to": "VACUUM_CONDENSER",
+      "xyz": [-2.45, 4.45, -2.1],
+      "diameter": 0.112,
+      "normal": [-1, 0, 0],
+      "flowKey": "vacuumExhaust",
+      "description": "真空泵组抽气入口（对应 PIC-01 负压测控）"
+    },
+    {
+      "portId": "P-R201-PSV",
+      "equipmentId": "REACTOR_100L",
+      "equipmentCode": "R-201",
+      "role": "safety_relief",
+      "medium": "relief_vapor",
+      "from": "REACTOR_100L",
+      "to": "ATMOSPHERE_VENT",
+      "xyz": [-2.38, 3.56, 0.45],
+      "diameter": 0.16,
+      "normal": [0, 1, 0],
+      "flowKey": null,
+      "description": "顶部安全泄压/破空阀接口（对应 PSV-01）"
+    },
+    {
+      "portId": "P-R201-DISCH",
+      "equipmentId": "REACTOR_100L",
+      "equipmentCode": "R-201",
+      "role": "outlet",
+      "medium": "deacidified_emulsion",
+      "from": "REACTOR_100L",
+      "to": "SETTLER_1",
+      "xyz": [-3.4, 0.56, 0.2],
+      "diameter": 0.144,
+      "normal": [0, -1, 0],
+      "flowKey": "reactorOut",
+      "description": "反应釜底出料法兰口（经出料调节阀送一级静置罐）"
+    },
+    {
+      "portId": "P-S301-IN",
+      "equipmentId": "SETTLER_1",
+      "equipmentCode": "S-301",
+      "role": "inlet",
+      "medium": "deacidified_emulsion",
+      "from": "REACTOR_100L",
+      "to": "SETTLER_1",
+      "xyz": [0.6, 3.32, 0.2],
+      "diameter": 0.144,
+      "normal": [0, 1, 0],
+      "flowKey": "reactorOut",
+      "description": "一级静置分层罐顶部主进料口"
+    },
+    {
+      "portId": "P-S301-OFFSPEC-IN",
+      "equipmentId": "SETTLER_1",
+      "equipmentCode": "S-301",
+      "role": "inlet",
+      "medium": "offspec_oil",
+      "from": "TEE-FIN-01",
+      "to": "SETTLER_1",
+      "xyz": [0.2, 3.55, 0.2],
+      "diameter": 0.128,
+      "normal": [0, 1, 0],
+      "flowKey": "offspecReturn",
+      "description": "一级静置分层罐顶部不合格油回流入口"
+    },
+    {
+      "portId": "P-S301-OIL-OUT",
+      "equipmentId": "SETTLER_1",
+      "equipmentCode": "S-301",
+      "role": "outlet",
+      "medium": "stage1_upper_oil",
+      "from": "SETTLER_1",
+      "to": "SETTLER_2",
+      "xyz": [1.42, 1.55, 0.2],
+      "diameter": 0.136,
+      "normal": [1, 0, 0],
+      "flowKey": "stage1Oil",
+      "description": "一级静置罐中侧上层油抽出口"
+    },
+    {
+      "portId": "P-S301-ENZ-OUT",
+      "equipmentId": "SETTLER_1",
+      "equipmentCode": "S-301",
+      "role": "outlet",
+      "medium": "glycerol_enzyme_bottom",
+      "from": "SETTLER_1",
+      "to": "TEE-ENZ-01",
+      "xyz": [0.6, 0.34, 0.2],
+      "diameter": 0.128,
+      "normal": [0, -1, 0],
+      "flowKey": "enzymeCollect",
+      "description": "一级静置罐锥底甘油-酶排出口"
+    },
+    {
+      "portId": "P-S302-IN",
+      "equipmentId": "SETTLER_2",
+      "equipmentCode": "S-302",
+      "role": "inlet",
+      "medium": "stage1_upper_oil",
+      "from": "SETTLER_1",
+      "to": "SETTLER_2",
+      "xyz": [3.8, 3.32, 0.2],
+      "diameter": 0.136,
+      "normal": [0, 1, 0],
+      "flowKey": "stage1Oil",
+      "description": "二级静置分层罐顶部油相入口"
+    },
+    {
+      "portId": "P-S302-OIL-OUT",
+      "equipmentId": "SETTLER_2",
+      "equipmentCode": "S-302",
+      "role": "outlet",
+      "medium": "stage2_deacidified_oil",
+      "from": "SETTLER_2",
+      "to": "FINISHED_TANK",
+      "xyz": [4.62, 1.55, 0.2],
+      "diameter": 0.144,
+      "normal": [1, 0, 0],
+      "flowKey": "stage2Oil",
+      "description": "二级静置罐中侧上层脱酸油抽出口"
+    },
+    {
+      "portId": "P-S302-ENZ-OUT",
+      "equipmentId": "SETTLER_2",
+      "equipmentCode": "S-302",
+      "role": "outlet",
+      "medium": "glycerol_enzyme_bottom",
+      "from": "SETTLER_2",
+      "to": "TEE-ENZ-01",
+      "xyz": [3.8, 0.34, 0.2],
+      "diameter": 0.12,
+      "normal": [0, -1, 0],
+      "flowKey": "enzymeCollect",
+      "description": "二级静置罐锥底甘油-酶排出口"
+    },
+    {
+      "portId": "P-V401-IN",
+      "equipmentId": "RECOVERY_TANK",
+      "equipmentCode": "V-401",
+      "role": "inlet",
+      "medium": "glycerol_enzyme_bottom",
+      "from": "TEE-ENZ-01",
+      "to": "RECOVERY_TANK",
+      "xyz": [6.8, 2.75, 0.2],
+      "diameter": 0.128,
+      "normal": [0, 1, 0],
+      "flowKey": "enzymeCollect",
+      "description": "甘油-酶回收罐顶部汇合回收入口"
+    },
+    {
+      "portId": "P-V401-OUT",
+      "equipmentId": "RECOVERY_TANK",
+      "equipmentCode": "V-401",
+      "role": "outlet",
+      "medium": "glycerol_enzyme_recycle",
+      "from": "RECOVERY_TANK",
+      "to": "REACTOR_100L",
+      "xyz": [7.48, 1.25, 0.2],
+      "diameter": 0.128,
+      "normal": [1, 0, 0],
+      "flowKey": "enzymeRecycle",
+      "description": "甘油-酶回收罐侧出料口（接套用回流泵）"
+    },
+    {
+      "portId": "P-R201-RECYCLE",
+      "equipmentId": "REACTOR_100L",
+      "equipmentCode": "R-201",
+      "role": "inlet",
+      "medium": "glycerol_enzyme_recycle",
+      "from": "RECOVERY_TANK",
+      "to": "REACTOR_100L",
+      "xyz": [-2.75, 3.45, 0.0],
+      "diameter": 0.128,
+      "normal": [0, 1, 0],
+      "flowKey": "enzymeRecycle",
+      "description": "反应釜顶部甘油-酶套用回流入口"
+    },
+    {
+      "portId": "P-V501-IN",
+      "equipmentId": "FINISHED_TANK",
+      "equipmentCode": "V-501",
+      "role": "inlet",
+      "medium": "stage2_deacidified_oil",
+      "from": "SETTLER_2",
+      "to": "FINISHED_TANK",
+      "xyz": [9.8, 3.55, 0.2],
+      "diameter": 0.144,
+      "normal": [0, 1, 0],
+      "flowKey": "stage2Oil",
+      "description": "成品罐顶部合格脱酸油入口"
+    },
+    {
+      "portId": "P-V501-OUT",
+      "equipmentId": "FINISHED_TANK",
+      "equipmentCode": "V-501",
+      "role": "outlet",
+      "medium": "finished_oil",
+      "from": "FINISHED_TANK",
+      "to": "TEE-FIN-01",
+      "xyz": [9.8, 0.34, 0.2],
+      "diameter": 0.136,
+      "normal": [0, -1, 0],
+      "flowKey": "finishedFill",
+      "description": "成品罐锥底总出料口"
+    },
+    {
+      "portId": "P-V501-SAMPLE",
+      "equipmentId": "FINISHED_TANK",
+      "equipmentCode": "V-501",
+      "role": "sampling",
+      "medium": "quality_sample",
+      "from": "FINISHED_TANK",
+      "to": "LAB_SAMPLING",
+      "xyz": [10.75, 1.54, 0.35],
+      "diameter": 0.09,
+      "normal": [1, 0, 0],
+      "flowKey": null,
+      "description": "成品罐终检取样口 S-02"
+    },
+    {
+      "portId": "BL-FILL-OUT",
+      "equipmentId": "FINISHED_TANK",
+      "equipmentCode": "V-501",
+      "role": "battery_limit",
+      "medium": "finished_oil",
+      "from": "TEE-FIN-01",
+      "to": "FILLING_STATION",
+      "xyz": [11.6, 0.26, 0.9],
+      "diameter": 0.136,
+      "normal": [1, 0, 0],
+      "flowKey": "finishedFill",
+      "description": "合格脱酸成品油去灌装界区出口"
+    }
+  ],
+  "teesAndManifolds": [
+    {
+      "nodeId": "TEE-FEED-01",
+      "xyz": [-6.0, 0.26, 0.9],
+      "flowKey": "feedOil",
+      "connectedPorts": ["P-V101-OUT", "P-V102-OUT", "P-R201-FEED"],
+      "description": "原料油与甘油-酶预混液汇合三通"
+    },
+    {
+      "nodeId": "TEE-ENZ-01",
+      "xyz": [3.8, 0.24, -0.85],
+      "flowKey": "enzymeCollect",
+      "connectedPorts": ["P-S301-ENZ-OUT", "P-S302-ENZ-OUT", "P-V401-IN"],
+      "description": "一级/二级静置罐锥底甘油-酶汇合三通"
+    },
+    {
+      "nodeId": "TEE-FIN-01",
+      "xyz": [10.9, 0.26, 0.9],
+      "flowKey": "offspecReturn",
+      "connectedPorts": ["P-V501-OUT", "BL-FILL-OUT", "P-S301-OFFSPEC-IN"],
+      "description": "成品罐合格灌装与不合格油回流切换三通阀组"
+    }
+  ],
+  "routes": [
+    {
+      "routeId": "RT-01-FEED-MAIN",
+      "flowKey": "feedOil",
+      "medium": "raw_oil",
+      "palette": "gold",
+      "diameter": 0.13,
+      "fromPort": "P-V101-OUT",
+      "toPort": "P-R201-FEED",
+      "waypoints": [
+        [-9.5, 0.42, 0.2],
+        [-9.5, 0.26, 0.9],
+        [-6.0, 0.26, 0.9],
+        [-5.3, 0.26, 0.2],
+        [-5.3, 3.05, 0.2],
+        [-4.55, 3.05, 0.2]
+      ],
+      "inlineDevices": [
+        { "kind": "pump", "id": "PUMP-FEED-OIL", "xyz": [-9.5, 0.32, 0.9] },
+        { "kind": "control_valve", "id": "FV-FEED-01", "controlTag": "SP_FEED_VALVE", "xyz": [-5.3, 1.45, 0.2] }
+      ],
+      "labelText": "原料/预混进料"
+    },
+    {
+      "routeId": "RT-02-FEED-PREMIX",
+      "flowKey": "feedOil",
+      "medium": "glycerol_enzyme_premix",
+      "palette": "gold",
+      "diameter": 0.12,
+      "fromPort": "P-V102-OUT",
+      "toPort": "TEE-FEED-01",
+      "waypoints": [
+        [-7.2, 0.48, 0.2],
+        [-7.2, 0.26, 0.9],
+        [-6.0, 0.26, 0.9]
+      ],
+      "inlineDevices": [
+        { "kind": "pump", "id": "PUMP-PREMIX", "xyz": [-7.2, 0.32, 0.9] }
+      ],
+      "labelText": "甘油-酶预混"
+    },
+    {
+      "routeId": "RT-03-VACUUM-RISER",
+      "flowKey": "vacuumExhaust",
+      "medium": "vacuum_vapor",
+      "palette": "vacuum",
+      "diameter": 0.124,
+      "fromPort": "P-R201-VAC",
+      "toPort": "P-VC101-IN",
+      "waypoints": [
+        [-4.1, 3.3, -0.35],
+        [-4.2, 4.95, -0.35],
+        [-4.2, 4.95, -2.1]
+      ],
+      "inlineDevices": [],
+      "labelText": "抽真空脱水"
+    },
+    {
+      "routeId": "RT-04-VACUUM-BRIDGE",
+      "flowKey": "vacuumExhaust",
+      "medium": "vacuum_tail_gas",
+      "palette": "vacuum",
+      "diameter": 0.112,
+      "fromPort": "P-VC101-COND-OUT",
+      "toPort": "P-VC101-PUMP-IN",
+      "waypoints": [
+        [-3.75, 4.45, -2.1],
+        [-2.75, 4.45, -2.1],
+        [-2.45, 4.45, -2.1]
+      ],
+      "inlineDevices": [],
+      "labelText": "冷凝尾气"
+    },
+    {
+      "routeId": "RT-05-REACTOR-OUT",
+      "flowKey": "reactorOut",
+      "medium": "deacidified_emulsion",
+      "palette": "blue",
+      "diameter": 0.144,
+      "fromPort": "P-R201-DISCH",
+      "toPort": "P-S301-IN",
+      "waypoints": [
+        [-3.4, 0.56, 0.2],
+        [-3.4, 0.26, 0.95],
+        [-1.1, 0.26, 0.95],
+        [-1.1, 3.55, 0.2],
+        [0.6, 3.55, 0.2],
+        [0.6, 3.32, 0.2]
+      ],
+      "inlineDevices": [
+        { "kind": "pump", "id": "PUMP-REACTOR-OUT", "xyz": [-2.2, 0.26, 0.95] },
+        { "kind": "control_valve", "id": "FV-DISCH-01", "controlTag": "SP_DISCHARGE_VALVE", "xyz": [-1.1, 1.55, 0.2] }
+      ],
+      "labelText": "反应出料"
+    },
+    {
+      "routeId": "RT-06-STAGE1-OIL",
+      "flowKey": "stage1Oil",
+      "medium": "stage1_upper_oil",
+      "palette": "gold",
+      "diameter": 0.136,
+      "fromPort": "P-S301-OIL-OUT",
+      "toPort": "P-S302-IN",
+      "waypoints": [
+        [1.42, 1.55, 0.2],
+        [2.2, 1.55, 0.2],
+        [2.2, 3.55, 0.2],
+        [3.8, 3.55, 0.2],
+        [3.8, 3.32, 0.2]
+      ],
+      "inlineDevices": [
+        { "kind": "pump", "id": "PUMP-STAGE1-OIL", "xyz": [1.85, 1.55, 0.2] }
+      ],
+      "labelText": "一级上层油"
+    },
+    {
+      "routeId": "RT-07-STAGE2-OIL",
+      "flowKey": "stage2Oil",
+      "medium": "stage2_deacidified_oil",
+      "palette": "gold",
+      "diameter": 0.144,
+      "fromPort": "P-S302-OIL-OUT",
+      "toPort": "P-V501-IN",
+      "waypoints": [
+        [4.62, 1.55, 0.2],
+        [5.4, 1.55, 0.2],
+        [5.4, 4.35, -0.55],
+        [9.8, 4.35, -0.55],
+        [9.8, 3.55, 0.2]
+      ],
+      "inlineDevices": [
+        { "kind": "pump", "id": "PUMP-STAGE2-OIL", "xyz": [5.05, 1.55, 0.2] }
+      ],
+      "rackSupports": [
+        { "x": 6.4, "yTop": 4.35, "z": -0.55 },
+        { "x": 8.6, "yTop": 4.35, "z": -0.55 }
+      ],
+      "labelText": "合格脱酸油"
+    },
+    {
+      "routeId": "RT-08-ENZYME-COLLECT-MAIN",
+      "flowKey": "enzymeCollect",
+      "medium": "glycerol_enzyme_bottom",
+      "palette": "blue",
+      "diameter": 0.128,
+      "fromPort": "P-S301-ENZ-OUT",
+      "toPort": "P-V401-IN",
+      "waypoints": [
+        [0.6, 0.34, 0.2],
+        [0.6, 0.24, -0.85],
+        [5.6, 0.24, -0.85],
+        [5.6, 3.15, -0.85],
+        [6.8, 3.15, 0.2],
+        [6.8, 2.75, 0.2]
+      ],
+      "inlineDevices": [
+        { "kind": "pump", "id": "PUMP-ENZ-COLLECT", "xyz": [5.0, 0.24, -0.85] }
+      ],
+      "labelText": "甘油-酶汇合回收"
+    },
+    {
+      "routeId": "RT-09-ENZYME-COLLECT-S2",
+      "flowKey": "enzymeCollect",
+      "medium": "glycerol_enzyme_bottom",
+      "palette": "blue",
+      "diameter": 0.12,
+      "fromPort": "P-S302-ENZ-OUT",
+      "toPort": "TEE-ENZ-01",
+      "waypoints": [
+        [3.8, 0.34, 0.2],
+        [3.8, 0.24, -0.85]
+      ],
+      "inlineDevices": [],
+      "labelText": "二级酶相排底"
+    },
+    {
+      "routeId": "RT-10-ENZYME-RECYCLE",
+      "flowKey": "enzymeRecycle",
+      "medium": "glycerol_enzyme_recycle",
+      "palette": "blue",
+      "diameter": 0.128,
+      "fromPort": "P-V401-OUT",
+      "toPort": "P-R201-RECYCLE",
+      "waypoints": [
+        [7.48, 1.25, 0.2],
+        [8.15, 1.25, 0.2],
+        [8.15, 4.8, -1.15],
+        [-2.75, 4.8, -1.15],
+        [-2.75, 3.45, 0.0]
+      ],
+      "inlineDevices": [
+        { "kind": "pump", "id": "PUMP-ENZ-RECYCLE", "xyz": [7.85, 1.25, 0.2] },
+        { "kind": "switch_valve", "id": "XV-RECYCLE-01", "controlTag": "SP_RECYCLE_ENZYME", "xyz": [8.15, 2.35, -0.35] }
+      ],
+      "rackSupports": [
+        { "x": -1.2, "yTop": 4.8, "z": -1.15 },
+        { "x": 2.4, "yTop": 4.8, "z": -1.15 },
+        { "x": 6.2, "yTop": 4.8, "z": -1.15 }
+      ],
+      "labelText": "甘油-酶套用回流"
+    },
+    {
+      "routeId": "RT-11-FINISHED-FILL",
+      "flowKey": "finishedFill",
+      "medium": "finished_oil",
+      "palette": "gold",
+      "diameter": 0.136,
+      "fromPort": "P-V501-OUT",
+      "toPort": "BL-FILL-OUT",
+      "waypoints": [
+        [9.8, 0.34, 0.2],
+        [9.8, 0.26, 0.9],
+        [11.6, 0.26, 0.9]
+      ],
+      "inlineDevices": [
+        { "kind": "pump", "id": "PUMP-FINISHED", "xyz": [10.65, 0.26, 0.9] }
+      ],
+      "labelText": "成品油灌装"
+    },
+    {
+      "routeId": "RT-12-OFFSPEC-RETURN",
+      "flowKey": "offspecReturn",
+      "medium": "offspec_oil",
+      "palette": "amber",
+      "diameter": 0.128,
+      "fromPort": "TEE-FIN-01",
+      "toPort": "P-S301-OFFSPEC-IN",
+      "waypoints": [
+        [10.9, 0.26, 0.9],
+        [11.2, 0.26, -1.55],
+        [11.2, 5.45, -1.55],
+        [0.2, 5.45, -1.55],
+        [0.2, 3.55, 0.2]
+      ],
+      "inlineDevices": [
+        { "kind": "switch_valve", "id": "XV-OFFSPEC-01", "controlTag": "SP_OFFSPEC_RETURN", "xyz": [11.2, 1.35, -1.55] }
+      ],
+      "rackSupports": [
+        { "x": 1.6, "yTop": 5.45, "z": -1.55 },
+        { "x": 5.8, "yTop": 5.45, "z": -1.55 },
+        { "x": 9.8, "yTop": 5.45, "z": -1.55 }
+      ],
+      "labelText": "不合格油回流"
+    }
+  ]
+}
