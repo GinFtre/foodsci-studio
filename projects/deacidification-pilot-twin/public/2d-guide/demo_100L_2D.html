@@ -1,0 +1,2528 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>100 L 界面强化脱酸中试装置 · 2D 半动态工艺流程演示</title>
+  <style>
+    :root {
+      --bg-page: #F6F8FB;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --border-subtle: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --accent-blue: #0D7EA2;
+      --accent-blue-dark: #095F7B;
+      --accent-blue-soft: #E6F4F8;
+      --accent-red: #C8372D;
+      --accent-red-soft: #FEF2F2;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.11);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --ease-morph: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--accent-blue);
+      outline-offset: 2px;
+    }
+
+    /* ==================== LAYOUT ==================== */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      height: 100dvh;
+      width: 100%;
+      background: var(--bg-page);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 18px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      z-index: 20;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--text-primary);
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-text p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .topbar-controls::-webkit-scrollbar {
+      display: none;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      transition: transform 150ms var(--ease-morph), background-color 180ms ease, border-color 180ms ease, color 180ms ease, opacity 180ms ease;
+    }
+
+    .btn:hover {
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn.is-active {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #FFFFFF;
+    }
+
+    .btn.is-active:hover {
+      background: var(--accent-blue-dark);
+      border-color: var(--accent-blue-dark);
+    }
+
+    .btn-alert.is-active {
+      background: var(--accent-red);
+      border-color: var(--accent-red);
+      color: #FFFFFF;
+    }
+
+    .btn-primary {
+      background: var(--text-primary);
+      border-color: var(--text-primary);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: #1E293B;
+      border-color: #1E293B;
+    }
+
+    .btn-primary.is-playing {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+    }
+
+    .btn-icon-only {
+      width: 36px;
+      padding: 0;
+    }
+
+    .divider-v {
+      width: 1px;
+      height: 20px;
+      background: var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    /* ==================== STAGE ==================== */
+    .stage-viewport {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      background: #FFFFFF;
+      background-image: radial-gradient(#E5EBF2 1px, transparent 1px);
+      background-size: 24px 24px;
+      touch-action: none;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .stage-viewport.is-dragging {
+      cursor: grabbing;
+    }
+
+    .stage-camera {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-origin: 0 0;
+      transition: transform 380ms var(--ease-morph);
+    }
+
+    .stage-viewport.is-dragging .stage-camera {
+      transition: none;
+    }
+
+    #process-svg {
+      width: 100%;
+      height: 100%;
+      max-width: 2080px;
+      max-height: 1040px;
+      display: block;
+      overflow: visible;
+    }
+
+    /* ==================== SVG TEXT STYLES ==================== */
+    .font-main { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", "SimHei", sans-serif; }
+    .svg-title { font-size: 27px; font-weight: 700; fill: #1C384D; }
+    .svg-subtitle { font-size: 14.5px; font-weight: 400; fill: #4C687A; }
+    .sec-label { font-size: 15.5px; font-weight: 700; fill: #1F3B52; }
+    .eq-title { font-size: 14.5px; font-weight: 700; fill: #1E3A50; }
+    .eq-sub { font-size: 11.5px; fill: #4E6779; }
+    .pipe-note { font-size: 12.5px; fill: #2E485B; }
+    .pipe-note-blue { font-size: 12.5px; fill: #0A6A89; font-weight: 500; }
+    .pipe-note-brown { font-size: 12.5px; fill: #99610D; font-weight: 500; }
+    .inst-code { font-size: 10.5px; font-weight: 700; fill: #B3261E; }
+    .inst-code-sm { font-size: 9.5px; font-weight: 700; fill: #B3261E; }
+    .inst-label { font-size: 11.5px; fill: #8C231D; font-weight: 500; }
+    .inline-label { font-size: 11px; fill: #234157; font-weight: 600; }
+    .legend-text { font-size: 12px; fill: #294154; }
+    .footnote { font-size: 11.5px; fill: #5E7382; }
+
+    /* ==================== SEMI-DYNAMIC MOTION ==================== */
+    .eq-zone,
+    .pipe-group,
+    .port-node,
+    #layer-detection-ports {
+      transition: opacity 280ms var(--ease-morph);
+    }
+
+    .is-stage-focused .eq-zone.is-dimmed { opacity: 0.30; }
+    .is-stage-focused .pipe-group.is-dimmed { opacity: 0.20; }
+    .is-stage-focused .port-node.is-dimmed { opacity: 0.24; }
+
+    .ports-hidden #layer-detection-ports {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Animated flow stream & tracer particles */
+    .flow-stream {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 10 18;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 240ms ease;
+    }
+
+    .pipe-group.is-flowing .flow-stream {
+      opacity: 0.9;
+      animation: flow-dash 1.15s linear infinite;
+    }
+
+    @keyframes flow-dash {
+      from { stroke-dashoffset: 56; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    .tracer-group {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 260ms ease;
+    }
+
+    .pipe-group.is-flowing .tracer-group {
+      opacity: 1;
+    }
+
+    /* Agitator oscillation (transform only) */
+    .agitator-blade {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .is-agitating .agitator-blade {
+      animation: blade-spin-2d 1.35s ease-in-out infinite;
+    }
+
+    @keyframes blade-spin-2d {
+      0%, 100% { transform: scaleX(1); }
+      50% { transform: scaleX(0.38); }
+    }
+
+    /* High-speed shear homogenizer waves */
+    .shear-wave {
+      transform-box: fill-box;
+      transform-origin: center;
+      opacity: 0.35;
+    }
+
+    .is-shearing .shear-wave {
+      animation: shear-pulse 0.68s ease-in-out infinite;
+    }
+
+    @keyframes shear-pulse {
+      0%, 100% { opacity: 0.25; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.16); }
+    }
+
+    /* Jacket heating glow */
+    .jacket-glow {
+      opacity: 0.48;
+      transition: opacity 280ms ease;
+    }
+
+    .is-heating .jacket-glow {
+      animation: heat-breathe 2.1s ease-in-out infinite;
+    }
+
+    @keyframes heat-breathe {
+      0%, 100% { opacity: 0.42; }
+      50% { opacity: 0.95; }
+    }
+
+    /* Pump running pulse halo */
+    .pump-halo {
+      fill: none;
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      pointer-events: none;
+    }
+
+    .pump-unit.is-running .pump-halo {
+      animation: pump-pulse 1.45s var(--ease-morph) infinite;
+    }
+
+    @keyframes pump-pulse {
+      0% { opacity: 0.78; transform: scale(0.96); }
+      100% { opacity: 0; transform: scale(1.54); }
+    }
+
+    /* Interactive detection ports */
+    .port-node {
+      cursor: pointer;
+    }
+
+    .port-hit-ring {
+      fill: transparent;
+      stroke: none;
+    }
+
+    .port-badge {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 160ms var(--ease-morph);
+    }
+
+    .port-node:hover .port-badge,
+    .port-node.is-selected .port-badge {
+      transform: scale(1.15);
+    }
+
+    .port-node.is-selected circle.port-circle {
+      fill: #C8372D;
+      stroke: #991B1B;
+    }
+
+    .port-node.is-selected text.inst-code,
+    .port-node.is-selected text.inst-code-sm {
+      fill: #FFFFFF;
+    }
+
+    .port-pulse {
+      fill: none;
+      stroke: #C8372D;
+      stroke-width: 2;
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      pointer-events: none;
+    }
+
+    .port-node.is-highlight .port-pulse {
+      animation: port-ping 1.75s var(--ease-morph) infinite;
+    }
+
+    @keyframes port-ping {
+      0% { opacity: 0.7; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1.58); }
+    }
+
+    /* ==================== FLOATING HUD ==================== */
+    /* Zoom Controls (Top Right - sits in clear canvas corner) */
+    .zoom-controls {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 12;
+    }
+
+    .zoom-controls .btn {
+      width: 36px;
+      min-height: 36px;
+      padding: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .zoom-readout {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 3px 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Docked Narration & 5-Probe Bar (zero overlap with canvas) */
+    .narration-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 8px 18px;
+      background: #FAFCFF;
+      border-top: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+      z-index: 18;
+    }
+
+    .stage-banner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+      transition: transform 240ms var(--ease-morph), opacity 200ms ease;
+    }
+
+    .stage-banner.is-updating {
+      opacity: 0.65;
+      transform: translateY(2px);
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-blue-soft);
+      color: var(--accent-blue-dark);
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .step-badge.is-alert {
+      background: var(--accent-red-soft);
+      color: var(--accent-red);
+    }
+
+    .stage-text {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stage-banner h2 {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stage-banner p {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* 5 Online Probes Compact Strip */
+    .probe-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      opacity: 1;
+      transform: translateX(0);
+      transition: transform 240ms var(--ease-morph), opacity 200ms ease;
+    }
+
+    .probe-strip.is-hidden {
+      opacity: 0;
+      transform: translateX(8px);
+      pointer-events: none;
+    }
+
+    .probe-chip {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 5px;
+      padding: 5px 9px;
+      border-radius: 7px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      transition: transform 150ms var(--ease-morph), border-color 160ms ease, background-color 160ms ease;
+    }
+
+    .probe-chip:hover {
+      background: var(--accent-red-soft);
+      border-color: #FECACA;
+    }
+
+    .probe-chip:active {
+      transform: scale(0.95);
+    }
+
+    .probe-chip-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .probe-chip-val {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Port Detail Card */
+    .port-card {
+      position: absolute;
+      right: 16px;
+      bottom: 16px;
+      width: 320px;
+      max-width: calc(100% - 32px);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-md);
+      z-index: 16;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      transition: transform 240ms var(--ease-morph), opacity 200ms ease;
+    }
+
+    .port-card.is-hidden {
+      opacity: 0;
+      transform: translateY(10px) scale(0.97);
+      pointer-events: none;
+    }
+
+    .port-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .port-card-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .code-tag {
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--accent-red);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .zone-tag {
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .port-card-close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      color: var(--text-muted);
+      transition: transform 140ms var(--ease-morph), background-color 150ms ease, color 150ms ease;
+    }
+
+    .port-card-close:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .port-card-close:active {
+      transform: scale(0.92);
+    }
+
+    .port-card-title {
+      margin: 0 0 8px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .port-card-reading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+    }
+
+    .port-card-reading span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .port-card-reading strong {
+      font-size: 13.5px;
+      color: var(--accent-blue-dark);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .port-card-desc {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    /* ==================== BOTTOM CLIP BAR ==================== */
+    .bottom-dock {
+      position: relative;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-subtle);
+      padding: 10px 18px 12px;
+      z-index: 20;
+      flex-shrink: 0;
+    }
+
+    .autoplay-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2.5px;
+      overflow: hidden;
+    }
+
+    .autoplay-progress {
+      height: 100%;
+      width: 100%;
+      background: var(--accent-blue);
+      transform-origin: left center;
+      transform: scaleX(0);
+      opacity: 0;
+    }
+
+    .autoplay-progress.is-running {
+      opacity: 1;
+      animation: progress-fill var(--autoplay-ms, 6000ms) linear infinite;
+    }
+
+    @keyframes progress-fill {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    .dock-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .step-nav-arrows {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .step-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex: 1;
+      padding: 2px 0;
+    }
+
+    .step-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .step-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 150ms var(--ease-morph), background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+    }
+
+    .step-tab:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .step-tab:active {
+      transform: scale(0.96);
+    }
+
+    .step-tab.is-active {
+      background: var(--text-primary);
+      border-color: var(--text-primary);
+      color: #FFFFFF;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .step-tab.is-active .step-num {
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+    }
+
+    .dock-hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 1120px) {
+      .narration-bar { flex-direction: column; align-items: stretch; gap: 8px; padding: 8px 12px; }
+      .stage-banner p { white-space: normal; }
+      .probe-strip { overflow-x: auto; scrollbar-width: none; }
+      .probe-strip::-webkit-scrollbar { display: none; }
+    }
+
+    @media (max-width: 900px) {
+      .topbar { padding: 8px 12px; }
+      .brand-text p, .dock-hint { display: none; }
+      .btn, .step-tab { min-height: 44px; font-size: 13px; }
+      .zoom-controls .btn { width: 44px; min-height: 44px; }
+      .bottom-dock { padding: 8px 12px 10px; }
+    }
+
+    /* ==================== REDUCED MOTION ==================== */
+    @media (prefers-reduced-motion: reduce) {
+      .stage-camera, .stage-banner, .probe-strip, .port-card, .btn, .step-tab, .port-badge,
+      .eq-zone, .pipe-group, .port-node {
+        transition: none !important;
+      }
+      .pipe-group.is-flowing .flow-stream,
+      .is-agitating .agitator-blade,
+      .is-shearing .shear-wave,
+      .is-heating .jacket-glow,
+      .pump-unit.is-running .pump-halo,
+      .port-node.is-highlight .port-pulse,
+      .autoplay-progress.is-running {
+        animation: none !important;
+      }
+      .tracer-group { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header & Presentation Controls -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <h1>100 L 界面强化脱酸中试装置</h1>
+          <p>2D 半动态工艺片段演示 · 28 处检测口与在线探头交互</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <button id="btn-play" class="btn btn-primary" type="button" aria-pressed="false">
+          <svg id="icon-play" viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          <svg id="icon-pause" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" style="display:none"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+          <span class="btn-label">自动连播</span>
+        </button>
+
+        <button id="btn-focus" class="btn is-active" type="button" aria-pressed="true" title="切换片段时自动平滑推近当前工段 (快捷键 F)">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/></svg>
+          <span>镜头聚焦</span>
+        </button>
+
+        <button id="btn-reject" class="btn btn-alert" type="button" aria-pressed="false" title="切换演示成品复检不合格回流工况">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          <span>复检回流</span>
+        </button>
+
+        <button id="btn-ports" class="btn is-active" type="button" aria-pressed="true" title="显示或隐藏 28 处检测口与探头">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>28 处位号</span>
+        </button>
+
+        <span class="divider-v" aria-hidden="true"></span>
+
+        <button id="btn-fullscreen" class="btn btn-icon-only" type="button" title="全屏演示" aria-label="全屏演示">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        </button>
+
+        <button id="btn-reset" class="btn" type="button" title="重置全景视图 (快捷键 R)">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>全景</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main 2D Interactive Process Stage (100% unobstructed canvas) -->
+    <main id="stage-viewport" class="stage-viewport" aria-label="2D 工艺流程动态演示画布">
+      <!-- Top-right Zoom Controls -->
+      <div class="zoom-controls" aria-label="视图缩放控制">
+        <button id="btn-zoom-in" class="btn" type="button" title="放大" aria-label="放大">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div id="zoom-readout" class="zoom-readout">100%</div>
+        <button id="btn-zoom-out" class="btn" type="button" title="缩小" aria-label="缩小">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+      </div>
+
+      <!-- Port Detail Popover Card -->
+      <article id="port-card" class="port-card is-hidden" aria-live="polite">
+        <div class="port-card-head">
+          <div class="port-card-badges">
+            <span id="port-card-code" class="code-tag">AI-01</span>
+            <span id="port-card-zone" class="zone-tag">100 L 反应釜</span>
+          </div>
+          <button id="port-card-close" class="port-card-close" type="button" aria-label="关闭详情">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <h3 id="port-card-title" class="port-card-title">在线酸价探头</h3>
+        <div class="port-card-reading">
+          <span>示范运行状态</span>
+          <strong id="port-card-reading">0.42 mg KOH/g</strong>
+        </div>
+        <p id="port-card-desc" class="port-card-desc"></p>
+      </article>
+
+      <!-- Camera Wrapper for Morph Pan/Zoom -->
+      <div id="stage-camera" class="stage-camera">
+        <svg id="process-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2080 1040" width="2080" height="1040">
+          <defs>
+            <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0D7EA2"/>
+            </marker>
+            <marker id="arrow-brown" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B57614"/>
+            </marker>
+            <marker id="arrow-grey" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#7A8691"/>
+            </marker>
+
+            <linearGradient id="glass-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#D9F0F8" stop-opacity="0.72"/>
+              <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.38"/>
+              <stop offset="100%" stop-color="#B9E1F0" stop-opacity="0.65"/>
+            </linearGradient>
+
+            <!-- Reusable Motion Paths for Native 60fps Tracer Particles -->
+            <path id="mp-feed-oil" d="M 112 480 L 112 646 L 372 646 L 372 396 L 443 396"/>
+            <path id="mp-feed-premix" d="M 222 480 L 222 646 L 372 646 L 372 396 L 443 396"/>
+            <path id="mp-vac-1" d="M 466 358 L 466 199"/>
+            <path id="mp-vac-2" d="M 574 158 L 651 158"/>
+            <path id="mp-discharge" d="M 558 630 L 558 768 L 842 768 L 842 308 L 908 308 L 908 346"/>
+            <path id="mp-oil1" d="M 1012 554 L 1156 554 L 1156 308 L 1228 308 L 1228 346"/>
+            <path id="mp-oil2" d="M 1332 554 L 1478 554 L 1478 264 L 1728 264 A 10 10 0 0 1 1748 264 L 1838 264 L 1838 338"/>
+            <path id="mp-enzyme-1" d="M 936 632 L 936 768 L 1506 768 L 1506 344 L 1558 344 L 1558 378"/>
+            <path id="mp-enzyme-2" d="M 1256 632 L 1256 768 L 1506 768 L 1506 344 L 1558 344 L 1558 378"/>
+            <path id="mp-recycle" d="M 1650 554 L 1738 554 L 1738 224 L 974 224 A 10 10 0 0 0 954 224 L 646 224 L 646 352"/>
+            <path id="mp-product-out" d="M 1876 656 L 1876 768 L 2062 768"/>
+            <path id="mp-reject-return" d="M 1876 656 L 1876 768 L 1976 768 L 1976 686 L 2044 686 L 2044 180 L 964 180 L 964 344"/>
+          </defs>
+
+          <!-- Canvas Background -->
+          <rect x="0" y="0" width="2080" height="1040" fill="#FFFFFF" fill-opacity="0.72"/>
+
+          <!-- ==================== HEADER ==================== -->
+          <g id="layer-header" class="font-main">
+            <text x="1040" y="38" text-anchor="middle" class="svg-title">100 L 界面强化脱酸中试装置（三电机反应釜）</text>
+            <text x="1040" y="63" text-anchor="middle" class="svg-subtitle">简化工艺与全量检测口集成示意图（含甘油-酶预混、抽真空脱水及两级静置双口分相回收）</text>
+            <line x1="44" y1="78" x2="2036" y2="78" stroke="#E4ECF1" stroke-width="1.2"/>
+          </g>
+
+          <!-- ==================== LAYER 1: BASE EQUIPMENT ==================== -->
+          <g id="layer-base-equipment" class="font-main">
+
+            <!-- 1. Zone 1: Feed & Glycerol-Enzyme Premix -->
+            <g id="eq-feed-zone" class="eq-zone" data-zone="feed">
+              <text x="172" y="276" text-anchor="middle" class="sec-label">供料与甘油-酶预混</text>
+
+              <!-- Raw Oil Tank -->
+              <path d="M 76 340 L 76 468 A 36 11 0 0 0 148 468 L 148 340 Z" fill="#F4F7FA" stroke="#2C475E" stroke-width="2"/>
+              <rect x="81" y="416" width="62" height="47" rx="1" fill="#FAD98B" fill-opacity="0.62"/>
+              <ellipse cx="112" cy="340" rx="36" ry="11" fill="#E6EEF4" stroke="#2C475E" stroke-width="2"/>
+              <ellipse cx="112" cy="468" rx="36" ry="11" fill="none" stroke="#2C475E" stroke-width="1.3" stroke-dasharray="3,2"/>
+              <line x1="86" y1="476" x2="86" y2="504" stroke="#2C475E" stroke-width="2.2"/>
+              <line x1="138" y1="476" x2="138" y2="504" stroke="#2C475E" stroke-width="2.2"/>
+              <text x="112" y="382" text-anchor="middle" class="eq-title" font-size="13.5">原料油罐</text>
+              <text x="112" y="402" text-anchor="middle" class="eq-sub">待脱酸油脂</text>
+
+              <!-- Glycerol-Enzyme Premix Tank -->
+              <path d="M 184 352 L 184 468 A 38 11 0 0 0 260 468 L 260 352 Z" fill="#F4F7FA" stroke="#2C475E" stroke-width="2"/>
+              <rect x="189" y="418" width="66" height="45" rx="1" fill="#E3C39B" fill-opacity="0.72"/>
+              <ellipse cx="222" cy="352" rx="38" ry="11" fill="#E6EEF4" stroke="#2C475E" stroke-width="2"/>
+              <ellipse cx="222" cy="468" rx="38" ry="11" fill="none" stroke="#2C475E" stroke-width="1.3" stroke-dasharray="3,2"/>
+              <!-- Premix Stirrer -->
+              <rect x="212" y="314" width="20" height="17" rx="2" fill="#DCE5EC" stroke="#2C475E" stroke-width="1.6"/>
+              <line x1="222" y1="331" x2="222" y2="370" stroke="#4D6678" stroke-width="2"/>
+              <line x1="222" y1="422" x2="222" y2="452" stroke="#4D6678" stroke-width="2"/>
+              <g class="agitator-blade">
+                <line x1="204" y1="452" x2="240" y2="452" stroke="#4D6678" stroke-width="2.4"/>
+                <line x1="204" y1="447" x2="204" y2="457" stroke="#4D6678" stroke-width="2"/>
+                <line x1="240" y1="447" x2="240" y2="457" stroke="#4D6678" stroke-width="2"/>
+              </g>
+              <line x1="252" y1="304" x2="252" y2="340" stroke="#B57614" stroke-width="2" marker-end="url(#arrow-brown)"/>
+              <text x="260" y="314" text-anchor="start" class="pipe-note-brown" font-size="11.5">甘油 + 酶投料</text>
+              <line x1="194" y1="476" x2="194" y2="504" stroke="#2C475E" stroke-width="2.2"/>
+              <line x1="250" y1="476" x2="250" y2="504" stroke="#2C475E" stroke-width="2.2"/>
+              <text x="222" y="391" text-anchor="middle" class="eq-title" font-size="13">甘油-酶</text>
+              <text x="222" y="409" text-anchor="middle" class="eq-title" font-size="13">预混罐</text>
+            </g>
+
+            <!-- 2. Vacuum & Condenser Dehydration System -->
+            <g id="eq-vacuum-system" class="eq-zone" data-zone="vacuum">
+              <rect x="442" y="122" width="132" height="72" rx="4" fill="#F2F4F6" stroke="#7A8691" stroke-width="2"/>
+              <rect x="446" y="172" width="124" height="18" rx="1" fill="#CFE6F3" fill-opacity="0.75"/>
+              <path d="M 458 140 L 468 148 L 458 156 L 468 164" fill="none" stroke="#5E7382" stroke-width="1.6"/>
+              <text x="515" y="149" text-anchor="middle" class="eq-title" font-size="13.5" fill="#3B4954">冷凝捕集罐</text>
+              <text x="515" y="167" text-anchor="middle" class="eq-sub">真空脱水捕集</text>
+
+              <rect x="656" y="126" width="160" height="64" rx="4" fill="#F2F4F6" stroke="#7A8691" stroke-width="2"/>
+              <text x="736" y="154" text-anchor="middle" class="eq-title" font-size="13.5" fill="#3B4954">真空泵及控制系统</text>
+              <text x="736" y="174" text-anchor="middle" class="eq-sub">负压稳压连续除水</text>
+            </g>
+
+            <!-- 3. Zone 2: 100 L Three-Motor Reactor -->
+            <g id="eq-reactor-100L" class="eq-zone" data-zone="reactor">
+              <!-- Outer Heating Jacket Glow -->
+              <rect class="jacket-glow" x="438" y="408" width="10" height="186" fill="#FDE6C4"/>
+              <rect class="jacket-glow" x="668" y="408" width="10" height="186" fill="#FDE6C4"/>
+              <path d="M 438 408 L 438 594 L 448 594 M 678 408 L 678 594 L 668 594" fill="none" stroke="#6E8CA0" stroke-width="1.8" stroke-dasharray="4,2"/>
+              <path d="M 438 408 L 448 408 M 668 408 L 678 408" stroke="#6E8CA0" stroke-width="1.8"/>
+
+              <!-- Main Reactor Vessel -->
+              <path d="M 448 368 L 448 602 A 110 22 0 0 0 668 602 L 668 368 Z" fill="#F4F7FA" stroke="#2C475E" stroke-width="2.2"/>
+              <path d="M 455 504 L 661 504 L 661 598 A 103 18 0 0 1 455 598 Z" fill="#FAD98B" fill-opacity="0.86" stroke="#C89432" stroke-width="1.2"/>
+              <ellipse cx="558" cy="368" rx="110" ry="19" fill="#E6EEF4" stroke="#2C475E" stroke-width="2.2"/>
+              <ellipse cx="558" cy="602" rx="110" ry="19" fill="none" stroke="#2C475E" stroke-width="1.3" stroke-dasharray="4,3"/>
+
+              <rect x="548" y="622" width="20" height="8" fill="#DCE5EC" stroke="#2C475E" stroke-width="1.6"/>
+              <line x1="544" y1="630" x2="572" y2="630" stroke="#2C475E" stroke-width="2.2"/>
+              <line x1="474" y1="615" x2="474" y2="646" stroke="#2C475E" stroke-width="2.4"/>
+              <line x1="642" y1="615" x2="642" y2="646" stroke="#2C475E" stroke-width="2.4"/>
+
+              <!-- Left Homogenizer -->
+              <rect x="485" y="298" width="22" height="26" rx="2" fill="#D4E8F2" stroke="#0D7EA2" stroke-width="1.8"/>
+              <line x1="489" y1="304" x2="503" y2="304" stroke="#0D7EA2" stroke-width="1.1"/>
+              <line x1="489" y1="310" x2="503" y2="310" stroke="#0D7EA2" stroke-width="1.1"/>
+              <line x1="489" y1="316" x2="503" y2="316" stroke="#0D7EA2" stroke-width="1.1"/>
+              <line x1="496" y1="324" x2="496" y2="556" stroke="#0D7EA2" stroke-width="2.2"/>
+              <rect x="486" y="556" width="20" height="24" rx="2" fill="#FFFFFF" stroke="#0D7EA2" stroke-width="1.8"/>
+              <line x1="491" y1="560" x2="491" y2="576" stroke="#0D7EA2" stroke-width="1.3"/>
+              <line x1="496" y1="560" x2="496" y2="576" stroke="#0D7EA2" stroke-width="1.3"/>
+              <line x1="501" y1="560" x2="501" y2="576" stroke="#0D7EA2" stroke-width="1.3"/>
+
+              <!-- Center Mechanical Agitator -->
+              <rect x="543" y="282" width="30" height="32" rx="2" fill="#DCE5EC" stroke="#2C475E" stroke-width="2"/>
+              <line x1="548" y1="289" x2="568" y2="289" stroke="#2C475E" stroke-width="1.2"/>
+              <line x1="548" y1="296" x2="568" y2="296" stroke="#2C475E" stroke-width="1.2"/>
+              <line x1="548" y1="303" x2="568" y2="303" stroke="#2C475E" stroke-width="1.2"/>
+              <line x1="558" y1="314" x2="558" y2="404" stroke="#3D5668" stroke-width="2.6"/>
+              <line x1="558" y1="496" x2="558" y2="588" stroke="#3D5668" stroke-width="2.6"/>
+              <g class="agitator-blade">
+                <path d="M 558 518 L 530 532 L 530 584 L 586 584 L 586 532 L 558 518" fill="none" stroke="#3D5668" stroke-width="2.4"/>
+                <rect x="545" y="562" width="26" height="10" rx="1" fill="#DCE5EC" stroke="#3D5668" stroke-width="1.8"/>
+              </g>
+
+              <!-- Right Homogenizer -->
+              <rect x="609" y="298" width="22" height="26" rx="2" fill="#D4E8F2" stroke="#0D7EA2" stroke-width="1.8"/>
+              <line x1="613" y1="304" x2="627" y2="304" stroke="#0D7EA2" stroke-width="1.1"/>
+              <line x1="613" y1="310" x2="627" y2="310" stroke="#0D7EA2" stroke-width="1.1"/>
+              <line x1="613" y1="316" x2="627" y2="316" stroke="#0D7EA2" stroke-width="1.1"/>
+              <line x1="620" y1="324" x2="620" y2="556" stroke="#0D7EA2" stroke-width="2.2"/>
+              <rect x="610" y="556" width="20" height="24" rx="2" fill="#FFFFFF" stroke="#0D7EA2" stroke-width="1.8"/>
+              <line x1="615" y1="560" x2="615" y2="576" stroke="#0D7EA2" stroke-width="1.3"/>
+              <line x1="620" y1="560" x2="620" y2="576" stroke="#0D7EA2" stroke-width="1.3"/>
+              <line x1="625" y1="560" x2="625" y2="576" stroke="#0D7EA2" stroke-width="1.3"/>
+
+              <!-- Animated Shear Dispersion Waves -->
+              <g class="shear-wave">
+                <path d="M 480 562 Q 474 568 480 574 M 512 562 Q 518 568 512 574" fill="none" stroke="#0D7EA2" stroke-width="1.8" stroke-dasharray="2.5,2"/>
+                <path d="M 604 562 Q 598 568 604 574 M 636 562 Q 642 568 636 574" fill="none" stroke="#0D7EA2" stroke-width="1.8" stroke-dasharray="2.5,2"/>
+              </g>
+
+              <text x="558" y="426" text-anchor="middle" class="eq-title" font-size="14.5">100 L 反应釜</text>
+              <text x="558" y="446" text-anchor="middle" class="eq-sub">界面强化脱酸</text>
+              <text x="558" y="465" text-anchor="middle" class="eq-sub">夹套加热与控温</text>
+              <text x="558" y="484" text-anchor="middle" class="eq-sub" fill="#0A6A89" font-weight="600">三电机强化混合</text>
+
+              <text x="438" y="668" text-anchor="middle" class="pipe-note" font-size="11.5">两侧高速均质</text>
+              <text x="438" y="684" text-anchor="middle" class="pipe-note" font-size="11.5">+ 中轴搅拌</text>
+            </g>
+
+            <!-- 4. Zone 3A: Stage-1 Settling Tank -->
+            <g id="eq-settling-tank-1" class="eq-zone" data-zone="settling1">
+              <text x="900" y="282" text-anchor="middle" class="sec-label">一级静置分层</text>
+
+              <rect class="jacket-glow" x="860" y="392" width="8" height="176" fill="#FDE6C4"/>
+              <rect class="jacket-glow" x="1004" y="392" width="8" height="154" fill="#FDE6C4"/>
+              <path d="M 860 392 L 860 568 L 868 568 M 1012 392 L 1012 546 L 1004 546" fill="none" stroke="#6E8CA0" stroke-width="1.8" stroke-dasharray="4,2"/>
+              <path d="M 860 392 L 868 392 M 1004 392 L 1012 392" stroke="#6E8CA0" stroke-width="1.8"/>
+
+              <path d="M 868 358 L 868 570 L 926 632 L 946 632 L 1004 570 L 1004 358 Z" fill="#F4F7FA" stroke="#2C475E" stroke-width="2.2"/>
+              <rect x="872" y="454" width="128" height="106" fill="#FAD98B" fill-opacity="0.86"/>
+              <polygon points="872,560 1000,560 1000,569 945,628 927,628 872,569" fill="#C98A3A" fill-opacity="0.78"/>
+              <line x1="872" y1="560" x2="1000" y2="560" stroke="#8C5308" stroke-width="1.8" stroke-dasharray="4,2"/>
+
+              <ellipse cx="936" cy="358" rx="68" ry="13" fill="#E6EEF4" stroke="#2C475E" stroke-width="2.2"/>
+              <rect x="1004" y="549" width="8" height="10" fill="#FDF4E3" stroke="#2C475E" stroke-width="1.5"/>
+              <line x1="1012" y1="546" x2="1012" y2="562" stroke="#2C475E" stroke-width="2"/>
+              <line x1="920" y1="632" x2="952" y2="632" stroke="#2C475E" stroke-width="2.4"/>
+
+              <rect x="923" y="438" width="26" height="162" rx="4" fill="url(#glass-grad)" stroke="#0D7EA2" stroke-width="2"/>
+              <line x1="925" y1="560" x2="947" y2="560" stroke="#C8372D" stroke-width="2.2"/>
+              <line x1="924" y1="464" x2="930" y2="464" stroke="#2C475E" stroke-width="1.2"/>
+              <line x1="924" y1="490" x2="930" y2="490" stroke="#2C475E" stroke-width="1.2"/>
+              <line x1="924" y1="516" x2="930" y2="516" stroke="#2C475E" stroke-width="1.2"/>
+              <line x1="924" y1="542" x2="930" y2="542" stroke="#2C475E" stroke-width="1.2"/>
+              <line x1="924" y1="584" x2="930" y2="584" stroke="#2C475E" stroke-width="1.2"/>
+
+              <text x="936" y="394" text-anchor="middle" class="eq-title" font-size="13.5">一级静置分层罐</text>
+              <text x="936" y="413" text-anchor="middle" class="eq-sub">夹套加热 + 玻璃视窗</text>
+              <text x="897" y="508" text-anchor="middle" font-size="10.5" fill="#7A4C06" font-weight="600">上层油</text>
+              <text x="973" y="574" text-anchor="middle" font-size="9.5" fill="#FFFFFF" font-weight="600">甘油酶</text>
+            </g>
+
+            <!-- 5. Zone 3B: Stage-2 Settling Tank -->
+            <g id="eq-settling-tank-2" class="eq-zone" data-zone="settling2">
+              <text x="1256" y="282" text-anchor="middle" class="sec-label">二级静置分层</text>
+
+              <rect class="jacket-glow" x="1180" y="392" width="8" height="176" fill="#FDE6C4"/>
+              <rect class="jacket-glow" x="1324" y="392" width="8" height="154" fill="#FDE6C4"/>
+              <path d="M 1180 392 L 1180 568 L 1188 568 M 1332 392 L 1332 546 L 1324 546" fill="none" stroke="#6E8CA0" stroke-width="1.8" stroke-dasharray="4,2"/>
+              <path d="M 1180 392 L 1188 392 M 1324 392 L 1332 392" stroke="#6E8CA0" stroke-width="1.8"/>
+
+              <path d="M 1188 358 L 1188 570 L 1246 632 L 1266 632 L 1324 570 L 1324 358 Z" fill="#F4F7FA" stroke="#2C475E" stroke-width="2.2"/>
+              <rect x="1192" y="454" width="128" height="106" fill="#FAD98B" fill-opacity="0.86"/>
+              <polygon points="1192,560 1320,560 1320,569 1265,628 1247,628 1192,569" fill="#C98A3A" fill-opacity="0.78"/>
+              <line x1="1192" y1="560" x2="1320" y2="560" stroke="#8C5308" stroke-width="1.8" stroke-dasharray="4,2"/>
+
+              <ellipse cx="1256" cy="358" rx="68" ry="13" fill="#E6EEF4" stroke="#2C475E" stroke-width="2.2"/>
+              <rect x="1324" y="549" width="8" height="10" fill="#FDF4E3" stroke="#2C475E" stroke-width="1.5"/>
+              <line x1="1332" y1="546" x2="1332" y2="562" stroke="#2C475E" stroke-width="2"/>
+              <line x1="1240" y1="632" x2="1272" y2="632" stroke="#2C475E" stroke-width="2.4"/>
+
+              <rect x="1243" y="438" width="26" height="162" rx="4" fill="url(#glass-grad)" stroke="#0D7EA2" stroke-width="2"/>
+              <line x1="1245" y1="560" x2="1267" y2="560" stroke="#C8372D" stroke-width="2.2"/>
+              <line x1="1244" y1="464" x2="1250" y2="464" stroke="#2C475E" stroke-width="1.2"/>
+              <line x1="1244" y1="490" x2="1250" y2="490" stroke="#2C475E" stroke-width="1.2"/>
+              <line x1="1244" y1="516" x2="1250" y2="516" stroke="#2C475E" stroke-width="1.2"/>
+              <line x1="1244" y1="542" x2="1250" y2="542" stroke="#2C475E" stroke-width="1.2"/>
+              <line x1="1244" y1="584" x2="1250" y2="584" stroke="#2C475E" stroke-width="1.2"/>
+
+              <text x="1256" y="394" text-anchor="middle" class="eq-title" font-size="13.5">二级静置分层罐</text>
+              <text x="1256" y="413" text-anchor="middle" class="eq-sub">夹套加热 + 玻璃视窗</text>
+              <text x="1217" y="508" text-anchor="middle" font-size="10.5" fill="#7A4C06" font-weight="600">上层油</text>
+              <text x="1293" y="574" text-anchor="middle" font-size="9.5" fill="#FFFFFF" font-weight="600">甘油酶</text>
+            </g>
+
+            <!-- 6. Zone 4: Glycerol-Enzyme Recovery Tank -->
+            <g id="eq-recovery-tank" class="eq-zone" data-zone="recovery">
+              <path d="M 1531 414 L 1531 558 L 1538 558 M 1657 414 L 1657 558 L 1650 558" fill="none" stroke="#6E8CA0" stroke-width="1.5" stroke-dasharray="4,2"/>
+              <path d="M 1538 392 L 1538 566 A 56 12 0 0 0 1650 566 L 1650 392 Z" fill="#F4F7FA" stroke="#2C475E" stroke-width="2.1"/>
+              <path d="M 1543 492 L 1645 492 L 1645 562 A 51 10 0 0 1 1543 562 Z" fill="#C98A3A" fill-opacity="0.72" stroke="#99610D" stroke-width="1"/>
+              <ellipse cx="1594" cy="392" rx="56" ry="12" fill="#E6EEF4" stroke="#2C475E" stroke-width="2.1"/>
+              <ellipse cx="1594" cy="566" rx="56" ry="12" fill="none" stroke="#2C475E" stroke-width="1.2" stroke-dasharray="3,2"/>
+              <!-- Recovery Tank Stirrer -->
+              <rect x="1583" y="346" width="22" height="20" rx="2" fill="#DCE5EC" stroke="#2C475E" stroke-width="1.7"/>
+              <line x1="1587" y1="352" x2="1601" y2="352" stroke="#2C475E" stroke-width="1.1"/>
+              <line x1="1587" y1="358" x2="1601" y2="358" stroke="#2C475E" stroke-width="1.1"/>
+              <line x1="1594" y1="366" x2="1594" y2="414" stroke="#4D6678" stroke-width="2.2"/>
+              <line x1="1594" y1="490" x2="1594" y2="546" stroke="#4D6678" stroke-width="2.2"/>
+              <g class="agitator-blade">
+                <line x1="1566" y1="546" x2="1622" y2="546" stroke="#4D6678" stroke-width="2.6"/>
+                <line x1="1566" y1="538" x2="1566" y2="554" stroke="#4D6678" stroke-width="2.2"/>
+                <line x1="1622" y1="538" x2="1622" y2="554" stroke="#4D6678" stroke-width="2.2"/>
+              </g>
+              <line x1="1554" y1="574" x2="1554" y2="604" stroke="#2C475E" stroke-width="2.2"/>
+              <line x1="1634" y1="574" x2="1634" y2="604" stroke="#2C475E" stroke-width="2.2"/>
+              <text x="1594" y="434" text-anchor="middle" class="eq-title" font-size="13.5">甘油-酶</text>
+              <text x="1594" y="453" text-anchor="middle" class="eq-title" font-size="13.5">回收罐</text>
+              <text x="1594" y="473" text-anchor="middle" class="eq-sub">搅拌混合 / 套用</text>
+            </g>
+
+            <!-- 7. Zone 5: Product Tank -->
+            <g id="eq-product-tank" class="eq-zone" data-zone="product">
+              <text x="1898" y="282" text-anchor="middle" class="sec-label">成品收集</text>
+              <path d="M 1808 350 L 1808 592 L 1866 656 L 1886 656 L 1944 592 L 1944 350 Z" fill="#F4F7FA" stroke="#2C475E" stroke-width="2.2"/>
+              <polygon points="1813,458 1939,458 1939,590 1884,651 1868,651 1813,590" fill="#FAD98B" fill-opacity="0.78"/>
+              <ellipse cx="1876" cy="350" rx="68" ry="13" fill="#E6EEF4" stroke="#2C475E" stroke-width="2.2"/>
+              <line x1="1824" y1="610" x2="1824" y2="656" stroke="#2C475E" stroke-width="2.4"/>
+              <line x1="1928" y1="610" x2="1928" y2="656" stroke="#2C475E" stroke-width="2.4"/>
+              <line x1="1860" y1="656" x2="1892" y2="656" stroke="#2C475E" stroke-width="2.4"/>
+              <text x="1876" y="400" text-anchor="middle" class="eq-title" font-size="15">成品罐</text>
+              <text x="1876" y="421" text-anchor="middle" class="eq-sub">常温储存（无需加热）</text>
+              <text x="1876" y="440" text-anchor="middle" class="eq-sub">脱酸成品油</text>
+            </g>
+          </g>
+
+          <!-- ==================== LAYER 2: PIPING, VALVES, PUMPS & SEMI-DYNAMIC FLOWS ==================== -->
+          <g id="layer-main-piping" class="font-main" fill="none" stroke-linecap="round" stroke-linejoin="round">
+
+            <!-- A. Vacuum & Condenser Lines -->
+            <g class="pipe-group" data-flow="vacuum">
+              <line x1="466" y1="358" x2="466" y2="199" stroke="#7A8691" stroke-width="2.8" marker-end="url(#arrow-grey)"/>
+              <line x1="574" y1="158" x2="651" y2="158" stroke="#7A8691" stroke-width="2.8" marker-end="url(#arrow-grey)"/>
+              <line class="flow-stream" x1="466" y1="352" x2="466" y2="206" stroke="#CBD5E1" stroke-width="3.2"/>
+              <line class="flow-stream" x1="578" y1="158" x2="646" y2="158" stroke="#CBD5E1" stroke-width="3.2"/>
+              <g class="tracer-group">
+                <circle r="3.8" fill="#64748B" stroke="#FFFFFF" stroke-width="1.2">
+                  <animateMotion dur="2.1s" repeatCount="indefinite"><mpath href="#mp-vac-1"/></animateMotion>
+                </circle>
+                <circle r="3.8" fill="#64748B" stroke="#FFFFFF" stroke-width="1.2">
+                  <animateMotion dur="1.4s" repeatCount="indefinite"><mpath href="#mp-vac-2"/></animateMotion>
+                </circle>
+              </g>
+              <g transform="translate(466,296)">
+                <polygon points="-7,-9 0,0 7,-9" fill="#F2F4F6" stroke="#7A8691" stroke-width="1.6"/>
+                <polygon points="-7,9 0,0 7,9" fill="#F2F4F6" stroke="#7A8691" stroke-width="1.6"/>
+              </g>
+            </g>
+
+            <!-- B. Raw Oil + Premix Feed Lines -->
+            <g class="pipe-group" data-flow="feed">
+              <path d="M 112 480 L 112 646 L 372 646 L 372 396 L 443 396" stroke="#B57614" stroke-width="2.8" marker-end="url(#arrow-brown)"/>
+              <line x1="222" y1="480" x2="222" y2="641" stroke="#B57614" stroke-width="2.8" marker-end="url(#arrow-brown)"/>
+              <path class="flow-stream" d="M 112 484 L 112 646 L 372 646 L 372 396 L 438 396" stroke="#FCD34D" stroke-width="3"/>
+              <line class="flow-stream" x1="222" y1="484" x2="222" y2="638" stroke="#FCD34D" stroke-width="3"/>
+              <g class="tracer-group">
+                <circle r="4.2" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1.4">
+                  <animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#mp-feed-oil"/></animateMotion>
+                </circle>
+                <circle r="4.2" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1.4">
+                  <animateMotion dur="3.4s" begin="1.7s" repeatCount="indefinite"><mpath href="#mp-feed-premix"/></animateMotion>
+                </circle>
+              </g>
+
+              <g class="pump-unit" data-pump="pump-raw-oil">
+                <circle class="pump-halo" cx="112" cy="564" r="18" stroke="#B57614" stroke-width="2"/>
+                <circle cx="112" cy="564" r="16" fill="#FFFFFF" stroke="#B57614" stroke-width="2"/>
+                <polyline points="104,557 112,573 120,557" fill="none" stroke="#B57614" stroke-width="2"/>
+                <text x="90" y="568" text-anchor="end" class="inline-label" fill="#99610D">计量泵</text>
+              </g>
+
+              <g class="pump-unit" data-pump="pump-premix">
+                <circle class="pump-halo" cx="222" cy="564" r="18" stroke="#B57614" stroke-width="2"/>
+                <circle cx="222" cy="564" r="16" fill="#FFFFFF" stroke="#B57614" stroke-width="2"/>
+                <polyline points="214,557 222,573 230,557" fill="none" stroke="#B57614" stroke-width="2"/>
+                <text x="244" y="568" text-anchor="start" class="inline-label" fill="#99610D">计量泵</text>
+              </g>
+
+              <text x="406" y="388" text-anchor="middle" class="pipe-note-brown" font-size="11.5">投料口</text>
+              <text x="296" y="636" text-anchor="middle" class="pipe-note-brown" font-size="11.5">油/预混液汇合泵入</text>
+            </g>
+
+            <!-- C. Reactor Bottom Discharge -> Stage-1 Settling Tank -->
+            <g class="pipe-group" data-flow="discharge">
+              <path d="M 558 630 L 558 768 L 842 768 L 842 308 L 908 308 L 908 346" stroke="#0D7EA2" stroke-width="2.8" marker-end="url(#arrow-blue)"/>
+              <path class="flow-stream" d="M 558 634 L 558 768 L 842 768 L 842 308 L 908 308 L 908 340" stroke="#7DD3FC" stroke-width="3.2"/>
+              <g class="tracer-group">
+                <circle r="4.4" fill="#0EA5E9" stroke="#FFFFFF" stroke-width="1.4">
+                  <animateMotion dur="3.8s" repeatCount="indefinite"><mpath href="#mp-discharge"/></animateMotion>
+                </circle>
+                <circle r="4.4" fill="#0EA5E9" stroke="#FFFFFF" stroke-width="1.4">
+                  <animateMotion dur="3.8s" begin="1.9s" repeatCount="indefinite"><mpath href="#mp-discharge"/></animateMotion>
+                </circle>
+              </g>
+              <g transform="translate(558,664)">
+                <polygon points="-7,-9 0,0 7,-9" fill="#E6F4F8" stroke="#0D7EA2" stroke-width="1.6"/>
+                <polygon points="-7,9 0,0 7,9" fill="#E6F4F8" stroke="#0D7EA2" stroke-width="1.6"/>
+                <line x1="0" y1="0" x2="12" y2="0" stroke="#0D7EA2" stroke-width="1.6"/>
+                <line x1="12" y1="-6" x2="12" y2="6" stroke="#0D7EA2" stroke-width="1.6"/>
+              </g>
+              <g class="pump-unit" data-pump="pump-discharge">
+                <circle class="pump-halo" cx="628" cy="768" r="21" stroke="#0D7EA2" stroke-width="2.2"/>
+                <circle cx="628" cy="768" r="19" fill="#FFFFFF" stroke="#0D7EA2" stroke-width="2.2"/>
+                <polyline points="620,759 638,768 620,777" fill="none" stroke="#0D7EA2" stroke-width="2.2"/>
+                <text x="628" y="805" text-anchor="middle" class="pipe-note-blue">流量泵</text>
+              </g>
+            </g>
+
+            <!-- D1. Stage-1 Mid-Side Oil -> Stage-2 Settling Tank -->
+            <g class="pipe-group" data-flow="oil1">
+              <path d="M 1012 554 L 1156 554 L 1156 308 L 1228 308 L 1228 346" stroke="#B57614" stroke-width="2.8" marker-end="url(#arrow-brown)"/>
+              <path class="flow-stream" d="M 1016 554 L 1156 554 L 1156 308 L 1228 308 L 1228 340" stroke="#FCD34D" stroke-width="3"/>
+              <g class="tracer-group">
+                <circle r="4.2" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1.4">
+                  <animateMotion dur="2.8s" repeatCount="indefinite"><mpath href="#mp-oil1"/></animateMotion>
+                </circle>
+                <circle r="4.2" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1.4">
+                  <animateMotion dur="2.8s" begin="1.4s" repeatCount="indefinite"><mpath href="#mp-oil1"/></animateMotion>
+                </circle>
+              </g>
+              <g transform="translate(1046,554)">
+                <polygon points="-8,-6 0,0 -8,6" fill="#FDF4E3" stroke="#B57614" stroke-width="1.6"/>
+                <polygon points="8,-6 0,0 8,6" fill="#FDF4E3" stroke="#B57614" stroke-width="1.6"/>
+                <line x1="0" y1="0" x2="0" y2="-11" stroke="#B57614" stroke-width="1.5"/>
+                <line x1="-5" y1="-11" x2="5" y2="-11" stroke="#B57614" stroke-width="1.5"/>
+              </g>
+              <g class="pump-unit" data-pump="pump-oil1">
+                <circle class="pump-halo" cx="1104" cy="554" r="18" stroke="#B57614" stroke-width="2"/>
+                <circle cx="1104" cy="554" r="16" fill="#FFFFFF" stroke="#B57614" stroke-width="2"/>
+                <polyline points="1097,547 1112,554 1097,561" fill="none" stroke="#B57614" stroke-width="2"/>
+                <text x="1104" y="586" text-anchor="middle" class="inline-label" fill="#99610D">一级出油泵</text>
+              </g>
+            </g>
+
+            <!-- D2. Stage-2 Mid-Side Oil -> Product Tank -->
+            <g class="pipe-group" data-flow="oil2">
+              <path d="M 1332 554 L 1478 554 L 1478 264 L 1728 264" stroke="#B57614" stroke-width="2.8"/>
+              <path d="M 1728 264 A 10 10 0 0 1 1748 264" stroke="#B57614" stroke-width="2.8"/>
+              <path d="M 1748 264 L 1838 264 L 1838 338" stroke="#B57614" stroke-width="2.8" marker-end="url(#arrow-brown)"/>
+              <path class="flow-stream" d="M 1336 554 L 1478 554 L 1478 264 L 1728 264 A 10 10 0 0 1 1748 264 L 1838 264 L 1838 332" stroke="#FCD34D" stroke-width="3"/>
+              <g class="tracer-group">
+                <circle r="4.2" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1.4">
+                  <animateMotion dur="3.6s" repeatCount="indefinite"><mpath href="#mp-oil2"/></animateMotion>
+                </circle>
+                <circle r="4.2" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1.4">
+                  <animateMotion dur="3.6s" begin="1.8s" repeatCount="indefinite"><mpath href="#mp-oil2"/></animateMotion>
+                </circle>
+              </g>
+              <g transform="translate(1366,554)">
+                <polygon points="-8,-6 0,0 -8,6" fill="#FDF4E3" stroke="#B57614" stroke-width="1.6"/>
+                <polygon points="8,-6 0,0 8,6" fill="#FDF4E3" stroke="#B57614" stroke-width="1.6"/>
+                <line x1="0" y1="0" x2="0" y2="-11" stroke="#B57614" stroke-width="1.5"/>
+                <line x1="-5" y1="-11" x2="5" y2="-11" stroke="#B57614" stroke-width="1.5"/>
+              </g>
+              <g class="pump-unit" data-pump="pump-oil2">
+                <circle class="pump-halo" cx="1424" cy="554" r="18" stroke="#B57614" stroke-width="2"/>
+                <circle cx="1424" cy="554" r="16" fill="#FFFFFF" stroke="#B57614" stroke-width="2"/>
+                <polyline points="1417,547 1432,554 1417,561" fill="none" stroke="#B57614" stroke-width="2"/>
+                <text x="1424" y="586" text-anchor="middle" class="inline-label" fill="#99610D">二级出油泵</text>
+              </g>
+              <text x="1635" y="254" text-anchor="middle" class="pipe-note-brown" font-size="11.5">上层脱酸油入成品罐</text>
+            </g>
+
+            <!-- D3. Dual-Stage Bottom Glycerol-Enzyme Collection -> Recovery Tank -->
+            <g class="pipe-group" data-flow="enzyme-collect">
+              <path d="M 936 632 L 936 768 L 1506 768 L 1506 344 L 1558 344 L 1558 378" stroke="#0D7EA2" stroke-width="2.8" marker-end="url(#arrow-blue)"/>
+              <line x1="1256" y1="632" x2="1256" y2="768" stroke="#0D7EA2" stroke-width="2.8"/>
+              <circle cx="1256" cy="768" r="4" fill="#0D7EA2"/>
+              <path class="flow-stream" d="M 936 636 L 936 768 L 1506 768 L 1506 344 L 1558 344 L 1558 372" stroke="#7DD3FC" stroke-width="3.2"/>
+              <line class="flow-stream" x1="1256" y1="636" x2="1256" y2="766" stroke="#7DD3FC" stroke-width="3.2"/>
+              <g class="tracer-group">
+                <circle r="4.4" fill="#0EA5E9" stroke="#FFFFFF" stroke-width="1.4">
+                  <animateMotion dur="4.2s" repeatCount="indefinite"><mpath href="#mp-enzyme-1"/></animateMotion>
+                </circle>
+                <circle r="4.4" fill="#0EA5E9" stroke="#FFFFFF" stroke-width="1.4">
+                  <animateMotion dur="3.5s" begin="1.2s" repeatCount="indefinite"><mpath href="#mp-enzyme-2"/></animateMotion>
+                </circle>
+              </g>
+              <g transform="translate(936,668)">
+                <polygon points="-7,-8 0,0 7,-8" fill="#E6F4F8" stroke="#0D7EA2" stroke-width="1.6"/>
+                <polygon points="-7,8 0,0 7,8" fill="#E6F4F8" stroke="#0D7EA2" stroke-width="1.6"/>
+                <line x1="0" y1="0" x2="-12" y2="0" stroke="#0D7EA2" stroke-width="1.6"/>
+                <line x1="-12" y1="-6" x2="-12" y2="6" stroke="#0D7EA2" stroke-width="1.6"/>
+              </g>
+              <g transform="translate(1256,668)">
+                <polygon points="-7,-8 0,0 7,-8" fill="#E6F4F8" stroke="#0D7EA2" stroke-width="1.6"/>
+                <polygon points="-7,8 0,0 7,8" fill="#E6F4F8" stroke="#0D7EA2" stroke-width="1.6"/>
+                <line x1="0" y1="0" x2="-12" y2="0" stroke="#0D7EA2" stroke-width="1.6"/>
+                <line x1="-12" y1="-6" x2="-12" y2="6" stroke="#0D7EA2" stroke-width="1.6"/>
+              </g>
+              <g class="pump-unit" data-pump="pump-recovery">
+                <circle class="pump-halo" cx="1352" cy="768" r="21" stroke="#0D7EA2" stroke-width="2.2"/>
+                <circle cx="1352" cy="768" r="19" fill="#FFFFFF" stroke="#0D7EA2" stroke-width="2.2"/>
+                <polyline points="1344,759 1362,768 1344,777" fill="none" stroke="#0D7EA2" stroke-width="2.2"/>
+                <text x="1352" y="805" text-anchor="middle" class="pipe-note-blue">流量泵</text>
+              </g>
+              <text x="1096" y="758" text-anchor="middle" class="pipe-note-blue" font-size="11.5">两级锥底下层甘油-酶汇合回收</text>
+            </g>
+
+            <!-- E. Glycerol-Enzyme Recycle -> Reactor Top -->
+            <g class="pipe-group" data-flow="enzyme-recycle">
+              <path d="M 1650 554 L 1738 554 L 1738 224 L 974 224" stroke="#0D7EA2" stroke-width="2.8"/>
+              <path d="M 974 224 A 10 10 0 0 0 954 224" stroke="#0D7EA2" stroke-width="2.8"/>
+              <path d="M 954 224 L 646 224 L 646 352" stroke="#0D7EA2" stroke-width="2.8" marker-end="url(#arrow-blue)"/>
+              <path class="flow-stream" d="M 1654 554 L 1738 554 L 1738 224 L 974 224 A 10 10 0 0 0 954 224 L 646 224 L 646 346" stroke="#7DD3FC" stroke-width="3.2"/>
+              <g class="tracer-group">
+                <circle r="4.4" fill="#0EA5E9" stroke="#FFFFFF" stroke-width="1.4">
+                  <animateMotion dur="4.6s" repeatCount="indefinite"><mpath href="#mp-recycle"/></animateMotion>
+                </circle>
+                <circle r="4.4" fill="#0EA5E9" stroke="#FFFFFF" stroke-width="1.4">
+                  <animateMotion dur="4.6s" begin="2.3s" repeatCount="indefinite"><mpath href="#mp-recycle"/></animateMotion>
+                </circle>
+              </g>
+              <g transform="translate(1668,554)">
+                <polygon points="-7,-6 0,0 -7,6" fill="#E6F4F8" stroke="#0D7EA2" stroke-width="1.5"/>
+                <polygon points="7,-6 0,0 7,6" fill="#E6F4F8" stroke="#0D7EA2" stroke-width="1.5"/>
+              </g>
+              <g class="pump-unit" data-pump="pump-recycle">
+                <circle class="pump-halo" cx="1704" cy="554" r="18" stroke="#0D7EA2" stroke-width="2"/>
+                <circle cx="1704" cy="554" r="16" fill="#FFFFFF" stroke="#0D7EA2" stroke-width="2"/>
+                <polyline points="1697,547 1712,554 1697,561" fill="none" stroke="#0D7EA2" stroke-width="2"/>
+                <text x="1704" y="586" text-anchor="middle" class="inline-label" fill="#0A6A89">流量泵</text>
+              </g>
+              <text x="1220" y="214" text-anchor="middle" class="pipe-note-blue">回收甘油-酶循环套用回流管</text>
+            </g>
+
+            <!-- F1. Product Discharge -> Filling -->
+            <g class="pipe-group" data-flow="product-out">
+              <path d="M 1876 656 L 1876 768 L 2062 768" stroke="#B57614" stroke-width="2.8" marker-end="url(#arrow-brown)"/>
+              <path class="flow-stream" d="M 1876 660 L 1876 768 L 2056 768" stroke="#FCD34D" stroke-width="3"/>
+              <g class="tracer-group">
+                <circle r="4.2" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1.4">
+                  <animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#mp-product-out"/></animateMotion>
+                </circle>
+              </g>
+              <g transform="translate(1876,694)">
+                <polygon points="-7,-8 0,0 7,-8" fill="#FDF4E3" stroke="#B57614" stroke-width="1.6"/>
+                <polygon points="-7,8 0,0 7,8" fill="#FDF4E3" stroke="#B57614" stroke-width="1.6"/>
+              </g>
+              <g class="pump-unit" data-pump="pump-product">
+                <circle class="pump-halo" cx="1932" cy="768" r="21" stroke="#B57614" stroke-width="2.2"/>
+                <circle cx="1932" cy="768" r="19" fill="#FFFFFF" stroke="#B57614" stroke-width="2.2"/>
+                <polyline points="1924,759 1942,768 1924,777" fill="none" stroke="#B57614" stroke-width="2.2"/>
+                <text x="1932" y="805" text-anchor="middle" class="pipe-note-brown">流量泵</text>
+              </g>
+              <g transform="translate(2020,768)">
+                <polygon points="-8,-6 0,0 -8,6" fill="#FDF4E3" stroke="#B57614" stroke-width="1.6"/>
+                <polygon points="8,-6 0,0 8,6" fill="#FDF4E3" stroke="#B57614" stroke-width="1.6"/>
+                <line x1="0" y1="0" x2="0" y2="-11" stroke="#B57614" stroke-width="1.5"/>
+                <line x1="-5" y1="-11" x2="5" y2="-11" stroke="#B57614" stroke-width="1.5"/>
+              </g>
+              <text x="2032" y="796" text-anchor="middle" class="pipe-note-brown" font-size="11.5">成品灌装</text>
+            </g>
+
+            <!-- F2. Reject Return Branch -> Stage-1 Settling Tank -->
+            <g class="pipe-group" data-flow="reject-return">
+              <path d="M 1976 768 L 1976 686 L 2044 686 L 2044 180 L 964 180 L 964 344" stroke="#B57614" stroke-width="2.4" marker-end="url(#arrow-brown)"/>
+              <path class="flow-stream" d="M 1876 660 L 1876 768 L 1976 768 L 1976 686 L 2044 686 L 2044 180 L 964 180 L 964 338" stroke="#FCA5A5" stroke-width="3.2"/>
+              <g class="tracer-group">
+                <circle r="4.5" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.4">
+                  <animateMotion dur="4.8s" repeatCount="indefinite"><mpath href="#mp-reject-return"/></animateMotion>
+                </circle>
+                <circle r="4.5" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.4">
+                  <animateMotion dur="4.8s" begin="2.4s" repeatCount="indefinite"><mpath href="#mp-reject-return"/></animateMotion>
+                </circle>
+              </g>
+              <circle cx="1976" cy="768" r="3.6" fill="#B57614"/>
+              <g transform="translate(1976,728)">
+                <polygon points="-6,-8 0,0 6,-8" fill="#FDF4E3" stroke="#B57614" stroke-width="1.5"/>
+                <polygon points="-6,8 0,0 6,8" fill="#FDF4E3" stroke="#B57614" stroke-width="1.5"/>
+              </g>
+              <text x="1504" y="170" text-anchor="middle" class="pipe-note-brown" font-size="11.5">复检不合格油回流至一级静置罐</text>
+            </g>
+          </g>
+
+          <!-- ==================== LAYER 3: ALL 28 INTERACTIVE DETECTION PORTS & PROBES ==================== -->
+          <g id="layer-detection-ports" class="font-main">
+
+            <g class="port-node" data-port="LI-01" tabindex="0" role="button" aria-label="LI-01 原料油罐油位">
+              <line x1="76" y1="386" x2="56" y2="386" stroke="#C8372D" stroke-width="1.5" stroke-dasharray="3,2"/>
+              <circle cx="76" cy="386" r="3" fill="#C8372D"/>
+              <circle class="port-pulse" cx="38" cy="386" r="18"/>
+              <g class="port-badge">
+                <circle class="port-hit-ring" cx="38" cy="386" r="26"/>
+                <circle class="port-circle" cx="38" cy="386" r="18" fill="#FFF5F5" stroke="#C8372D" stroke-width="1.8"/>
+                <text x="38" y="390" text-anchor="middle" class="inst-code">LI-01</text>
+              </g>
+              <text x="38" y="418" text-anchor="middle" class="inst-label">油位</text>
+            </g>
+
+            <g class="port-node" data-port="TI-01" tabindex="0" role="button" aria-label="TI-01 预混温度">
+              <line x1="260" y1="386" x2="290" y2="386" stroke="#C8372D" stroke-width="1.5" stroke-dasharray="3,2"/>
+              <circle cx="260" cy="386" r="3" fill="#C8372D"/>
+              <circle class="port-pulse" cx="308" cy="386" r="18"/>
+              <g class="port-badge">
+                <circle class="port-hit-ring" cx="308" cy="386" r="26"/>
+                <circle class="port-circle" cx="308" cy="386" r="18" fill="#FFF5F5" stroke="#C8372D" stroke-width="1.8"/>
+                <text x="308" y="390" text-anchor="middle" class="inst-code">TI-01</text>
+              </g>
+              <text x="308" y="418" text-anchor="middle" class="inst-label">预混温度</text>
+            </g>
+
+            <g class="port-node" data-port="LI-02" tabindex="0" role="button" aria-label="LI-02 预混液位">
+              <line x1="260" y1="458" x2="290" y2="458" stroke="#C8372D" stroke-width="1.5" stroke-dasharray="3,2"/>
+              <circle cx="260" cy="458" r="3" fill="#C8372D"/>
+              <circle class="port-pulse" cx="308" cy="458" r="18"/>
+              <g class="port-badge">
+                <circle class="port-hit-ring" cx="308" cy="458" r="26"/>
+                <circle class="port-circle" cx="308" cy="458" r="18" fill="#FFF5F5" stroke="#C8372D" stroke-width="1.8"/>
+                <text x="308" y="462" text-anchor="middle" class="inst-code">LI-02</text>
+              </g>
+              <text x="308" y="490" text-anchor="middle" class="inst-label">预混液位</text>
+            </g>
+
+            <g class="port-node" data-port="SI-01" tabindex="0" role="button" aria-label="SI-01 三电机转速与电流">
+              <path d="M 496 294 L 496 276 L 620 276 L 620 294 M 558 276 L 558 282" fill="none" stroke="#C8372D" stroke-width="1.3" stroke-dasharray="3,2"/>
+              <line x1="516" y1="276" x2="516" y2="264" stroke="#C8372D" stroke-width="1.5" stroke-dasharray="3,2"/>
+              <circle class="port-pulse" cx="516" cy="246" r="18"/>
+              <g class="port-badge">
+                <circle class="port-hit-ring" cx="516" cy="246" r="26"/>
+                <circle class="port-circle" cx="516" cy="246" r="18" fill="#FFF5F5" stroke="#C8372D" stroke-width="1.8"/>
+                <text x="516" y="250" text-anchor="middle" class="inst-code">SI-01</text>
+              </g>
+              <text x="539" y="250" text-anchor="start" class="inst-label">三电机转速/电流</text>
+            </g>
+
+            <g class="port-node" data-port="PSV-01" tabindex="0" role="button" aria-label="PSV-01 安全泄压破空阀">
+              <path d="M 664 362 L 692 332 L 706 332" fill="none" stroke="#C8372D" stroke-width="1.5" stroke-dasharray="3,2"/>
+              <circle cx="664" cy="362" r="3" fill="#C8372D"/>
+              <circle class="port-pulse" cx="725" cy="332" r="19"/>
+              <g class="port-badge">
+                <circle class="port-hit-ring" cx="725" cy="332" r="26"/>
+                <circle class="port-circle" cx="725" cy="332" r="19" fill="#FFF5F5" stroke="#C8372D" stroke-width="1.8"/>
+                <text x="725" y="336" text-anchor="middle" class="inst-code-sm">PSV-01</text>
+              </g>
+              <text x="749" y="336" text-anchor="start" class="inst-label">安全泄压/破空</text>
+            </g>
+
+            <g class="port-node" data-port="PI-01" tabindex="0" role="button" aria-label="PI-01 釜内压力真空">
+              <line x1="668" y1="386" x2="706" y2="386" stroke="#C8372D" stroke-width="1.5" stroke-dasharray="3,2"/>
+              <circle cx="668" cy="386" r="3" fill="#C8372D"/>
+              <circle class="port-pulse" cx="725" cy="386" r="19"/>
+              <g class="port-badge">
+                <circle class="port-hit-ring" cx="725" cy="386" r="26"/>
+                <circle class="port-circle" cx="725" cy="386" r="19" fill="#FFF5F5" stroke="#C8372D" stroke-width="1.8"/>
+                <text x="725" y="390" text-anchor="middle" class="inst-code">PI-01</text>
+              </g>
+              <text x="749" y="390" text-anchor="start" class="inst-label">釜内压力/真空</text>
+            </g>
+
+            <g class="port-node" data-port="LI-03" tabindex="0" role="button" aria-label="LI-03 釜内液位防干转联锁">
+              <line x1="448" y1="444" x2="428" y2="444" stroke="#C8372D" stroke-width="1.5" stroke-dasharray="3,2"/>
+              <circle cx="448" cy="444" r="3" fill="#C8372D"/>
+              <circle class="port-pulse" cx="410" cy="444" r="18"/>
+              <g class="port-badge">
+                <circle class="port-hit-ring" cx="410" cy="444" r="26"/>
+                <circle class="port-circle" cx="410" cy="444" r="18" fill="#FFF5F5" stroke="#C8372D" stroke-width="1.8"/>
+                <text x="410" y="448" text-anchor="middle" class="inst-code">LI-03</text>
+              </g>
+              <text x="410" y="476" text-anchor="middle" class="inst-label">釜内液位</text>
+              <text x="410" y="491" text-anchor="middle" class="inst-label" font-size="10">(防干转联锁)</text>
+            </g>
+
+            <g class="port-node" data-port="TIC-01" tabindex="0" role="button" aria-label="TIC-01 釜温夹套温控">
+              <line x1="678" y1="440" x2="706" y2="440" stroke="#C8372D" stroke-width="1.5" stroke-dasharray="3,2"/>
+              <circle cx="678" cy="440" r="3" fill="#C8372D"/>
+              <circle class="port-pulse" cx="725" cy="440" r="19"/>
+              <g class="port-badge">
+                <circle class="port-hit-ring" cx="725" cy="440" r="26"/>
+                <circle class="port-circle" cx="725" cy="440" r="19" fill="#FFF5F5" stroke="#C8372D" stroke-width="1.8"/>
+                <text x="725" y="444" text-anchor="middle" class="inst-code-sm">TIC-01</text>
+              </g>
+              <text x="749" y="444" text-anchor="start" class="inst-label">釜温/夹套温控</text>
+            </g>
+
+            <g class="port-node" data-port="AI-01" tabindex="0" role="button" aria-label="AI-01 酸价探头">
+              <line x1="668" y1="514" x2="651" y2="514" stroke="#B3261E" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="650" cy="514" r="2.6" fill="#B3261E"/>
+              <line x1="668" y1="514" x2="707" y2="514" stroke="#C8372D" stroke-width="1.5" stroke-dasharray="3,2"/>
+              <circle cx="668" cy="514" r="3" fill="#C8372D"/>
+              <circle class="port-pulse" cx="725" cy="514" r="18"/>
+              <g class="port-badge">
+                <circle class="port-hit-ring" cx="725" cy="514" r="26"/>
+                <circle class="port-circle" cx="725" cy="514" r="18" fill="#FFF5F5" stroke="#C8372D" stroke-width="1.8"/>
+                <text x="725" y="518" text-anchor="middle" class="inst-code">AI-01</text>
+              </g>
+              <text x="749" y="518" text-anchor="start" class="inst-label">酸价探头</text>
+            </g>
+
+            <g class="port-node" data-port="AI-02" tabindex="0" role="button" aria-label="AI-02 过氧化值POV探头">
+              <line x1="668" y1="564" x2="651" y2="564" stroke="#B3261E" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="650" cy="564" r="2.6" fill="#B3261E"/>
+              <line x1="668" y1="564" x2="707" y2="564" stroke="#C8372D" stroke-width="1.5" stroke-dasharray="3,2"/>
+              <circle cx="668" cy="564" r="3" fill="#C8372D"/>
+              <circle class="port-pulse" cx="725" cy="564" r="18"/>
+              <g class="port-badge">
+                <circle class="port-hit-ring" cx="725" cy="564" r="26"/>
+                <circle class="port-circle" cx="725" cy="564" r="18" fill="#FFF5F5" stroke="#C8372D" stroke-width="1.8"/>
+                <text x="725" y="568" text-anchor="middle" class="inst-code">AI-02</text>
+              </g>
+              <text x="749" y="568" text-anchor="start" class="inst-label">过氧化值(POV)</text>
+            </g>
+
+            <g class="port-node" data-port="S-01" tabindex="0" role="button" aria-label="S-01 定时取样口">
+              <path d="M 668 596 L 692 614 L 707 614" fill="none" stroke="#C8372D" stroke-width="1.5" stroke-dasharray="3,2"/>
+              <circle cx="668" cy="596" r="3" fill="#C8372D"/>
+              <circle class="port-pulse" cx="725" cy="614" r="18"/>
+              <g class="port-badge">
+                <circle class="port-hit-ring" cx="725" cy="614" r="26"/>
+                <circle class="port-circle" cx="725" cy="614" r="18" fill="#FFF5F5" stroke="#C8372D" stroke-width="1.8"/>
+                <text x="725" y="618" text-anchor="middle" class="inst-code">S-01</text>
+              </g>
+              <text x="749" y="618" text-anchor="start" class="inst-label">定时取样口</text>
+            </g>
+
+            <g class="port-node" data-port="AI-03" tabindex="0" role="button" aria-label="AI-03 pH探头">
+              <line x1="448" y1="550" x2="465" y2="550" stroke="#B3261E" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="466" cy="550" r="2.6" fill="#B3261E"/>
+              <line x1="448" y1="550" x2="428" y2="550" stroke="#C8372D" stroke-width="1.5" stroke-dasharray="3,2"/>
+              <circle cx="448" cy="550" r="3" fill="#C8372D"/>
+              <circle class="port-pulse" cx="410" cy="550" r="18"/>
+              <g class="port-badge">
+                <circle class="port-hit-ring" cx="410" cy="550" r="26"/>
+                <circle class="port-circle" cx="410" cy="550" r="18" fill="#FFF5F5" stroke="#C8372D" stroke-width="1.8"/>
+                <text x="410" y="554" text-anchor="middle" class="inst-code">AI-03</text>
+              </g>
+              <text x="410" y="582" text-anchor="middle" class="inst-label">pH 探头</text>
+            </g>
+
+            <g class="port-node" data-port="MI-01" tabindex="0" role="button" aria-label="MI-01 水分探头">
+              <line x1="516" y1="620" x2="516" y2="602" stroke="#B3261E" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="516" cy="601" r="2.6" fill="#B3261E"/>
+              <line x1="516" y1="620" x2="516" y2="678" stroke="#C8372D" stroke-width="1.5" stroke-dasharray="3,2"/>
+              <circle cx="516" cy="620" r="3" fill="#C8372D"/>
+              <circle class="port-pulse" cx="516" cy="696" r="18"/>
+              <g class="port-badge">
+                <circle class="port-hit-ring" cx="516" cy="696" r="26"/>
+                <circle class="port-circle" cx="516" cy="696" r="18" fill="#FFF5F5" stroke="#C8372D" stroke-width="1.8"/>
+                <text x="516" y="700" text-anchor="middle" class="inst-code">MI-01</text>
+              </g>
+              <text x="516" y="728" text-anchor="middle" class="inst-label">水分探头</text>
+            </g>
+
+            <g class="port-node" data-port="VI-01" tabindex="0" role="button" aria-label="VI-01 粘度探头">
+              <line x1="600" y1="620" x2="600" y2="602" stroke="#B3261E" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="600" cy="601" r="2.6" fill="#B3261E"/>
+              <path d="M 600 620 L 600 662 L 696 662 L 696 678" fill="none" stroke="#C8372D" stroke-width="1.5" stroke-dasharray="3,2"/>
+              <circle cx="600" cy="620" r="3" fill="#C8372D"/>
+              <circle class="port-pulse" cx="696" cy="696" r="18"/>
+              <g class="port-badge">
+                <circle class="port-hit-ring" cx="696" cy="696" r="26"/>
+                <circle class="port-circle" cx="696" cy="696" r="18" fill="#FFF5F5" stroke="#C8372D" stroke-width="1.8"/>
+                <text x="696" y="700" text-anchor="middle" class="inst-code">VI-01</text>
+              </g>
+              <text x="696" y="728" text-anchor="middle" class="inst-label">粘度探头</text>
+            </g>
+
+            <g class="port-node" data-port="PIC-01" tabindex="0" role="button" aria-label="PIC-01 真空度测控">
+              <line x1="466" y1="252" x2="435" y2="252" stroke="#C8372D" stroke-width="1.5" stroke-dasharray="3,2"/>
+              <circle cx="466" cy="252" r="3" fill="#C8372D"/>
+              <circle class="port-pulse" cx="416" cy="252" r="19"/>
+              <g class="port-badge">
+                <circle class="port-hit-ring" cx="416" cy="252" r="26"/>
+                <circle class="port-circle" cx="416" cy="252" r="19" fill="#FFF5F5" stroke="#C8372D" stroke-width="1.8"/>
+                <text x="416" y="256" text-anchor="middle" class="inst-code-sm">PIC-01</text>
+              </g>
+              <text x="392" y="256" text-anchor="end" class="inst-label">真空度测控</text>
+            </g>
+
+            <g class="port-node" data-port="LI-04" tabindex="0" role="button" aria-label="LI-04 脱水捕集计量">
+              <line x1="442" y1="164" x2="412" y2="164" stroke="#C8372D" stroke-width="1.5" stroke-dasharray="3,2"/>
+              <circle cx="442" cy="164" r="3" fill="#C8372D"/>
+              <circle class="port-pulse" cx="394" cy="164" r="18"/>
+              <g class="port-badge">
+                <circle class="port-hit-ring" cx="394" cy="164" r="26"/>
+                <circle class="port-circle" cx="394" cy="164" r="18" fill="#FFF5F5" stroke="#C8372D" stroke-width="1.8"/>
+                <text x="394" y="168" text-anchor="middle" class="inst-code">LI-04</text>
+              </g>
+              <text x="371" y="168" text-anchor="end" class="inst-label">脱水捕集计量</text>
+            </g>
+
+            <g class="port-node" data-port="TI-02" tabindex="0" role="button" aria-label="TI-02 冷凝尾气温度">
+              <line x1="615" y1="158" x2="615" y2="132" stroke="#C8372D" stroke-width="1.5" stroke-dasharray="3,2"/>
+              <circle cx="615" cy="158" r="3" fill="#C8372D"/>
+              <circle class="port-pulse" cx="615" cy="114" r="18"/>
+              <g class="port-badge">
+                <circle class="port-hit-ring" cx="615" cy="114" r="26"/>
+                <circle class="port-circle" cx="615" cy="114" r="18" fill="#FFF5F5" stroke="#C8372D" stroke-width="1.8"/>
+                <text x="615" y="118" text-anchor="middle" class="inst-code">TI-02</text>
+              </g>
+              <text x="639" y="118" text-anchor="start" class="inst-label">冷凝尾气温度</text>
+            </g>
+
+            <g class="port-node" data-port="TIC-02" tabindex="0" role="button" aria-label="TIC-02 一级加热控温">
+              <line x1="1012" y1="396" x2="1034" y2="396" stroke="#C8372D" stroke-width="1.5" stroke-dasharray="3,2"/>
+              <circle cx="1012" cy="396" r="3" fill="#C8372D"/>
+              <circle class="port-pulse" cx="1052" cy="396" r="18"/>
+              <g class="port-badge">
+                <circle class="port-hit-ring" cx="1052" cy="396" r="26"/>
+                <circle class="port-circle" cx="1052" cy="396" r="18" fill="#FFF5F5" stroke="#C8372D" stroke-width="1.8"/>
+                <text x="1052" y="400" text-anchor="middle" class="inst-code-sm">TIC-02</text>
+              </g>
+              <text x="1075" y="400" text-anchor="start" class="inst-label">加热控温</text>
+            </g>
+
+            <g class="port-node" data-port="LI-05" tabindex="0" role="button" aria-label="LI-05 一级液位">
+              <line x1="1004" y1="450" x2="1034" y2="450" stroke="#C8372D" stroke-width="1.5" stroke-dasharray="3,2"/>
+              <circle cx="1004" cy="450" r="3" fill="#C8372D"/>
+              <circle class="port-pulse" cx="1052" cy="450" r="18"/>
+              <g class="port-badge">
+                <circle class="port-hit-ring" cx="1052" cy="450" r="26"/>
+                <circle class="port-circle" cx="1052" cy="450" r="18" fill="#FFF5F5" stroke="#C8372D" stroke-width="1.8"/>
+                <text x="1052" y="454" text-anchor="middle" class="inst-code">LI-05</text>
+              </g>
+              <text x="1075" y="454" text-anchor="start" class="inst-label">一级液位</text>
+            </g>
+
+            <g class="port-node" data-port="LG-01" tabindex="0" role="button" aria-label="LG-01 一级玻璃视窗">
+              <line x1="949" y1="504" x2="1034" y2="504" stroke="#C8372D" stroke-width="1.6" stroke-dasharray="3,2"/>
+              <circle cx="949" cy="504" r="3.2" fill="#C8372D"/>
+              <circle class="port-pulse" cx="1052" cy="504" r="18"/>
+              <g class="port-badge">
+                <circle class="port-hit-ring" cx="1052" cy="504" r="26"/>
+                <circle class="port-circle" cx="1052" cy="504" r="18" fill="#FFF5F5" stroke="#C8372D" stroke-width="1.8"/>
+                <text x="1052" y="508" text-anchor="middle" class="inst-code">LG-01</text>
+              </g>
+              <text x="1075" y="503" text-anchor="start" class="inst-label" font-weight="700">玻璃视窗</text>
+              <text x="1075" y="517" text-anchor="start" class="inst-label" font-size="10">(分层观察)</text>
+            </g>
+
+            <g class="port-node" data-port="TIC-03" tabindex="0" role="button" aria-label="TIC-03 二级加热控温">
+              <line x1="1332" y1="396" x2="1354" y2="396" stroke="#C8372D" stroke-width="1.5" stroke-dasharray="3,2"/>
+              <circle cx="1332" cy="396" r="3" fill="#C8372D"/>
+              <circle class="port-pulse" cx="1372" cy="396" r="18"/>
+              <g class="port-badge">
+                <circle class="port-hit-ring" cx="1372" cy="396" r="26"/>
+                <circle class="port-circle" cx="1372" cy="396" r="18" fill="#FFF5F5" stroke="#C8372D" stroke-width="1.8"/>
+                <text x="1372" y="400" text-anchor="middle" class="inst-code-sm">TIC-03</text>
+              </g>
+              <text x="1395" y="400" text-anchor="start" class="inst-label">加热控温</text>
+            </g>
+
+            <g class="port-node" data-port="LI-06" tabindex="0" role="button" aria-label="LI-06 二级液位">
+              <line x1="1324" y1="450" x2="1354" y2="450" stroke="#C8372D" stroke-width="1.5" stroke-dasharray="3,2"/>
+              <circle cx="1324" cy="450" r="3" fill="#C8372D"/>
+              <circle class="port-pulse" cx="1372" cy="450" r="18"/>
+              <g class="port-badge">
+                <circle class="port-hit-ring" cx="1372" cy="450" r="26"/>
+                <circle class="port-circle" cx="1372" cy="450" r="18" fill="#FFF5F5" stroke="#C8372D" stroke-width="1.8"/>
+                <text x="1372" y="454" text-anchor="middle" class="inst-code">LI-06</text>
+              </g>
+              <text x="1395" y="454" text-anchor="start" class="inst-label">二级液位</text>
+            </g>
+
+            <g class="port-node" data-port="LG-02" tabindex="0" role="button" aria-label="LG-02 二级玻璃视窗">
+              <line x1="1269" y1="504" x2="1354" y2="504" stroke="#C8372D" stroke-width="1.6" stroke-dasharray="3,2"/>
+              <circle cx="1269" cy="504" r="3.2" fill="#C8372D"/>
+              <circle class="port-pulse" cx="1372" cy="504" r="18"/>
+              <g class="port-badge">
+                <circle class="port-hit-ring" cx="1372" cy="504" r="26"/>
+                <circle class="port-circle" cx="1372" cy="504" r="18" fill="#FFF5F5" stroke="#C8372D" stroke-width="1.8"/>
+                <text x="1372" y="508" text-anchor="middle" class="inst-code">LG-02</text>
+              </g>
+              <text x="1395" y="503" text-anchor="start" class="inst-label" font-weight="700">玻璃视窗</text>
+              <text x="1395" y="517" text-anchor="start" class="inst-label" font-size="10">(分层观察)</text>
+            </g>
+
+            <g class="port-node" data-port="PI-02" tabindex="0" role="button" aria-label="PI-02 回收泵压">
+              <line x1="1438" y1="768" x2="1438" y2="816" stroke="#C8372D" stroke-width="1.5" stroke-dasharray="3,2"/>
+              <circle cx="1438" cy="768" r="3" fill="#C8372D"/>
+              <circle class="port-pulse" cx="1438" cy="834" r="18"/>
+              <g class="port-badge">
+                <circle class="port-hit-ring" cx="1438" cy="834" r="26"/>
+                <circle class="port-circle" cx="1438" cy="834" r="18" fill="#FFF5F5" stroke="#C8372D" stroke-width="1.8"/>
+                <text x="1438" y="838" text-anchor="middle" class="inst-code">PI-02</text>
+              </g>
+              <text x="1438" y="866" text-anchor="middle" class="inst-label">回收泵压</text>
+            </g>
+
+            <g class="port-node" data-port="LI-07" tabindex="0" role="button" aria-label="LI-07 回收液位">
+              <line x1="1632" y1="383" x2="1632" y2="344" stroke="#C8372D" stroke-width="1.5" stroke-dasharray="3,2"/>
+              <circle cx="1632" cy="383" r="3" fill="#C8372D"/>
+              <circle class="port-pulse" cx="1632" cy="326" r="18"/>
+              <g class="port-badge">
+                <circle class="port-hit-ring" cx="1632" cy="326" r="26"/>
+                <circle class="port-circle" cx="1632" cy="326" r="18" fill="#FFF5F5" stroke="#C8372D" stroke-width="1.8"/>
+                <text x="1632" y="330" text-anchor="middle" class="inst-code">LI-07</text>
+              </g>
+              <text x="1656" y="330" text-anchor="start" class="inst-label">回收液位</text>
+            </g>
+
+            <g class="port-node" data-port="TI-03" tabindex="0" role="button" aria-label="TI-03 回收温度">
+              <line x1="1650" y1="454" x2="1676" y2="454" stroke="#C8372D" stroke-width="1.5" stroke-dasharray="3,2"/>
+              <circle cx="1650" cy="454" r="3" fill="#C8372D"/>
+              <circle class="port-pulse" cx="1694" cy="454" r="18"/>
+              <g class="port-badge">
+                <circle class="port-hit-ring" cx="1694" cy="454" r="26"/>
+                <circle class="port-circle" cx="1694" cy="454" r="18" fill="#FFF5F5" stroke="#C8372D" stroke-width="1.8"/>
+                <text x="1694" y="458" text-anchor="middle" class="inst-code">TI-03</text>
+              </g>
+              <text x="1694" y="428" text-anchor="middle" class="inst-label">回收温度</text>
+            </g>
+
+            <g class="port-node" data-port="LI-08" tabindex="0" role="button" aria-label="LI-08 成品液位">
+              <line x1="1944" y1="426" x2="1970" y2="426" stroke="#C8372D" stroke-width="1.5" stroke-dasharray="3,2"/>
+              <circle cx="1944" cy="426" r="3" fill="#C8372D"/>
+              <circle class="port-pulse" cx="1988" cy="426" r="18"/>
+              <g class="port-badge">
+                <circle class="port-hit-ring" cx="1988" cy="426" r="26"/>
+                <circle class="port-circle" cx="1988" cy="426" r="18" fill="#FFF5F5" stroke="#C8372D" stroke-width="1.8"/>
+                <text x="1988" y="430" text-anchor="middle" class="inst-code">LI-08</text>
+              </g>
+              <text x="1988" y="458" text-anchor="middle" class="inst-label">成品液位</text>
+            </g>
+
+            <g class="port-node" data-port="S-02" tabindex="0" role="button" aria-label="S-02 终检取样">
+              <line x1="1944" y1="546" x2="1970" y2="546" stroke="#C8372D" stroke-width="1.5" stroke-dasharray="3,2"/>
+              <circle cx="1944" cy="546" r="3" fill="#C8372D"/>
+              <circle class="port-pulse" cx="1988" cy="546" r="18"/>
+              <g class="port-badge">
+                <circle class="port-hit-ring" cx="1988" cy="546" r="26"/>
+                <circle class="port-circle" cx="1988" cy="546" r="18" fill="#FFF5F5" stroke="#C8372D" stroke-width="1.8"/>
+                <text x="1988" y="550" text-anchor="middle" class="inst-code">S-02</text>
+              </g>
+              <text x="1988" y="578" text-anchor="middle" class="inst-label">终检取样</text>
+            </g>
+          </g>
+
+          <!-- ==================== LAYER 4: LEGEND & FOOTNOTE ==================== -->
+          <g id="layer-legend" class="font-main">
+            <rect x="44" y="944" width="1992" height="56" rx="6" fill="#F8FAFC" stroke="#DCE5EC" stroke-width="1.4"/>
+            <text x="86" y="976" class="legend-text" font-weight="700">管路图例：</text>
+            <line x1="156" y1="972" x2="182" y2="972" stroke="#B57614" stroke-width="3"/>
+            <text x="188" y="976" class="legend-text" fill="#99610D">供料 / 上层油与成品油路</text>
+            <line x1="344" y1="972" x2="370" y2="972" stroke="#0D7EA2" stroke-width="3"/>
+            <text x="376" y="976" class="legend-text" fill="#0A6A89">反应出料 / 甘油-酶回收与回流</text>
+            <line x1="572" y1="972" x2="598" y2="972" stroke="#7A8691" stroke-width="3"/>
+            <text x="604" y="976" class="legend-text" fill="#5A6670">抽真空脱水</text>
+            <circle cx="690" cy="972" r="7.5" fill="#FFF5F5" stroke="#C8372D" stroke-width="1.6"/>
+            <text x="704" y="976" class="legend-text" fill="#B3261E" font-weight="600">检测口/探头</text>
+            <line x1="794" y1="956" x2="794" y2="988" stroke="#D1DCE4" stroke-width="1.2"/>
+            <text x="812" y="976" class="legend-text" font-weight="700">仪表简码：</text>
+            <text x="878" y="976" class="legend-text">
+              <tspan fill="#B3261E" font-weight="700">TI</tspan> 温度　
+              <tspan fill="#B3261E" font-weight="700">PI</tspan> 压力/真空　
+              <tspan fill="#B3261E" font-weight="700">LI</tspan> 液位　
+              <tspan fill="#B3261E" font-weight="700">AI</tspan> 在线分析(酸价/POV/pH)　
+              <tspan fill="#B3261E" font-weight="700">MI</tspan> 水分　
+              <tspan fill="#B3261E" font-weight="700">VI</tspan> 粘度　
+              <tspan fill="#B3261E" font-weight="700">LG</tspan> 玻璃视窗　
+              <tspan fill="#B3261E" font-weight="700">SI</tspan> 转速/电流　
+              <tspan fill="#B3261E" font-weight="700">PSV</tspan> 泄压/破空　
+              <tspan fill="#B3261E" font-weight="700">S</tspan> 取样　
+              <tspan fill="#B3261E" font-weight="700">C</tspan> 联控(TIC/PIC)
+            </text>
+            <text x="1040" y="1024" text-anchor="middle" class="footnote">注：100 L 反应釜配三电机（两侧高速剪切均质 + 中轴机械搅拌）与在线探头（酸价/POV/pH/水分/粘度），均质电机须与 LI-03 低液位联锁防干转；两级静置罐均设中侧油口与锥底酶口，经 LG-01/02 控分相；本图为工艺示意，非施工图。</text>
+          </g>
+        </svg>
+      </div>
+    </main>
+
+    <!-- Docked Clip Narration & 5-Probe Strip -->
+    <section class="narration-bar" aria-live="polite">
+      <div id="stage-banner" class="stage-banner">
+        <span id="stage-badge" class="step-badge">全流程运行态</span>
+        <div class="stage-text">
+          <h2 id="stage-title">100 L 界面强化脱酸连续闭环示意</h2>
+          <p id="stage-desc"></p>
+        </div>
+      </div>
+
+      <div id="probe-strip" class="probe-strip" aria-label="反应釜 5 支在线探头示范读数">
+        <button class="probe-chip" type="button" data-port="AI-01">
+          <span class="probe-chip-label">酸价 AV</span>
+          <span id="live-av" class="probe-chip-val">0.42</span>
+        </button>
+        <button class="probe-chip" type="button" data-port="AI-02">
+          <span class="probe-chip-label">POV</span>
+          <span id="live-pov" class="probe-chip-val">2.1</span>
+        </button>
+        <button class="probe-chip" type="button" data-port="AI-03">
+          <span class="probe-chip-label">pH</span>
+          <span id="live-ph" class="probe-chip-val">6.85</span>
+        </button>
+        <button class="probe-chip" type="button" data-port="MI-01">
+          <span class="probe-chip-label">水分</span>
+          <span id="live-mi" class="probe-chip-val">0.09%</span>
+        </button>
+        <button class="probe-chip" type="button" data-port="VI-01">
+          <span class="probe-chip-label">粘度</span>
+          <span id="live-vi" class="probe-chip-val">34.6</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Bottom Process Clip Dock -->
+    <footer class="bottom-dock">
+      <div class="autoplay-bar" aria-hidden="true">
+        <div id="autoplay-progress" class="autoplay-progress"></div>
+      </div>
+      <div class="dock-row">
+        <div class="step-nav-arrows">
+          <button id="btn-prev" class="btn btn-icon-only" type="button" title="上一片段 (←)" aria-label="上一片段">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button id="btn-next" class="btn btn-icon-only" type="button" title="下一片段 (→)" aria-label="下一片段">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+
+        <nav id="step-tabs" class="step-tabs" aria-label="工艺片段切换"></nav>
+
+        <span class="dock-hint">←/→ 切步 · 空格连播 · 滚轮缩放</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const SVG_W = 2080;
+      const SVG_H = 1040;
+      const AUTOPLAY_MS = 6000;
+
+      const STAGES = [
+        {
+          id: "overview",
+          num: "全",
+          tab: "全流程总览",
+          badge: "全流程运行态",
+          title: "100 L 界面强化脱酸连续闭环示意",
+          desc: "完整展示原料计量供料、三电机反应釜真空脱水与在线 5 探头监测、两级加热静置双口分相、成品收集及甘油-酶循环套用全工艺。",
+          zones: ["feed", "vacuum", "reactor", "settling1", "settling2", "recovery", "product"],
+          flows: ["feed", "vacuum", "discharge", "oil1", "oil2", "product-out", "enzyme-collect", "enzyme-recycle"],
+          pumps: ["pump-raw-oil", "pump-premix", "pump-discharge", "pump-oil1", "pump-oil2", "pump-recovery", "pump-recycle", "pump-product"],
+          agitators: ["eq-feed-zone", "eq-reactor-100L", "eq-recovery-tank"],
+          heaters: ["eq-reactor-100L", "eq-settling-tank-1", "eq-settling-tank-2"],
+          shearing: true,
+          highlightPorts: [],
+          showProbes: true,
+          camera: { cx: 1040, cy: 520, zoom: 1.0 }
+        },
+        {
+          id: "feed",
+          num: "1",
+          tab: "计量供料与预混",
+          badge: "片段 01 / 06",
+          title: "原料油与甘油-酶预混精准计量入釜",
+          desc: "原料油与甘油-酶预混液由两台计量泵按配比汇合泵入 100 L 反应釜；预混罐搅拌混匀并监控预混温度 TI-01 与预混液位 LI-02。",
+          zones: ["feed", "reactor"],
+          flows: ["feed"],
+          pumps: ["pump-raw-oil", "pump-premix"],
+          agitators: ["eq-feed-zone"],
+          heaters: [],
+          shearing: false,
+          highlightPorts: ["LI-01", "TI-01", "LI-02", "LI-03"],
+          showProbes: false,
+          camera: { cx: 340, cy: 495, zoom: 1.85 }
+        },
+        {
+          id: "reaction",
+          num: "2",
+          tab: "三电机脱酸与真空脱水",
+          badge: "片段 02 / 06",
+          title: "三电机强化传质 · 真空连续脱水 · 在线 5 探头监测",
+          desc: "LI-03 低液位联锁确认后启动两侧高速均质与中轴搅拌，夹套恒温控温 TIC-01，抽真空经冷凝捕集连续除水；酸价、POV、pH、水分、粘度探头实时追踪反应终点。",
+          zones: ["reactor", "vacuum"],
+          flows: ["vacuum"],
+          pumps: [],
+          agitators: ["eq-reactor-100L"],
+          heaters: ["eq-reactor-100L"],
+          shearing: true,
+          highlightPorts: ["SI-01", "PI-01", "TIC-01", "PIC-01", "LI-04", "TI-02", "AI-01", "AI-02", "AI-03", "MI-01", "VI-01"],
+          showProbes: true,
+          camera: { cx: 585, cy: 445, zoom: 1.48 }
+        },
+        {
+          id: "discharge",
+          num: "3",
+          tab: "反应出料至一级静置",
+          badge: "片段 03 / 06",
+          title: "脱酸反应料液泵送至一级静置分层罐",
+          desc: "确认酸价达标后经 PSV-01 破真空并开启釜底阀，由底部流量泵将反应混合液送入一级静置分层罐夹套加热保温静置。",
+          zones: ["reactor", "settling1"],
+          flows: ["discharge"],
+          pumps: ["pump-discharge"],
+          agitators: [],
+          heaters: ["eq-settling-tank-1"],
+          shearing: false,
+          highlightPorts: ["PSV-01", "S-01", "TIC-02", "LI-05", "LG-01"],
+          showProbes: false,
+          camera: { cx: 790, cy: 550, zoom: 1.55 }
+        },
+        {
+          id: "settling-oil",
+          num: "4",
+          tab: "一级中侧出油 → 二级静置",
+          badge: "片段 04 / 06",
+          title: "锥柱交界中侧口直接出油进入二级静置分层",
+          desc: "经一级玻璃视窗 LG-01 观察确认分层清晰后，开启锥柱交界中侧阀，由一级出油泵将上层油送入二级静置分层罐二次加热沉降。",
+          zones: ["settling1", "settling2"],
+          flows: ["oil1"],
+          pumps: ["pump-oil1"],
+          agitators: [],
+          heaters: ["eq-settling-tank-1", "eq-settling-tank-2"],
+          shearing: false,
+          highlightPorts: ["LG-01", "TIC-02", "TIC-03", "LI-06", "LG-02"],
+          showProbes: false,
+          camera: { cx: 1125, cy: 495, zoom: 1.65 }
+        },
+        {
+          id: "product",
+          num: "5",
+          tab: "成品收集与复检控制",
+          badge: "片段 05 / 06",
+          title: "二级上层脱酸油入成品罐 · 合格灌装或复检回流",
+          desc: "二级静置罐中侧口经二级出油泵将上层脱酸油送入常温成品罐；经 S-02 终检合格后由流量泵灌装，不合格可切至顶层回流管返一级静置罐。",
+          zones: ["settling2", "product"],
+          flows: ["oil2", "product-out"],
+          pumps: ["pump-oil2", "pump-product"],
+          agitators: [],
+          heaters: ["eq-settling-tank-2"],
+          shearing: false,
+          highlightPorts: ["LG-02", "LI-08", "S-02"],
+          showProbes: false,
+          camera: { cx: 1640, cy: 510, zoom: 1.38 }
+        },
+        {
+          id: "recycle",
+          num: "6",
+          tab: "甘油-酶回收与套用",
+          badge: "片段 06 / 06",
+          title: "两级锥底甘油-酶汇合回收 · 搅拌混匀循环套用",
+          desc: "一、二级静置罐锥底甘油-酶汇合，经底部流量泵（监测 PI-02 泵压）打入甘油-酶回收罐搅拌混合，再经右侧流量泵沿顶廊循环回流至反应釜顶。",
+          zones: ["settling1", "settling2", "recovery", "reactor"],
+          flows: ["enzyme-collect", "enzyme-recycle"],
+          pumps: ["pump-recovery", "pump-recycle"],
+          agitators: ["eq-recovery-tank"],
+          heaters: [],
+          shearing: false,
+          highlightPorts: ["PI-02", "LI-07", "TI-03"],
+          showProbes: false,
+          camera: { cx: 1260, cy: 525, zoom: 1.18 }
+        }
+      ];
+
+      const PORTS = {
+        "LI-01": { zone: "供料区", name: "原料油罐油位", reading: "74.5 %", desc: "监测待脱酸原料油存量，防止计量泵空抽。" },
+        "TI-01": { zone: "供料区", name: "甘油-酶预混温度", reading: "38.2 ℃", desc: "监控预混搅拌温升，保持脂肪酶催化活性。" },
+        "LI-02": { zone: "供料区", name: "预混罐液位", reading: "68.0 %", desc: "监测甘油与脂肪酶预混液存量，配合计量泵精准配比投料。" },
+        "LI-03": { zone: "100 L 反应釜", name: "釜内液位（防干转联锁）", reading: "82.4 %", desc: "与两侧高速剪切均质电机低液位联锁，淹没定转子后方可启动，防干转及起泡溢料。" },
+        "SI-01": { zone: "100 L 反应釜", name: "三电机转速 / 电流", reading: "均质 4500 rpm · 搅拌 180 rpm", desc: "独立变频监控两侧高速均质与中轴搅拌的剪切强度与运行负荷。" },
+        "PSV-01": { zone: "100 L 反应釜", name: "安全泄压 / 破空阀", reading: "常闭待命", desc: "超压安全泄放保护，并在反应结束后出料前用于破真空。" },
+        "PI-01": { zone: "100 L 反应釜", name: "釜内压力 / 真空度", reading: "-0.088 MPa", desc: "直接监测负压脱酸反应过程中的釜内绝对压力与真空稳定性。" },
+        "TIC-01": { zone: "100 L 反应釜", name: "釜温 / 夹套温控", reading: "55.0 ℃", desc: "夹套加热介质与反应液温度闭环联控，维持最适酶促反应温度。" },
+        "AI-01": { zone: "100 L 反应釜", name: "在线酸价探头（AV）", reading: "0.42 mg KOH/g", desc: "浸入反应液相在线追踪游离脂肪酸转化进程，辅助判定脱酸终点。" },
+        "AI-02": { zone: "100 L 反应釜", name: "在线过氧化值探头（POV）", reading: "2.1 mmol/kg", desc: "实时监控油脂氧化副反应水平，保障成品油脂氧化稳定性。" },
+        "AI-03": { zone: "100 L 反应釜", name: "在线 pH 探头", reading: "pH 6.85", desc: "监测微界面反应体系酸碱环境变化，维持脂肪酶最佳活性区间。" },
+        "MI-01": { zone: "100 L 反应釜", name: "在线水分探头", reading: "0.09 wt%", desc: "实时监测釜内含水量，与抽真空脱水系统协同控制反应水活度。" },
+        "VI-01": { zone: "100 L 反应釜", name: "在线粘度探头", reading: "34.6 mPa·s", desc: "监测乳化与脱酸过程中的体系黏度变化，指导均质剪切与泵送工况。" },
+        "S-01": { zone: "100 L 反应釜", name: "定时取样口", reading: "按批次抽检", desc: "用于离线复核酸价等关键指标并对在线探头进行校准。" },
+        "PIC-01": { zone: "抽真空系统", name: "真空度测控", reading: "-0.090 MPa", desc: "与真空泵及真空阀联动，稳压维持连续脱水。" },
+        "LI-04": { zone: "抽真空系统", name: "脱水捕集计量", reading: "1.85 L", desc: "计量冷凝捕集的反应脱水量，防止冷凝液倒吸进真空泵。" },
+        "TI-02": { zone: "抽真空系统", name: "冷凝尾气温度", reading: "16.4 ℃", desc: "监控冷凝效率，防未冷凝蒸气或油雾损坏真空泵。" },
+        "TIC-02": { zone: "一级静置分层", name: "一级加热控温", reading: "50.0 ℃", desc: "夹套加热保温降低体系黏度，加快油相与甘油-酶相重力分层。" },
+        "LI-05": { zone: "一级静置分层", name: "一级静置液位", reading: "79.0 %", desc: "监测一级静置分层罐总液位与中侧出油余量。" },
+        "LG-01": { zone: "一级静置分层", name: "一级玻璃视窗（分层观察）", reading: "界面清晰 · 锥柱交界处", desc: "直观观察上层油与下层甘油-酶分界面，指导中侧口出油与锥底排酶。" },
+        "TIC-03": { zone: "二级静置分层", name: "二级加热控温", reading: "48.0 ℃", desc: "二次静置夹套温控，促进残余微量甘油-酶滴沉降至锥底。" },
+        "LI-06": { zone: "二级静置分层", name: "二级静置液位", reading: "72.0 %", desc: "监测二级静置分层罐油相液位。" },
+        "LG-02": { zone: "二级静置分层", name: "二级玻璃视窗（分层观察）", reading: "上层澄清透明", desc: "核验二次深度分层效果，确保送入成品罐的脱酸油无夹带甘油-酶。" },
+        "PI-02": { zone: "甘油-酶回收", name: "回收泵出口压力", reading: "0.24 MPa", desc: "监测高黏度甘油-酶输送阻力，防止管路憋压保护泵体。" },
+        "LI-07": { zone: "甘油-酶回收", name: "回收罐液位", reading: "61.5 %", desc: "监测两级锥底回收甘油-酶的累计存量。" },
+        "TI-03": { zone: "甘油-酶回收", name: "回收罐温度", reading: "40.5 ℃", desc: "配合搅拌混合维持甘油-酶流动性与酶活，便于循环套用。" },
+        "LI-08": { zone: "成品收集", name: "成品罐液位", reading: "64.0 %", desc: "常温脱酸成品油存量监控与满罐预警。" },
+        "S-02": { zone: "成品收集", name: "终检取样口", reading: "AV ≤ 0.5 合格", desc: "成品油脂品质终检；复检不合格可切至上方回流管返一级静置罐。" }
+      };
+
+      const state = {
+        stageIndex: 0,
+        autoFocus: true,
+        autoPlay: false,
+        rejectMode: false,
+        showPorts: true,
+        selectedPort: null,
+        camScale: 1,
+        camTx: 0,
+        camTy: 0,
+        isDragging: false,
+        dragStartX: 0,
+        dragStartY: 0,
+        dragOriginTx: 0,
+        dragOriginTy: 0
+      };
+
+      let autoPlayTimer = null;
+      let probeTickTimer = null;
+      let probeProgress = 0;
+
+      const viewport = document.getElementById("stage-viewport");
+      const cameraEl = document.getElementById("stage-camera");
+      const svgEl = document.getElementById("process-svg");
+      const stepTabsEl = document.getElementById("step-tabs");
+      const bannerEl = document.getElementById("stage-banner");
+      const badgeEl = document.getElementById("stage-badge");
+      const titleEl = document.getElementById("stage-title");
+      const descEl = document.getElementById("stage-desc");
+      const probeStripEl = document.getElementById("probe-strip");
+      const zoomReadoutEl = document.getElementById("zoom-readout");
+      const autoplayProgressEl = document.getElementById("autoplay-progress");
+
+      const liveAv = document.getElementById("live-av");
+      const livePov = document.getElementById("live-pov");
+      const livePh = document.getElementById("live-ph");
+      const liveMi = document.getElementById("live-mi");
+      const liveVi = document.getElementById("live-vi");
+
+      const btnPlay = document.getElementById("btn-play");
+      const iconPlay = document.getElementById("icon-play");
+      const iconPause = document.getElementById("icon-pause");
+      const btnFocus = document.getElementById("btn-focus");
+      const btnReject = document.getElementById("btn-reject");
+      const btnPorts = document.getElementById("btn-ports");
+      const btnFullscreen = document.getElementById("btn-fullscreen");
+      const btnReset = document.getElementById("btn-reset");
+      const btnPrev = document.getElementById("btn-prev");
+      const btnNext = document.getElementById("btn-next");
+      const btnZoomIn = document.getElementById("btn-zoom-in");
+      const btnZoomOut = document.getElementById("btn-zoom-out");
+
+      const portCardEl = document.getElementById("port-card");
+      const portCardCode = document.getElementById("port-card-code");
+      const portCardZone = document.getElementById("port-card-zone");
+      const portCardTitle = document.getElementById("port-card-title");
+      const portCardReading = document.getElementById("port-card-reading");
+      const portCardDesc = document.getElementById("port-card-desc");
+      const portCardClose = document.getElementById("port-card-close");
+
+      function getSvgFitRect() {
+        const vw = viewport.clientWidth;
+        const vh = viewport.clientHeight;
+        const fitScale = Math.min(vw / SVG_W, vh / SVG_H);
+        const offsetX = (vw - SVG_W * fitScale) / 2;
+        const offsetY = (vh - SVG_H * fitScale) / 2;
+        return { vw, vh, fitScale, offsetX, offsetY };
+      }
+
+      function applyCameraTransform() {
+        cameraEl.style.transform = `translate3d(${state.camTx.toFixed(1)}px, ${state.camTy.toFixed(1)}px, 0) scale(${state.camScale.toFixed(3)})`;
+        zoomReadoutEl.textContent = `${Math.round(state.camScale * 100)}%`;
+      }
+
+      function focusSvgPoint(cx, cy, targetZoom) {
+        const { vw, vh, fitScale, offsetX, offsetY } = getSvgFitRect();
+        const zoom = Math.max(0.85, Math.min(2.8, targetZoom));
+        const px = offsetX + cx * fitScale;
+        const py = offsetY + cy * fitScale;
+        state.camScale = zoom;
+        state.camTx = vw / 2 - px * zoom;
+        state.camTy = vh / 2 - py * zoom;
+        applyCameraTransform();
+      }
+
+      function resetCamera() {
+        state.camScale = 1;
+        state.camTx = 0;
+        state.camTy = 0;
+        applyCameraTransform();
+      }
+
+      function zoomAroundPoint(factor, clientX, clientY) {
+        const rect = viewport.getBoundingClientRect();
+        const mx = clientX - rect.left;
+        const my = clientY - rect.top;
+        const nextScale = Math.max(0.75, Math.min(3.2, state.camScale * factor));
+        const ratio = nextScale / state.camScale;
+        state.camTx = mx - (mx - state.camTx) * ratio;
+        state.camTy = my - (my - state.camTy) * ratio;
+        state.camScale = nextScale;
+        applyCameraTransform();
+      }
+
+      // Gentle demonstration simulation for the 5 online probes during Reaction clip
+      function startProbeSimulation(animateCurve) {
+        window.clearInterval(probeTickTimer);
+        if (!animateCurve) {
+          liveAv.textContent = "0.42";
+          livePov.textContent = "2.1";
+          livePh.textContent = "6.85";
+          liveMi.textContent = "0.09%";
+          liveVi.textContent = "34.6";
+          return;
+        }
+        probeProgress = 0;
+        const renderValues = () => {
+          const t = Math.min(1, probeProgress);
+          const av = (4.8 - 4.38 * t).toFixed(2);
+          const pov = (2.4 - 0.3 * t).toFixed(1);
+          const ph = (6.42 + 0.43 * t).toFixed(2);
+          const mi = (0.45 - 0.36 * t).toFixed(2);
+          const vi = (38.2 - 3.6 * t).toFixed(1);
+          liveAv.textContent = av;
+          livePov.textContent = pov;
+          livePh.textContent = ph;
+          liveMi.textContent = `${mi}%`;
+          liveVi.textContent = vi;
+        };
+        renderValues();
+        probeTickTimer = window.setInterval(() => {
+          probeProgress = probeProgress >= 1 ? 0 : probeProgress + 0.08;
+          renderValues();
+        }, 420);
+      }
+
+      function buildStepTabs() {
+        stepTabsEl.innerHTML = "";
+        STAGES.forEach((stage, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "step-tab";
+          btn.dataset.index = String(idx);
+          btn.innerHTML = `<span class="step-num">${stage.num}</span><span>${stage.tab}</span>`;
+          btn.addEventListener("click", () => {
+            stopAutoPlay();
+            setStage(idx);
+          });
+          stepTabsEl.appendChild(btn);
+        });
+      }
+
+      function setStage(index) {
+        const safeIdx = ((index % STAGES.length) + STAGES.length) % STAGES.length;
+        state.stageIndex = safeIdx;
+        const stage = STAGES[safeIdx];
+        const isOverview = stage.id === "overview";
+
+        stepTabsEl.querySelectorAll(".step-tab").forEach((tab, idx) => {
+          const active = idx === safeIdx;
+          tab.classList.toggle("is-active", active);
+          tab.setAttribute("aria-pressed", String(active));
+          if (active) {
+            tab.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+          }
+        });
+
+        bannerEl.classList.add("is-updating");
+        requestAnimationFrame(() => {
+          const showingReject = state.rejectMode && (stage.id === "product" || isOverview);
+          badgeEl.textContent = showingReject ? `${stage.badge} · 复检回流` : stage.badge;
+          badgeEl.classList.toggle("is-alert", showingReject);
+          titleEl.textContent = stage.title;
+          descEl.textContent = showingReject
+            ? "当前演示复检不合格工况：关闭成品灌装外排阀，开启回流支路将不合格油经顶层管廊退回一级静置分层罐重新处理。"
+            : stage.desc;
+          bannerEl.classList.remove("is-updating");
+        });
+
+        probeStripEl.classList.toggle("is-hidden", !stage.showProbes);
+        startProbeSimulation(stage.id === "reaction");
+
+        const activeFlows = new Set(stage.flows);
+        const activeZones = new Set(stage.zones);
+        const activePumps = new Set(stage.pumps);
+        const highlightPorts = new Set(stage.highlightPorts);
+
+        if (state.rejectMode && (stage.id === "product" || isOverview)) {
+          activeFlows.delete("product-out");
+          activeFlows.add("reject-return");
+          activeZones.add("settling1");
+          activePumps.add("pump-product");
+          highlightPorts.add("S-02");
+          highlightPorts.add("LG-01");
+        }
+
+        svgEl.classList.toggle("is-stage-focused", !isOverview);
+
+        svgEl.querySelectorAll(".eq-zone").forEach((el) => {
+          const zone = el.dataset.zone;
+          el.classList.toggle("is-dimmed", !isOverview && !activeZones.has(zone));
+          el.classList.toggle("is-agitating", stage.agitators.includes(el.id));
+          el.classList.toggle("is-heating", stage.heaters.includes(el.id));
+        });
+
+        const reactorEl = document.getElementById("eq-reactor-100L");
+        if (reactorEl) {
+          reactorEl.classList.toggle("is-shearing", stage.shearing);
+        }
+
+        svgEl.querySelectorAll(".pipe-group").forEach((el) => {
+          const flowKey = el.dataset.flow;
+          const isActiveFlow = activeFlows.has(flowKey);
+          el.classList.toggle("is-flowing", isActiveFlow);
+          el.classList.toggle("is-dimmed", !isOverview && !isActiveFlow);
+        });
+
+        svgEl.querySelectorAll(".pump-unit").forEach((el) => {
+          el.classList.toggle("is-running", activePumps.has(el.dataset.pump));
+        });
+
+        svgEl.querySelectorAll(".port-node").forEach((el) => {
+          const code = el.dataset.port;
+          const isHighlighted = highlightPorts.has(code);
+          const isSelected = state.selectedPort === code;
+          el.classList.toggle("is-highlight", isHighlighted);
+          el.classList.toggle("is-dimmed", !isOverview && !isHighlighted && !isSelected);
+        });
+
+        if (state.autoFocus && !isOverview) {
+          if (state.rejectMode && stage.id === "product") {
+            focusSvgPoint(1490, 470, 1.08);
+          } else {
+            focusSvgPoint(stage.camera.cx, stage.camera.cy, stage.camera.zoom);
+          }
+        } else if (state.autoFocus && isOverview) {
+          resetCamera();
+        }
+      }
+
+      function selectPort(code) {
+        const info = PORTS[code];
+        if (!info) return;
+        state.selectedPort = code;
+        svgEl.querySelectorAll(".port-node").forEach((el) => {
+          const match = el.dataset.port === code;
+          el.classList.toggle("is-selected", match);
+          if (match) el.classList.remove("is-dimmed");
+        });
+        portCardCode.textContent = code;
+        portCardZone.textContent = info.zone;
+        portCardTitle.textContent = info.name;
+        portCardReading.textContent = info.reading;
+        portCardDesc.textContent = info.desc;
+        portCardEl.classList.remove("is-hidden");
+      }
+
+      function clearPortSelection() {
+        state.selectedPort = null;
+        svgEl.querySelectorAll(".port-node.is-selected").forEach((el) => el.classList.remove("is-selected"));
+        portCardEl.classList.add("is-hidden");
+        setStage(state.stageIndex);
+      }
+
+      function restartProgressBar() {
+        autoplayProgressEl.classList.remove("is-running");
+        void autoplayProgressEl.offsetWidth;
+        if (state.autoPlay) {
+          autoplayProgressEl.style.setProperty("--autoplay-ms", `${AUTOPLAY_MS}ms`);
+          autoplayProgressEl.classList.add("is-running");
+        }
+      }
+
+      function startAutoPlay() {
+        if (state.autoPlay) return;
+        state.autoPlay = true;
+        btnPlay.classList.add("is-playing");
+        btnPlay.setAttribute("aria-pressed", "true");
+        iconPlay.style.display = "none";
+        iconPause.style.display = "block";
+        btnPlay.querySelector(".btn-label").textContent = "暂停连播";
+        if (state.stageIndex === 0) setStage(1);
+        restartProgressBar();
+        autoPlayTimer = window.setInterval(() => {
+          const next = state.stageIndex >= STAGES.length - 1 ? 1 : state.stageIndex + 1;
+          setStage(next);
+          restartProgressBar();
+        }, AUTOPLAY_MS);
+      }
+
+      function stopAutoPlay() {
+        if (!state.autoPlay) return;
+        state.autoPlay = false;
+        window.clearInterval(autoPlayTimer);
+        autoPlayTimer = null;
+        btnPlay.classList.remove("is-playing");
+        btnPlay.setAttribute("aria-pressed", "false");
+        iconPlay.style.display = "block";
+        iconPause.style.display = "none";
+        btnPlay.querySelector(".btn-label").textContent = "自动连播";
+        autoplayProgressEl.classList.remove("is-running");
+      }
+
+      function bindEvents() {
+        btnPlay.addEventListener("click", () => {
+          if (state.autoPlay) stopAutoPlay();
+          else startAutoPlay();
+        });
+
+        btnFocus.addEventListener("click", () => {
+          state.autoFocus = !state.autoFocus;
+          btnFocus.classList.toggle("is-active", state.autoFocus);
+          btnFocus.setAttribute("aria-pressed", String(state.autoFocus));
+          if (state.autoFocus) setStage(state.stageIndex);
+          else resetCamera();
+        });
+
+        btnReject.addEventListener("click", () => {
+          state.rejectMode = !state.rejectMode;
+          btnReject.classList.toggle("is-active", state.rejectMode);
+          btnReject.setAttribute("aria-pressed", String(state.rejectMode));
+          if (state.rejectMode && state.stageIndex !== 5 && state.stageIndex !== 0) {
+            stopAutoPlay();
+            setStage(5);
+          } else {
+            setStage(state.stageIndex);
+          }
+        });
+
+        btnPorts.addEventListener("click", () => {
+          state.showPorts = !state.showPorts;
+          btnPorts.classList.toggle("is-active", state.showPorts);
+          btnPorts.setAttribute("aria-pressed", String(state.showPorts));
+          svgEl.classList.toggle("ports-hidden", !state.showPorts);
+          if (!state.showPorts) portCardEl.classList.add("is-hidden");
+        });
+
+        btnFullscreen.addEventListener("click", () => {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen?.();
+          } else {
+            document.exitFullscreen?.();
+          }
+        });
+
+        btnReset.addEventListener("click", resetCamera);
+
+        btnPrev.addEventListener("click", () => {
+          stopAutoPlay();
+          setStage(state.stageIndex - 1);
+        });
+
+        btnNext.addEventListener("click", () => {
+          stopAutoPlay();
+          setStage(state.stageIndex + 1);
+        });
+
+        btnZoomIn.addEventListener("click", () => {
+          const rect = viewport.getBoundingClientRect();
+          zoomAroundPoint(1.22, rect.left + rect.width / 2, rect.top + rect.height / 2);
+        });
+
+        btnZoomOut.addEventListener("click", () => {
+          const rect = viewport.getBoundingClientRect();
+          zoomAroundPoint(1 / 1.22, rect.left + rect.width / 2, rect.top + rect.height / 2);
+        });
+
+        portCardClose.addEventListener("click", clearPortSelection);
+
+        svgEl.querySelectorAll(".port-node").forEach((node) => {
+          const code = node.dataset.port;
+          node.addEventListener("click", (e) => {
+            e.stopPropagation();
+            selectPort(code);
+          });
+          node.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              selectPort(code);
+            }
+          });
+        });
+
+        probeStripEl.querySelectorAll(".probe-chip").forEach((chip) => {
+          chip.addEventListener("click", () => {
+            if (!state.showPorts) btnPorts.click();
+            selectPort(chip.dataset.port);
+          });
+        });
+
+        viewport.addEventListener("pointerdown", (e) => {
+          if (e.target.closest(".port-node") || e.target.closest(".port-card") || e.target.closest(".zoom-controls")) {
+            return;
+          }
+          state.isDragging = true;
+          state.dragStartX = e.clientX;
+          state.dragStartY = e.clientY;
+          state.dragOriginTx = state.camTx;
+          state.dragOriginTy = state.camTy;
+          viewport.classList.add("is-dragging");
+          viewport.setPointerCapture(e.pointerId);
+        });
+
+        viewport.addEventListener("pointermove", (e) => {
+          if (!state.isDragging) return;
+          state.camTx = state.dragOriginTx + (e.clientX - state.dragStartX);
+          state.camTy = state.dragOriginTy + (e.clientY - state.dragStartY);
+          applyCameraTransform();
+        });
+
+        const endDrag = (e) => {
+          if (!state.isDragging) return;
+          state.isDragging = false;
+          viewport.classList.remove("is-dragging");
+          if (e.pointerId !== undefined && viewport.hasPointerCapture(e.pointerId)) {
+            viewport.releasePointerCapture(e.pointerId);
+          }
+        };
+
+        viewport.addEventListener("pointerup", endDrag);
+        viewport.addEventListener("pointercancel", endDrag);
+
+        viewport.addEventListener("wheel", (e) => {
+          e.preventDefault();
+          const factor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+          zoomAroundPoint(factor, e.clientX, e.clientY);
+        }, { passive: false });
+
+        viewport.addEventListener("dblclick", (e) => {
+          if (e.target.closest(".port-node")) return;
+          resetCamera();
+        });
+
+        window.addEventListener("keydown", (e) => {
+          if (e.target.matches("input, textarea, select")) return;
+          if (e.key === "ArrowRight") {
+            e.preventDefault();
+            stopAutoPlay();
+            setStage(state.stageIndex + 1);
+          } else if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            stopAutoPlay();
+            setStage(state.stageIndex - 1);
+          } else if (e.key === " ") {
+            e.preventDefault();
+            if (state.autoPlay) stopAutoPlay();
+            else startAutoPlay();
+          } else if (e.key === "Escape") {
+            if (state.selectedPort) clearPortSelection();
+          } else if (e.key === "r" || e.key === "R") {
+            resetCamera();
+          } else if (e.key === "f" || e.key === "F") {
+            btnFocus.click();
+          }
+        });
+
+        window.addEventListener("resize", () => {
+          if (state.autoFocus && state.stageIndex > 0) {
+            setStage(state.stageIndex);
+          }
+        });
+      }
+
+      buildStepTabs();
+      bindEvents();
+      setStage(0);
+    })();
+  </script>
+</body>
+</html>

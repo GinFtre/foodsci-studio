@@ -6,6 +6,7 @@
 
 - 作品集门户首页：[https://ginftre.github.io/foodsci-studio/](https://ginftre.github.io/foodsci-studio/)
 - 01 · 100 L 界面强化脱酸中试装置 3D 数字孪生：[https://ginftre.github.io/foodsci-studio/projects/deacidification-pilot-twin/](https://ginftre.github.io/foodsci-studio/projects/deacidification-pilot-twin/)
+- 01 配套 · 100 L 界面强化脱酸 2D 工艺流程演示：[https://ginftre.github.io/foodsci-studio/projects/deacidification-pilot-twin/2d-guide/demo_100L_2D.html](https://ginftre.github.io/foodsci-studio/projects/deacidification-pilot-twin/2d-guide/demo_100L_2D.html)
 - 02 · 硅藻土预涂式转鼓真空过滤机 3D 精密结构数字孪生：[https://ginftre.github.io/foodsci-studio/projects/precoat-drum-twin/](https://ginftre.github.io/foodsci-studio/projects/precoat-drum-twin/)
 - 02 配套 · 硅藻土转鼓过滤系统 2D 交互原理图解：[https://ginftre.github.io/foodsci-studio/projects/precoat-drum-twin/2d-guide/precoat-drum-filter-guide.html](https://ginftre.github.io/foodsci-studio/projects/precoat-drum-twin/2d-guide/precoat-drum-filter-guide.html)
 - 离线资源与 WebGL 渲染诊断页：[https://ginftre.github.io/foodsci-studio/projects/deacidification-pilot-twin/check.html](https://ginftre.github.io/foodsci-studio/projects/deacidification-pilot-twin/check.html)
