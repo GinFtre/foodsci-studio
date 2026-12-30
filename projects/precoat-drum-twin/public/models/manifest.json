@@ -1,0 +1,1663 @@
+{
+  "schemaVersion": 1,
+  "project": "precoat-drum-twin",
+  "edition": "portfolio-precision-v1",
+  "blenderVersion": "4.5.10 LTS",
+  "scriptPath": "scripts/blender/build_drum_filter.py",
+  "scriptSha256": "03011c18dc6c1cc40a8be6800d426e313b89ec47956c7e8e7cb3f9df2b25fc87",
+  "contractsSha256": {
+    "equipmentTree": "1b0286f53edfe266762e24a1a452d3f2c793ede199249e06b11f43a6167a5a87",
+    "ports": "1a8beb439f73283037ea792232ea30f01ebef5d1ecae2d6cf6498896e1edc516"
+  },
+  "outputs": {
+    "blend": "assets/source/precoat_drum_filter.blend",
+    "blendBytes": 10133210,
+    "glb": "public/models/precoat_drum_filter.glb",
+    "glbBytes": 1078440,
+    "glbSizeMB": 1.0285,
+    "dracoEnabled": true
+  },
+  "stats": {
+    "lockedMeshNodeCount": 34,
+    "gltfNodeCount": 68,
+    "gltfMeshCount": 34,
+    "gltfMaterialCount": 18,
+    "totalTriangles": 147830
+  },
+  "nodes": {
+    "DRUM_FRAME_BASE": {
+      "originThree": [
+        0.0,
+        0.82,
+        -0.0
+      ],
+      "bboxThree": {
+        "min": [
+          -1.35,
+          0.0,
+          -0.785
+        ],
+        "max": [
+          1.35,
+          1.9,
+          0.82
+        ]
+      },
+      "triangles": 6736,
+      "vertices": 9804
+    },
+    "DRUM_TROUGH_SHELL": {
+      "originThree": [
+        0.0,
+        1.15,
+        -0.0
+      ],
+      "bboxThree": {
+        "min": [
+          -0.994,
+          0.697,
+          -0.919
+        ],
+        "max": [
+          1.023,
+          1.544,
+          0.5821
+        ]
+      },
+      "triangles": 5576,
+      "vertices": 6446
+    },
+    "DRUM_TROUGH_CUT_FRONT": {
+      "originThree": [
+        0.0,
+        1.15,
+        -0.0
+      ],
+      "bboxThree": {
+        "min": [
+          -0.96,
+          0.9335,
+          0.5412
+        ],
+        "max": [
+          0.96,
+          1.543,
+          0.908
+        ]
+      },
+      "triangles": 2892,
+      "vertices": 3544
+    },
+    "DRUM_AGITATOR_RAKE": {
+      "originThree": [
+        0.0,
+        1.65,
+        -0.0
+      ],
+      "bboxThree": {
+        "min": [
+          -0.945,
+          0.807,
+          -0.4703
+        ],
+        "max": [
+          0.945,
+          1.848,
+          0.4703
+        ]
+      },
+      "triangles": 3624,
+      "vertices": 5088
+    },
+    "DRUM_ROTOR_SKELETON": {
+      "originThree": [
+        0.0,
+        1.65,
+        -0.0
+      ],
+      "bboxThree": {
+        "min": [
+          -1.045,
+          0.934,
+          -0.716
+        ],
+        "max": [
+          1.045,
+          2.366,
+          0.716
+        ]
+      },
+      "triangles": 20576,
+      "vertices": 23376
+    },
+    "DRUM_FILTER_CLOTH_FULL": {
+      "originThree": [
+        0.0,
+        1.65,
+        -0.0
+      ],
+      "bboxThree": {
+        "min": [
+          -0.896,
+          0.925,
+          -0.725
+        ],
+        "max": [
+          0.896,
+          2.375,
+          0.725
+        ]
+      },
+      "triangles": 10368,
+      "vertices": 10560
+    },
+    "DRUM_FILTER_CLOTH_CUT": {
+      "originThree": [
+        0.0,
+        1.65,
+        -0.0
+      ],
+      "bboxThree": {
+        "min": [
+          -0.896,
+          0.925,
+          -0.725
+        ],
+        "max": [
+          0.896,
+          2.375,
+          0.725
+        ]
+      },
+      "triangles": 10184,
+      "vertices": 10536
+    },
+    "DRUM_PRECOAT_FULL": {
+      "originThree": [
+        0.0,
+        1.65,
+        -0.0
+      ],
+      "bboxThree": {
+        "min": [
+          -0.892,
+          0.88,
+          -0.77
+        ],
+        "max": [
+          0.892,
+          2.42,
+          0.77
+        ]
+      },
+      "triangles": 3712,
+      "vertices": 2240
+    },
+    "DRUM_PRECOAT_CUT": {
+      "originThree": [
+        0.0,
+        1.65,
+        -0.0
+      ],
+      "bboxThree": {
+        "min": [
+          -0.892,
+          0.88,
+          -0.77
+        ],
+        "max": [
+          0.892,
+          2.4212,
+          0.7715
+        ]
+      },
+      "triangles": 4606,
+      "vertices": 3569
+    },
+    "DRUM_CAKE_FULL": {
+      "originThree": [
+        0.0,
+        1.65,
+        -0.0
+      ],
+      "bboxThree": {
+        "min": [
+          -0.888,
+          0.8602,
+          -0.79
+        ],
+        "max": [
+          0.888,
+          2.4399,
+          0.7895
+        ]
+      },
+      "triangles": 680,
+      "vertices": 696
+    },
+    "DRUM_CAKE_CUT": {
+      "originThree": [
+        0.0,
+        1.65,
+        -0.0
+      ],
+      "bboxThree": {
+        "min": [
+          -0.888,
+          0.86,
+          -0.79
+        ],
+        "max": [
+          0.888,
+          2.4413,
+          0.791
+        ]
+      },
+      "triangles": 1640,
+      "vertices": 1696
+    },
+    "VALVE_HEAD_STATOR": {
+      "originThree": [
+        -1.25,
+        1.65,
+        -0.0
+      ],
+      "bboxThree": {
+        "min": [
+          -1.3257,
+          1.338,
+          -0.312
+        ],
+        "max": [
+          -1.1743,
+          2.023,
+          0.3341
+        ]
+      },
+      "triangles": 2984,
+      "vertices": 3680
+    },
+    "VALVE_HEAD_WEARPLATE": {
+      "originThree": [
+        -1.165,
+        1.65,
+        -0.0
+      ],
+      "bboxThree": {
+        "min": [
+          -1.189,
+          1.341,
+          -0.288
+        ],
+        "max": [
+          -1.141,
+          1.959,
+          0.288
+        ]
+      },
+      "triangles": 2744,
+      "vertices": 3008
+    },
+    "VALVE_HEAD_ROTOR": {
+      "originThree": [
+        -1.09,
+        1.65,
+        -0.0
+      ],
+      "bboxThree": {
+        "min": [
+          -1.146,
+          1.3517,
+          -0.2983
+        ],
+        "max": [
+          -1.038,
+          1.9483,
+          0.2983
+        ]
+      },
+      "triangles": 3648,
+      "vertices": 3968
+    },
+    "VALVE_HEAD_COVER": {
+      "originThree": [
+        -1.345,
+        1.65,
+        -0.0
+      ],
+      "bboxThree": {
+        "min": [
+          -1.388,
+          1.355,
+          -0.295
+        ],
+        "max": [
+          -1.239,
+          1.945,
+          0.295
+        ]
+      },
+      "triangles": 8004,
+      "vertices": 8392
+    },
+    "SCRAPER_ASSEMBLY": {
+      "originThree": [
+        0.0,
+        1.48,
+        1.05
+      ],
+      "bboxThree": {
+        "min": [
+          -0.92,
+          1.2,
+          0.7729
+        ],
+        "max": [
+          0.952,
+          1.6268,
+          1.341
+        ]
+      },
+      "triangles": 7240,
+      "vertices": 9306
+    },
+    "SCREW_CONVEYOR_SHELL": {
+      "originThree": [
+        0.0,
+        1.02,
+        0.96
+      ],
+      "bboxThree": {
+        "min": [
+          -1.015,
+          0.552,
+          0.74
+        ],
+        "max": [
+          1.1989,
+          1.115,
+          1.142
+        ]
+      },
+      "triangles": 3016,
+      "vertices": 4192
+    },
+    "SCREW_CONVEYOR_CUT_COVER": {
+      "originThree": [
+        0.0,
+        1.02,
+        0.96
+      ],
+      "bboxThree": {
+        "min": [
+          -0.953,
+          1.114,
+          0.8
+        ],
+        "max": [
+          0.953,
+          1.176,
+          1.12
+        ]
+      },
+      "triangles": 492,
+      "vertices": 960
+    },
+    "SCREW_CONVEYOR_AUGER": {
+      "originThree": [
+        0.0,
+        1.02,
+        0.96
+      ],
+      "bboxThree": {
+        "min": [
+          -0.9825,
+          0.893,
+          0.833
+        ],
+        "max": [
+          0.9825,
+          1.147,
+          1.087
+        ]
+      },
+      "triangles": 6828,
+      "vertices": 5026
+    },
+    "WASH_SPRAY_HEADER": {
+      "originThree": [
+        0.0,
+        2.48,
+        -0.58
+      ],
+      "bboxThree": {
+        "min": [
+          -0.902,
+          2.38,
+          -0.68
+        ],
+        "max": [
+          0.923,
+          2.5245,
+          -0.5252
+        ]
+      },
+      "triangles": 1952,
+      "vertices": 2352
+    },
+    "DRUM_DRIVE_MOTOR": {
+      "originThree": [
+        1.26,
+        1.65,
+        -0.0
+      ],
+      "bboxThree": {
+        "min": [
+          1.039,
+          1.4125,
+          -0.17
+        ],
+        "max": [
+          1.482,
+          1.837,
+          0.173
+        ]
+      },
+      "triangles": 1792,
+      "vertices": 2284
+    },
+    "SEP_TANK_BODY": {
+      "originThree": [
+        -2.15,
+        1.4,
+        -0.15
+      ],
+      "bboxThree": {
+        "min": [
+          -2.5286,
+          -0.001,
+          -0.513
+        ],
+        "max": [
+          -1.777,
+          2.283,
+          0.198
+        ]
+      },
+      "triangles": 6740,
+      "vertices": 6328
+    },
+    "SEP_TANK_CUT_SHELL": {
+      "originThree": [
+        -2.15,
+        1.4,
+        -0.15
+      ],
+      "bboxThree": {
+        "min": [
+          -2.4444,
+          0.83,
+          0.013
+        ],
+        "max": [
+          -1.8556,
+          1.97,
+          0.208
+        ]
+      },
+      "triangles": 740,
+      "vertices": 890
+    },
+    "SEP_INTERNALS": {
+      "originThree": [
+        -2.15,
+        1.4,
+        -0.15
+      ],
+      "bboxThree": {
+        "min": [
+          -2.472,
+          1.2275,
+          -0.472
+        ],
+        "max": [
+          -1.828,
+          1.971,
+          0.172
+        ]
+      },
+      "triangles": 2028,
+      "vertices": 2322
+    },
+    "VAC_PUMP_BODY": {
+      "originThree": [
+        -2.95,
+        0.58,
+        -0.15
+      ],
+      "bboxThree": {
+        "min": [
+          -3.195,
+          0.0,
+          -0.71
+        ],
+        "max": [
+          -2.7329,
+          0.884,
+          0.083
+        ]
+      },
+      "triangles": 4064,
+      "vertices": 4840
+    },
+    "VAC_PUMP_ROTOR": {
+      "originThree": [
+        -2.95,
+        0.58,
+        -0.15
+      ],
+      "bboxThree": {
+        "min": [
+          -3.0946,
+          0.4354,
+          -0.21
+        ],
+        "max": [
+          -2.8054,
+          0.7246,
+          0.046
+        ]
+      },
+      "triangles": 1064,
+      "vertices": 1700
+    },
+    "VAC_SILENCER": {
+      "originThree": [
+        -3.1,
+        1.34,
+        -0.15
+      ],
+      "bboxThree": {
+        "min": [
+          -3.222,
+          0.878,
+          -0.272
+        ],
+        "max": [
+          -2.978,
+          1.803,
+          -0.028
+        ]
+      },
+      "triangles": 1528,
+      "vertices": 1468
+    },
+    "WATER_TANK_SIMPLE": {
+      "originThree": [
+        -3.65,
+        0.95,
+        -0.15
+      ],
+      "bboxThree": {
+        "min": [
+          -3.9,
+          0.001,
+          -0.413
+        ],
+        "max": [
+          -3.367,
+          1.5675,
+          0.14
+        ]
+      },
+      "triangles": 3704,
+      "vertices": 3298
+    },
+    "PUMP_4_SLURRY": {
+      "originThree": [
+        0.85,
+        0.4,
+        -1.35
+      ],
+      "bboxThree": {
+        "min": [
+          0.685,
+          0.0,
+          -1.563
+        ],
+        "max": [
+          1.015,
+          0.803,
+          -1.185
+        ]
+      },
+      "triangles": 2572,
+      "vertices": 2950
+    },
+    "PUMP_5_FILTRATE": {
+      "originThree": [
+        -2.45,
+        0.32,
+        0.55
+      ],
+      "bboxThree": {
+        "min": [
+          -2.58,
+          0.0,
+          0.357
+        ],
+        "max": [
+          -2.32,
+          0.523,
+          0.7592
+        ]
+      },
+      "triangles": 2572,
+      "vertices": 3070
+    },
+    "PUMP_3_RETURN": {
+      "originThree": [
+        1.65,
+        0.32,
+        0.45
+      ],
+      "bboxThree": {
+        "min": [
+          1.427,
+          0.0,
+          0.32
+        ],
+        "max": [
+          1.8591,
+          0.523,
+          0.58
+        ]
+      },
+      "triangles": 2572,
+      "vertices": 3070
+    },
+    "PUMP_2_DIATOMITE": {
+      "originThree": [
+        2.35,
+        0.32,
+        0.25
+      ],
+      "bboxThree": {
+        "min": [
+          2.1408,
+          0.0,
+          0.12
+        ],
+        "max": [
+          2.573,
+          0.523,
+          0.38
+        ]
+      },
+      "triangles": 2572,
+      "vertices": 3070
+    },
+    "AUX_MIX_TANK_SIMPLE": {
+      "originThree": [
+        3.35,
+        1.15,
+        -0.35
+      ],
+      "bboxThree": {
+        "min": [
+          2.837,
+          0.001,
+          -0.845
+        ],
+        "max": [
+          3.863,
+          2.28,
+          0.145
+        ]
+      },
+      "triangles": 6452,
+      "vertices": 6448
+    },
+    "PUMP_1_WATER_SIMPLE": {
+      "originThree": [
+        4.15,
+        0.28,
+        -0.35
+      ],
+      "bboxThree": {
+        "min": [
+          3.96,
+          0.0,
+          -0.46
+        ],
+        "max": [
+          4.353,
+          0.463,
+          -0.24
+        ]
+      },
+      "triangles": 1928,
+      "vertices": 2250
+    }
+  },
+  "ports": [
+    {
+      "portId": "PORT_1A",
+      "nodeName": "PORT_1A",
+      "meshNode": null,
+      "expectedXyz": [
+        4.85,
+        0.28,
+        -0.35
+      ],
+      "measuredXyz": [
+        4.85,
+        0.28,
+        -0.35
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        -1,
+        0,
+        0
+      ],
+      "measuredNormal": [
+        -1.0,
+        0.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-P1-IN",
+      "nodeName": "PORT_P-P1-IN",
+      "meshNode": "PUMP_1_WATER_SIMPLE",
+      "expectedXyz": [
+        4.35,
+        0.28,
+        -0.35
+      ],
+      "measuredXyz": [
+        4.35,
+        0.28,
+        -0.35
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        1,
+        0,
+        0
+      ],
+      "measuredNormal": [
+        1.0,
+        0.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-P1-OUT",
+      "nodeName": "PORT_P-P1-OUT",
+      "meshNode": "PUMP_1_WATER_SIMPLE",
+      "expectedXyz": [
+        4.15,
+        0.46,
+        -0.35
+      ],
+      "measuredXyz": [
+        4.15,
+        0.46,
+        -0.35
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        0,
+        1,
+        0
+      ],
+      "measuredNormal": [
+        0.0,
+        1.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-AUX-WATER-IN",
+      "nodeName": "PORT_P-AUX-WATER-IN",
+      "meshNode": "AUX_MIX_TANK_SIMPLE",
+      "expectedXyz": [
+        3.86,
+        1.62,
+        -0.35
+      ],
+      "measuredXyz": [
+        3.86,
+        1.62,
+        -0.35
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        1,
+        0,
+        0
+      ],
+      "measuredNormal": [
+        1.0,
+        0.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-AUX-SLURRY-OUT",
+      "nodeName": "PORT_P-AUX-SLURRY-OUT",
+      "meshNode": "AUX_MIX_TANK_SIMPLE",
+      "expectedXyz": [
+        2.84,
+        0.48,
+        -0.35
+      ],
+      "measuredXyz": [
+        2.84,
+        0.48,
+        -0.35
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        -1,
+        0,
+        0
+      ],
+      "measuredNormal": [
+        -1.0,
+        0.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-AUX-RET-3-IN",
+      "nodeName": "PORT_P-AUX-RET-3-IN",
+      "meshNode": "AUX_MIX_TANK_SIMPLE",
+      "expectedXyz": [
+        2.84,
+        1.65,
+        -0.35
+      ],
+      "measuredXyz": [
+        2.84,
+        1.65,
+        -0.35
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        -1,
+        0,
+        0
+      ],
+      "measuredNormal": [
+        -1.0,
+        0.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-AUX-RET-5-IN",
+      "nodeName": "PORT_P-AUX-RET-5-IN",
+      "meshNode": "AUX_MIX_TANK_SIMPLE",
+      "expectedXyz": [
+        3.18,
+        1.89,
+        -0.35
+      ],
+      "measuredXyz": [
+        3.18,
+        1.89,
+        -0.35
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        0,
+        1,
+        0
+      ],
+      "measuredNormal": [
+        0.0,
+        1.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-AUX-BYPASS-IN",
+      "nodeName": "PORT_P-AUX-BYPASS-IN",
+      "meshNode": "AUX_MIX_TANK_SIMPLE",
+      "expectedXyz": [
+        3.35,
+        1.89,
+        -0.35
+      ],
+      "measuredXyz": [
+        3.35,
+        1.89,
+        -0.35
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        0,
+        1,
+        0
+      ],
+      "measuredNormal": [
+        0.0,
+        1.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-AUX-DRAIN",
+      "nodeName": "PORT_P-AUX-DRAIN",
+      "meshNode": "AUX_MIX_TANK_SIMPLE",
+      "expectedXyz": [
+        3.35,
+        0.24,
+        -0.35
+      ],
+      "measuredXyz": [
+        3.35,
+        0.24,
+        -0.35
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        0,
+        -1,
+        0
+      ],
+      "measuredNormal": [
+        0.0,
+        -1.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-P2-IN",
+      "nodeName": "PORT_P-P2-IN",
+      "meshNode": "PUMP_2_DIATOMITE",
+      "expectedXyz": [
+        2.57,
+        0.32,
+        0.25
+      ],
+      "measuredXyz": [
+        2.57,
+        0.32,
+        0.25
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        1,
+        0,
+        0
+      ],
+      "measuredNormal": [
+        1.0,
+        0.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-P2-OUT",
+      "nodeName": "PORT_P-P2-OUT",
+      "meshNode": "PUMP_2_DIATOMITE",
+      "expectedXyz": [
+        2.35,
+        0.52,
+        0.25
+      ],
+      "measuredXyz": [
+        2.35,
+        0.52,
+        0.25
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        0,
+        1,
+        0
+      ],
+      "measuredNormal": [
+        0.0,
+        1.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-DRUM-PRECOAT-IN",
+      "nodeName": "PORT_P-DRUM-PRECOAT-IN",
+      "meshNode": "DRUM_TROUGH_SHELL",
+      "expectedXyz": [
+        1.02,
+        1.24,
+        -0.18
+      ],
+      "measuredXyz": [
+        1.02,
+        1.24,
+        -0.18
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        1,
+        0,
+        0
+      ],
+      "measuredNormal": [
+        1.0,
+        0.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "PORT_3A",
+      "nodeName": "PORT_3A",
+      "meshNode": null,
+      "expectedXyz": [
+        0.85,
+        0.28,
+        -2.1
+      ],
+      "measuredXyz": [
+        0.85,
+        0.28,
+        -2.1
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        0,
+        0,
+        1
+      ],
+      "measuredNormal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-P4-IN",
+      "nodeName": "PORT_P-P4-IN",
+      "meshNode": "PUMP_4_SLURRY",
+      "expectedXyz": [
+        0.85,
+        0.28,
+        -1.56
+      ],
+      "measuredXyz": [
+        0.85,
+        0.28,
+        -1.56
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        0,
+        0,
+        -1
+      ],
+      "measuredNormal": [
+        -0.0,
+        0.0,
+        -1.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-P4-OUT",
+      "nodeName": "PORT_P-P4-OUT",
+      "meshNode": "PUMP_4_SLURRY",
+      "expectedXyz": [
+        0.85,
+        0.8,
+        -1.35
+      ],
+      "measuredXyz": [
+        0.85,
+        0.8,
+        -1.35
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        0,
+        1,
+        0
+      ],
+      "measuredNormal": [
+        0.0,
+        1.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-DRUM-SLURRY-IN",
+      "nodeName": "PORT_P-DRUM-SLURRY-IN",
+      "meshNode": "DRUM_TROUGH_SHELL",
+      "expectedXyz": [
+        0.45,
+        1.25,
+        -0.88
+      ],
+      "measuredXyz": [
+        0.45,
+        1.25,
+        -0.88
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        0,
+        0,
+        -1
+      ],
+      "measuredNormal": [
+        -0.0,
+        0.0,
+        -1.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-DRUM-WASH-IN",
+      "nodeName": "PORT_P-DRUM-WASH-IN",
+      "meshNode": "WASH_SPRAY_HEADER",
+      "expectedXyz": [
+        0.92,
+        2.48,
+        -0.58
+      ],
+      "measuredXyz": [
+        0.92,
+        2.48,
+        -0.58
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        1,
+        0,
+        0
+      ],
+      "measuredNormal": [
+        1.0,
+        0.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-DRUM-RESIDUAL-OUT",
+      "nodeName": "PORT_P-DRUM-RESIDUAL-OUT",
+      "meshNode": "DRUM_TROUGH_SHELL",
+      "expectedXyz": [
+        1.02,
+        0.96,
+        0.28
+      ],
+      "measuredXyz": [
+        1.02,
+        0.96,
+        0.28
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        1,
+        0,
+        0
+      ],
+      "measuredNormal": [
+        1.0,
+        0.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-P3-IN",
+      "nodeName": "PORT_P-P3-IN",
+      "meshNode": "PUMP_3_RETURN",
+      "expectedXyz": [
+        1.43,
+        0.32,
+        0.45
+      ],
+      "measuredXyz": [
+        1.43,
+        0.32,
+        0.45
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        -1,
+        0,
+        0
+      ],
+      "measuredNormal": [
+        -1.0,
+        0.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-P3-OUT",
+      "nodeName": "PORT_P-P3-OUT",
+      "meshNode": "PUMP_3_RETURN",
+      "expectedXyz": [
+        1.65,
+        0.52,
+        0.45
+      ],
+      "measuredXyz": [
+        1.65,
+        0.52,
+        0.45
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        0,
+        1,
+        0
+      ],
+      "measuredNormal": [
+        0.0,
+        1.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "PORT_2A",
+      "nodeName": "PORT_2A",
+      "meshNode": null,
+      "expectedXyz": [
+        1.65,
+        0.52,
+        1.35
+      ],
+      "measuredXyz": [
+        1.65,
+        0.52,
+        1.35
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        0,
+        0,
+        -1
+      ],
+      "measuredNormal": [
+        -0.0,
+        0.0,
+        -1.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-DRUM-VAC-OUT",
+      "nodeName": "PORT_P-DRUM-VAC-OUT",
+      "meshNode": "VALVE_HEAD_STATOR",
+      "expectedXyz": [
+        -1.25,
+        2.02,
+        0.0
+      ],
+      "measuredXyz": [
+        -1.25,
+        2.02,
+        -0.0
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        0,
+        1,
+        0
+      ],
+      "measuredNormal": [
+        0.0,
+        1.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-SEP-IN",
+      "nodeName": "PORT_P-SEP-IN",
+      "meshNode": "SEP_TANK_BODY",
+      "expectedXyz": [
+        -1.78,
+        1.58,
+        -0.15
+      ],
+      "measuredXyz": [
+        -1.78,
+        1.58,
+        -0.15
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        1,
+        0,
+        0
+      ],
+      "measuredNormal": [
+        1.0,
+        0.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-SEP-GAS-OUT",
+      "nodeName": "PORT_P-SEP-GAS-OUT",
+      "meshNode": "SEP_TANK_BODY",
+      "expectedXyz": [
+        -2.15,
+        2.28,
+        -0.15
+      ],
+      "measuredXyz": [
+        -2.15,
+        2.28,
+        -0.15
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        0,
+        1,
+        0
+      ],
+      "measuredNormal": [
+        0.0,
+        1.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-SEP-LIQ-OUT",
+      "nodeName": "PORT_P-SEP-LIQ-OUT",
+      "meshNode": "SEP_TANK_BODY",
+      "expectedXyz": [
+        -2.15,
+        0.57,
+        -0.15
+      ],
+      "measuredXyz": [
+        -2.15,
+        0.57,
+        -0.15
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        0,
+        -1,
+        0
+      ],
+      "measuredNormal": [
+        0.0,
+        -1.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-VAC-SUCTION",
+      "nodeName": "PORT_P-VAC-SUCTION",
+      "meshNode": "VAC_PUMP_BODY",
+      "expectedXyz": [
+        -2.8,
+        0.86,
+        -0.15
+      ],
+      "measuredXyz": [
+        -2.8,
+        0.86,
+        -0.15
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        0,
+        1,
+        0
+      ],
+      "measuredNormal": [
+        0.0,
+        1.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-VAC-SEAL-IN",
+      "nodeName": "PORT_P-VAC-SEAL-IN",
+      "meshNode": "VAC_PUMP_BODY",
+      "expectedXyz": [
+        -3.18,
+        0.58,
+        -0.15
+      ],
+      "measuredXyz": [
+        -3.18,
+        0.58,
+        -0.15
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        -1,
+        0,
+        0
+      ],
+      "measuredNormal": [
+        -1.0,
+        0.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-WT-OUT",
+      "nodeName": "PORT_P-WT-OUT",
+      "meshNode": "WATER_TANK_SIMPLE",
+      "expectedXyz": [
+        -3.37,
+        0.58,
+        -0.15
+      ],
+      "measuredXyz": [
+        -3.37,
+        0.58,
+        -0.15
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        1,
+        0,
+        0
+      ],
+      "measuredNormal": [
+        1.0,
+        0.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-WT-DRAIN",
+      "nodeName": "PORT_P-WT-DRAIN",
+      "meshNode": "WATER_TANK_SIMPLE",
+      "expectedXyz": [
+        -3.65,
+        0.37,
+        -0.15
+      ],
+      "measuredXyz": [
+        -3.65,
+        0.37,
+        -0.15
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        0,
+        -1,
+        0
+      ],
+      "measuredNormal": [
+        0.0,
+        -1.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-P5-IN",
+      "nodeName": "PORT_P-P5-IN",
+      "meshNode": "PUMP_5_FILTRATE",
+      "expectedXyz": [
+        -2.45,
+        0.32,
+        0.36
+      ],
+      "measuredXyz": [
+        -2.45,
+        0.32,
+        0.36
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        0,
+        0,
+        -1
+      ],
+      "measuredNormal": [
+        -0.0,
+        0.0,
+        -1.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-P5-OUT",
+      "nodeName": "PORT_P-P5-OUT",
+      "meshNode": "PUMP_5_FILTRATE",
+      "expectedXyz": [
+        -2.45,
+        0.52,
+        0.55
+      ],
+      "measuredXyz": [
+        -2.45,
+        0.52,
+        0.55
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        0,
+        1,
+        0
+      ],
+      "measuredNormal": [
+        0.0,
+        1.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "PORT_6A",
+      "nodeName": "PORT_6A",
+      "meshNode": null,
+      "expectedXyz": [
+        -2.45,
+        0.52,
+        1.35
+      ],
+      "measuredXyz": [
+        -2.45,
+        0.52,
+        1.35
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        0,
+        0,
+        -1
+      ],
+      "measuredNormal": [
+        -0.0,
+        0.0,
+        -1.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "P-DRUM-DRAIN",
+      "nodeName": "PORT_P-DRUM-DRAIN",
+      "meshNode": "DRUM_TROUGH_SHELL",
+      "expectedXyz": [
+        0.0,
+        0.7,
+        0.0
+      ],
+      "measuredXyz": [
+        0.0,
+        0.7,
+        -0.0
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        0,
+        -1,
+        0
+      ],
+      "measuredNormal": [
+        0.0,
+        -1.0,
+        -0.0
+      ],
+      "normalDot": 1.0
+    },
+    {
+      "portId": "PORT_5A",
+      "nodeName": "PORT_5A",
+      "meshNode": null,
+      "expectedXyz": [
+        0.0,
+        0.14,
+        -1.85
+      ],
+      "measuredXyz": [
+        0.0,
+        0.14,
+        -1.85
+      ],
+      "positionErrorM": 0.0,
+      "expectedNormal": [
+        0,
+        0,
+        1
+      ],
+      "measuredNormal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "normalDot": 1.0
+    }
+  ]
+}

@@ -5,7 +5,9 @@
 ## 在线体验（GitHub Pages）
 
 - 作品集门户首页：[https://ginftre.github.io/foodsci-studio/](https://ginftre.github.io/foodsci-studio/)
-- 100 L 界面强化脱酸中试装置 3D 数字孪生：[https://ginftre.github.io/foodsci-studio/projects/deacidification-pilot-twin/](https://ginftre.github.io/foodsci-studio/projects/deacidification-pilot-twin/)
+- 01 · 100 L 界面强化脱酸中试装置 3D 数字孪生：[https://ginftre.github.io/foodsci-studio/projects/deacidification-pilot-twin/](https://ginftre.github.io/foodsci-studio/projects/deacidification-pilot-twin/)
+- 02 · 硅藻土预涂式转鼓真空过滤机 3D 精密结构数字孪生：[https://ginftre.github.io/foodsci-studio/projects/precoat-drum-twin/](https://ginftre.github.io/foodsci-studio/projects/precoat-drum-twin/)
+- 02 配套 · 硅藻土转鼓过滤系统 2D 交互原理图解：[https://ginftre.github.io/foodsci-studio/projects/precoat-drum-twin/2d-guide/precoat-drum-filter-guide.html](https://ginftre.github.io/foodsci-studio/projects/precoat-drum-twin/2d-guide/precoat-drum-filter-guide.html)
 - 离线资源与 WebGL 渲染诊断页：[https://ginftre.github.io/foodsci-studio/projects/deacidification-pilot-twin/check.html](https://ginftre.github.io/foodsci-studio/projects/deacidification-pilot-twin/check.html)
 
 ---
@@ -49,6 +51,36 @@ npm run typecheck
 npm run test
 ```
 
+### 02. 硅藻土预涂式转鼓真空过滤机 3D 精密结构数字孪生
+
+路径：`projects/precoat-drum-twin/`
+
+面向发酵液、食品/化工细微悬浮物固液分离装备的 3D 精密结构拆解与工艺数字孪生原型，基于 **Vue 3 + TypeScript + Vite + Three.js + ECharts + Pinia** 与 **Blender 4.5 参数化建模（Draco GLB）** 构建，并配套科研出版级 2D 交互原理图解。
+
+**核心亮点**
+- **12 大核心主机部件深度剖切与爆炸拆解**：构建四层阶梯工程剖面（滤饼 → 50 mm 硅藻土预涂层 → 精密滤布 → 16 扇区骨架与 16 根弯曲内置集液管束）、旋转错气盘分配阀头四件套（分级实体滑移与 4 肾形腔道色标）、滚珠丝杠微米级自动刮刀、连续真螺旋滤渣输送机与 U 型槽摆动搅拌耙。
+- **四阶段物理仿真与 6 色工艺管网**：完整驱动配料、预涂闭路挂层（0→50 mm 增厚）、正常连续过滤刮料（微米削薄消耗与 `4-1` 截止阀液位平衡）、残液回收排污全工况，内置真空掉压垮塌联锁演练与 5 处原纸质图纸工程纠错。
+- **6 大技术壁垒 3D 聚光灯联动**：点击 `B-01~B-06` 技术壁垒卡片自动切换最佳剖面机位并高亮对应核心零件；支持亮/暗双摄影棚光照与标准 WebSocket PLC 网关切换。
+- **配套 2D 交互图解与作品集高清渲染图**：内置 `public/2d-guide/precoat-drum-filter-guide.html` 单文件离线交互讲解页与 6 张 `docs/showcase/*.png` 3D 渲染展示图。
+
+#### 本地运行与联调命令
+
+```powershell
+cd projects/precoat-drum-twin
+
+# 安装依赖并启动前端开发服务
+npm ci
+npm run dev
+
+# 生产构建（输出至 dist/）
+npm run build
+
+# 启动模拟 PLC WebSocket 网关 / 运行校验与单元测试
+npm run mock-plc
+npm run typecheck
+npm run test
+```
+
 ---
 
 ## 仓库目录结构与扩展约定
@@ -58,12 +90,13 @@ foodsci-studio/
 ├── index.html                                 # 作品集门户静态首页
 ├── .github/workflows/pages.yml                # GitHub Pages 自动构建与部署工作流
 ├── projects/
-│   └── deacidification-pilot-twin/            # 首个作品：100 L 脱酸中试装置数字孪生
-│       ├── assets/source/reactor_pilot_100l.blend
-│       ├── docs/                              # 设计规约、空间端口契约与验收报告
+│   ├── deacidification-pilot-twin/            # 作品 01：100 L 脱酸中试装置数字孪生
+│   └── precoat-drum-twin/                     # 作品 02：硅藻土预涂式转鼓真空过滤机 3D 数字孪生
+│       ├── assets/source/precoat_drum_filter.blend
+│       ├── docs/                              # 空间端口契约与 6 张作品集高清展示图
 │       ├── mock-gateway/                      # 模拟 PLC WebSocket 网关
-│       ├── public/                            # Draco 解码器、GLB 模型与自检页
-│       ├── scripts/                           # Blender 建模脚本、离线预览与校验脚本
+│       ├── public/                            # Draco 解码器、GLB 模型与 2D 离线原理图解
+│       ├── scripts/                           # Blender 4.5 参数化建模与 GLB 校验脚本
 │       └── src/                               # Vue 3 + Three.js + ECharts 源码
 └── README.md
 ```

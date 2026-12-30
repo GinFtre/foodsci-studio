@@ -1,0 +1,371 @@
+/* ============================================================================
+ * Precoat Rotary Vacuum Drum Filter — 3D Structural Digital Twin
+ * Portfolio-Grade Industrial Studio Design System
+ * Pure solid panels, fine 1px borders, subtle shadows, GPU-only transitions.
+ * ============================================================================ */
+
+:root,
+html[data-theme='light'] {
+  --bg-canvas: #f4f7fa;
+  --bg-panel: #ffffff;
+  --bg-panel-subtle: #f8fafc;
+  --bg-panel-muted: #f1f5f9;
+  --bg-hover: #edf2f7;
+  --bg-active-soft: #eaf4fb;
+
+  --border-hairline: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --border-accent: #b8daee;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-inverse: #ffffff;
+
+  --accent-primary: #2b82b8;
+  --accent-primary-hover: #216b99;
+  --accent-primary-soft: #eaf4fb;
+
+  --accent-danger: #c53a3a;
+  --accent-danger-hover: #a82e2e;
+  --accent-danger-soft: #fdeeee;
+  --accent-danger-border: #f3c2c2;
+
+  --accent-warn: #b97822;
+  --accent-warn-soft: #fbf3e4;
+  --accent-warn-border: #ebd2a4;
+
+  --accent-ok: #1b8a6b;
+  --accent-ok-soft: #e5f5f0;
+  --accent-ok-border: #b4e2d3;
+
+  --shadow-panel: 0 4px 16px rgba(15, 23, 42, 0.06);
+  --shadow-dock: 0 6px 22px rgba(15, 23, 42, 0.08);
+  --shadow-popover: 0 8px 28px rgba(15, 23, 42, 0.12);
+  --scrim-bg: rgba(15, 23, 42, 0.42);
+
+  /* 6-color process material palette (synchronized with docs/contracts/ports.json) */
+  --mat-water: #2b82b8;
+  --mat-diatomite: #b97822;
+  --mat-slurry: #7e4ba8;
+  --mat-filtrate: #1b8a6b;
+  --mat-vacuum: #5a6b7c;
+  --mat-waste: #c53a3a;
+
+  --topbar-height: 52px;
+  --drawer-width: 264px;
+  --radius-lg: 12px;
+  --radius-md: 8px;
+  --radius-sm: 6px;
+  --radius-pill: 999px;
+
+  --ease-studio: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-sans: 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', 'Consolas', ui-monospace, monospace;
+}
+
+html[data-theme='dark'] {
+  --bg-canvas: #0b111b;
+  --bg-panel: #111827;
+  --bg-panel-subtle: #161f30;
+  --bg-panel-muted: #1e293b;
+  --bg-hover: #253349;
+  --bg-active-soft: #172e44;
+
+  --border-hairline: #243044;
+  --border-strong: #33435c;
+  --border-accent: #2b5c80;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-inverse: #ffffff;
+
+  --accent-primary: #3898d4;
+  --accent-primary-hover: #4ea9e0;
+  --accent-primary-soft: #152b3f;
+
+  --accent-danger: #e05252;
+  --accent-danger-hover: #eb6767;
+  --accent-danger-soft: #2e181d;
+  --accent-danger-border: #63282e;
+
+  --accent-warn: #d8963c;
+  --accent-warn-soft: #2c2214;
+  --accent-warn-border: #614722;
+
+  --accent-ok: #25a580;
+  --accent-ok-soft: #122a24;
+  --accent-ok-border: #205749;
+
+  --shadow-panel: 0 8px 24px rgba(2, 6, 23, 0.45);
+  --shadow-dock: 0 10px 28px rgba(2, 6, 23, 0.52);
+  --shadow-popover: 0 12px 32px rgba(2, 6, 23, 0.62);
+  --scrim-bg: rgba(2, 6, 23, 0.68);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input {
+  font-family: inherit;
+  color: inherit;
+}
+
+/* ==================== Shared Studio Primitives ==================== */
+
+.studio-surface {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-panel);
+}
+
+.studio-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-panel);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  transition:
+    transform 140ms var(--ease-studio),
+    opacity 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.studio-btn:hover {
+  background-color: var(--bg-hover);
+  border-color: var(--border-strong);
+}
+
+.studio-btn:active {
+  transform: scale(0.96);
+}
+
+.studio-btn:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 1px;
+}
+
+.studio-btn--icon {
+  width: 32px;
+  padding: 0;
+}
+
+.studio-btn--primary {
+  background-color: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--text-inverse);
+}
+
+.studio-btn--primary:hover {
+  background-color: var(--accent-primary-hover);
+  border-color: var(--accent-primary-hover);
+}
+
+.studio-btn--soft {
+  background-color: var(--accent-primary-soft);
+  border-color: var(--border-accent);
+  color: var(--accent-primary);
+}
+
+.studio-btn--soft:hover {
+  background-color: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--text-inverse);
+}
+
+.studio-btn--danger {
+  background-color: var(--accent-danger-soft);
+  border-color: var(--accent-danger-border);
+  color: var(--accent-danger);
+}
+
+.studio-btn--danger:hover {
+  background-color: var(--accent-danger);
+  border-color: var(--accent-danger);
+  color: var(--text-inverse);
+}
+
+.studio-btn--danger-solid {
+  background-color: var(--accent-danger);
+  border-color: var(--accent-danger);
+  color: var(--text-inverse);
+}
+
+.studio-btn--danger-solid:hover {
+  background-color: var(--accent-danger-hover);
+  border-color: var(--accent-danger-hover);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono);
+}
+
+/* ==================== Studio Range Slider ==================== */
+
+.studio-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background-color: var(--border-strong);
+  outline: none;
+  cursor: pointer;
+}
+
+.studio-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--accent-primary);
+  border: 2px solid var(--bg-panel);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.28);
+  cursor: pointer;
+  transition: transform 140ms var(--ease-studio);
+}
+
+.studio-range::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+}
+
+.studio-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--accent-primary);
+  border: 2px solid var(--bg-panel);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.28);
+  cursor: pointer;
+  transition: transform 140ms var(--ease-studio);
+}
+
+/* ==================== Subtle Scrollbars ==================== */
+
+.studio-scroll {
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.studio-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.studio-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--border-strong);
+  border-radius: var(--radius-pill);
+}
+
+/* ==================== Vue Transitions (ONLY transform & opacity, <= 260ms) ==================== */
+
+.slide-left-enter-active,
+.slide-left-leave-active,
+.slide-right-enter-active,
+.slide-right-leave-active {
+  transition:
+    transform 240ms var(--ease-studio),
+    opacity 200ms ease;
+}
+
+.slide-left-enter-from,
+.slide-left-leave-to {
+  transform: translateX(-24px);
+  opacity: 0;
+}
+
+.slide-right-enter-from,
+.slide-right-leave-to {
+  transform: translateX(24px);
+  opacity: 0;
+}
+
+.fade-up-enter-active,
+.fade-up-leave-active {
+  transition:
+    transform 200ms var(--ease-studio),
+    opacity 180ms ease;
+}
+
+.fade-up-enter-from,
+.fade-up-leave-to {
+  transform: translateY(8px);
+  opacity: 0;
+}
+
+.modal-fade-enter-active,
+.modal-fade-leave-active {
+  transition: opacity 200ms ease;
+}
+
+.modal-fade-enter-from,
+.modal-fade-leave-to {
+  opacity: 0;
+}
+
+/* ==================== Mobile & Accessibility Compliance ==================== */
+
+@media (max-width: 900px) {
+  .studio-btn,
+  .touch-target {
+    min-height: 44px;
+  }
+
+  .studio-btn--icon {
+    min-width: 44px;
+    width: 44px;
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,817 @@
+{
+  "schemaVersion": 1,
+  "project": "precoat-drum-twin",
+  "units": "meter",
+  "coordinateSystem": {
+    "threeJs": {
+      "handedness": "right-handed",
+      "upAxis": "+Y",
+      "origin": [0, 0, 0],
+      "note": "全部端口与路径控制点采用 Three.js 米制世界坐标 (Y-up)，与 equipment-tree.json 中设备外表面法兰毫米级对齐。"
+    },
+    "blenderToThree": "three(x, y, z) = blender(x, z, -y)",
+    "threeToBlender": "blender(x, y, z) = three(x, -z, y)"
+  },
+  "materials": {
+    "water": {
+      "id": "water",
+      "name": "清水 / 密封水",
+      "shortName": "清水/密封水",
+      "color": "#2B82B8",
+      "emissive": "#1B5A84",
+      "desc": "配浆清水、真空泵水环工作液与滤布冲洗水"
+    },
+    "diatomite": {
+      "id": "diatomite",
+      "name": "硅藻土悬浮液",
+      "shortName": "硅藻土浆",
+      "color": "#B97822",
+      "emissive": "#8A5614",
+      "desc": "用于铺设 50 mm 预涂层的硅藻土助滤剂悬浮液"
+    },
+    "slurry": {
+      "id": "slurry",
+      "name": "待滤原浆液",
+      "shortName": "待滤原浆",
+      "color": "#7E4BA8",
+      "emissive": "#5A337A",
+      "desc": "含微细悬浮杂质的待处理原浆料液"
+    },
+    "filtrate": {
+      "id": "filtrate",
+      "name": "合格滤液（清液）",
+      "shortName": "合格清液",
+      "color": "#1B8A6B",
+      "emissive": "#12614B",
+      "desc": "穿过滤层并经气液分离后的高澄清度合格清液"
+    },
+    "vacuum": {
+      "id": "vacuum",
+      "name": "负压抽气 / 气液流",
+      "shortName": "负压气液流",
+      "color": "#5A6B7C",
+      "emissive": "#3C4956",
+      "desc": "6# 真空泵建立的负压气液混合抽吸与尾气通道"
+    },
+    "waste": {
+      "id": "waste",
+      "name": "槽底排污 / 残渣",
+      "shortName": "槽底排污",
+      "color": "#C53A3A",
+      "emissive": "#8E2626",
+      "desc": "批次结束后槽底死角残液排污至 5-A 收集池"
+    }
+  },
+  "ports": [
+    {
+      "portId": "PORT_1A",
+      "partId": "battery-limit",
+      "meshNode": null,
+      "code": "1-A",
+      "role": "battery_limit_in",
+      "defaultMaterial": "water",
+      "xyz": [4.85, 0.28, -0.35],
+      "normal": [-1, 0, 0],
+      "diameter": 0.055,
+      "description": "1-A 车间清水总进水口"
+    },
+    {
+      "portId": "P-P1-IN",
+      "partId": "part-pump-1",
+      "meshNode": "PUMP_1_WATER_SIMPLE",
+      "code": "1#-IN",
+      "role": "inlet",
+      "defaultMaterial": "water",
+      "xyz": [4.35, 0.28, -0.35],
+      "normal": [1, 0, 0],
+      "diameter": 0.055,
+      "description": "1# 清水泵右侧吸入法兰"
+    },
+    {
+      "portId": "P-P1-OUT",
+      "partId": "part-pump-1",
+      "meshNode": "PUMP_1_WATER_SIMPLE",
+      "code": "1#-OUT",
+      "role": "outlet",
+      "defaultMaterial": "water",
+      "xyz": [4.15, 0.46, -0.35],
+      "normal": [0, 1, 0],
+      "diameter": 0.052,
+      "description": "1# 清水泵顶部排出法兰"
+    },
+    {
+      "portId": "P-AUX-WATER-IN",
+      "partId": "part-aux-mix-tank",
+      "meshNode": "AUX_MIX_TANK_SIMPLE",
+      "code": "AUX-W-IN",
+      "role": "inlet",
+      "defaultMaterial": "water",
+      "xyz": [3.86, 1.62, -0.35],
+      "normal": [1, 0, 0],
+      "diameter": 0.052,
+      "description": "助剂搅拌罐右上部清水注水法兰"
+    },
+    {
+      "portId": "P-AUX-SLURRY-OUT",
+      "partId": "part-aux-mix-tank",
+      "meshNode": "AUX_MIX_TANK_SIMPLE",
+      "code": "AUX-S-OUT",
+      "role": "outlet",
+      "defaultMaterial": "diatomite",
+      "xyz": [2.84, 0.48, -0.35],
+      "normal": [-1, 0, 0],
+      "diameter": 0.06,
+      "description": "助剂搅拌罐左下部硅藻土吸料法兰"
+    },
+    {
+      "portId": "P-AUX-RET-3-IN",
+      "partId": "part-aux-mix-tank",
+      "meshNode": "AUX_MIX_TANK_SIMPLE",
+      "code": "AUX-R3-IN",
+      "role": "inlet",
+      "defaultMaterial": "diatomite",
+      "xyz": [2.84, 1.65, -0.35],
+      "normal": [-1, 0, 0],
+      "diameter": 0.055,
+      "description": "助剂搅拌罐左上部 3# 泵硅藻土余液回罐口"
+    },
+    {
+      "portId": "P-AUX-RET-5-IN",
+      "partId": "part-aux-mix-tank",
+      "meshNode": "AUX_MIX_TANK_SIMPLE",
+      "code": "AUX-R5-IN",
+      "role": "inlet",
+      "defaultMaterial": "water",
+      "xyz": [3.18, 1.89, -0.35],
+      "normal": [0, 1, 0],
+      "diameter": 0.052,
+      "description": "助剂搅拌罐顶盖 5# 泵预涂清液闭路回水口"
+    },
+    {
+      "portId": "P-AUX-BYPASS-IN",
+      "partId": "part-aux-mix-tank",
+      "meshNode": "AUX_MIX_TANK_SIMPLE",
+      "code": "AUX-BP-IN",
+      "role": "inlet",
+      "defaultMaterial": "diatomite",
+      "xyz": [3.35, 1.89, -0.35],
+      "normal": [0, 1, 0],
+      "diameter": 0.042,
+      "description": "助剂搅拌罐顶盖 2-2 防沉降旁通回流口"
+    },
+    {
+      "portId": "P-AUX-DRAIN",
+      "partId": "part-aux-mix-tank",
+      "meshNode": "AUX_MIX_TANK_SIMPLE",
+      "code": "AUX-DRN",
+      "role": "drain",
+      "defaultMaterial": "waste",
+      "xyz": [3.35, 0.24, -0.35],
+      "normal": [0, -1, 0],
+      "diameter": 0.045,
+      "description": "助剂搅拌罐底 5-1 检修排污法兰"
+    },
+    {
+      "portId": "P-P2-IN",
+      "partId": "part-pump-2",
+      "meshNode": "PUMP_2_DIATOMITE",
+      "code": "2#-IN",
+      "role": "inlet",
+      "defaultMaterial": "diatomite",
+      "xyz": [2.57, 0.32, 0.25],
+      "normal": [1, 0, 0],
+      "diameter": 0.06,
+      "description": "2# 硅藻土泵右侧吸入法兰"
+    },
+    {
+      "portId": "P-P2-OUT",
+      "partId": "part-pump-2",
+      "meshNode": "PUMP_2_DIATOMITE",
+      "code": "2#-OUT",
+      "role": "outlet",
+      "defaultMaterial": "diatomite",
+      "xyz": [2.35, 0.52, 0.25],
+      "normal": [0, 1, 0],
+      "diameter": 0.058,
+      "description": "2# 硅藻土泵顶部排出法兰"
+    },
+    {
+      "portId": "P-DRUM-PRECOAT-IN",
+      "partId": "part-trough",
+      "meshNode": "DRUM_TROUGH_SHELL",
+      "code": "DRUM-PC-IN",
+      "role": "inlet",
+      "defaultMaterial": "diatomite",
+      "xyz": [1.02, 1.24, -0.18],
+      "normal": [1, 0, 0],
+      "diameter": 0.058,
+      "description": "转鼓 U 型储液槽右端板硅藻土预涂进料法兰"
+    },
+    {
+      "portId": "PORT_3A",
+      "partId": "battery-limit",
+      "meshNode": null,
+      "code": "3-A",
+      "role": "battery_limit_in",
+      "defaultMaterial": "slurry",
+      "xyz": [0.85, 0.28, -2.1],
+      "normal": [0, 0, 1],
+      "diameter": 0.065,
+      "description": "3-A 待滤原浆总进料口"
+    },
+    {
+      "portId": "P-P4-IN",
+      "partId": "part-pump-4",
+      "meshNode": "PUMP_4_SLURRY",
+      "code": "4#-IN",
+      "role": "inlet",
+      "defaultMaterial": "slurry",
+      "xyz": [0.85, 0.28, -1.56],
+      "normal": [0, 0, -1],
+      "diameter": 0.065,
+      "description": "4# 潜污泵后侧原浆吸入法兰"
+    },
+    {
+      "portId": "P-P4-OUT",
+      "partId": "part-pump-4",
+      "meshNode": "PUMP_4_SLURRY",
+      "code": "4#-OUT",
+      "role": "outlet",
+      "defaultMaterial": "slurry",
+      "xyz": [0.85, 0.8, -1.35],
+      "normal": [0, 1, 0],
+      "diameter": 0.062,
+      "description": "4# 潜污泵顶部原浆排出法兰"
+    },
+    {
+      "portId": "P-DRUM-SLURRY-IN",
+      "partId": "part-trough",
+      "meshNode": "DRUM_TROUGH_SHELL",
+      "code": "DRUM-SL-IN",
+      "role": "inlet",
+      "defaultMaterial": "slurry",
+      "xyz": [0.45, 1.25, -0.88],
+      "normal": [0, 0, -1],
+      "diameter": 0.062,
+      "description": "转鼓 U 型储液槽后壁待滤原浆进料法兰"
+    },
+    {
+      "portId": "P-DRUM-WASH-IN",
+      "partId": "part-wash-header",
+      "meshNode": "WASH_SPRAY_HEADER",
+      "code": "DRUM-WASH",
+      "role": "inlet",
+      "defaultMaterial": "water",
+      "xyz": [0.92, 2.48, -0.58],
+      "normal": [1, 0, 0],
+      "diameter": 0.045,
+      "description": "滤布高压冲洗喷淋集管右端进水法兰（衔接 1-3 / 1-4 / 4-A）"
+    },
+    {
+      "portId": "P-DRUM-RESIDUAL-OUT",
+      "partId": "part-trough",
+      "meshNode": "DRUM_TROUGH_SHELL",
+      "code": "DRUM-RES-OUT",
+      "role": "outlet",
+      "defaultMaterial": "slurry",
+      "xyz": [1.02, 0.96, 0.28],
+      "normal": [1, 0, 0],
+      "diameter": 0.058,
+      "description": "转鼓 U 型储液槽右端板低位残液抽吸法兰"
+    },
+    {
+      "portId": "P-P3-IN",
+      "partId": "part-pump-3",
+      "meshNode": "PUMP_3_RETURN",
+      "code": "3#-IN",
+      "role": "inlet",
+      "defaultMaterial": "slurry",
+      "xyz": [1.43, 0.32, 0.45],
+      "normal": [-1, 0, 0],
+      "diameter": 0.058,
+      "description": "3# 残液回流泵左侧吸入法兰"
+    },
+    {
+      "portId": "P-P3-OUT",
+      "partId": "part-pump-3",
+      "meshNode": "PUMP_3_RETURN",
+      "code": "3#-OUT",
+      "role": "outlet",
+      "defaultMaterial": "slurry",
+      "xyz": [1.65, 0.52, 0.45],
+      "normal": [0, 1, 0],
+      "diameter": 0.055,
+      "description": "3# 残液回流泵顶部排出法兰（分支至 a-2 / a-3）"
+    },
+    {
+      "portId": "PORT_2A",
+      "partId": "battery-limit",
+      "meshNode": null,
+      "code": "2-A",
+      "role": "battery_limit_out",
+      "defaultMaterial": "slurry",
+      "xyz": [1.65, 0.52, 1.35],
+      "normal": [0, 0, -1],
+      "diameter": 0.055,
+      "description": "2-A 浆液收集罐回收接口"
+    },
+    {
+      "portId": "P-DRUM-VAC-OUT",
+      "partId": "part-valve-head",
+      "meshNode": "VALVE_HEAD_STATOR",
+      "code": "DRUM-VAC-OUT",
+      "role": "outlet",
+      "defaultMaterial": "vacuum",
+      "xyz": [-1.25, 2.02, 0.0],
+      "normal": [0, 1, 0],
+      "diameter": 0.088,
+      "description": "旋转错气盘固定阀座顶部主真空抽吸法兰（垂直引出，避免阻碍端盖沿 -X 滑开）"
+    },
+    {
+      "portId": "P-SEP-IN",
+      "partId": "part-separator",
+      "meshNode": "SEP_TANK_BODY",
+      "code": "SEP-IN",
+      "role": "inlet",
+      "defaultMaterial": "vacuum",
+      "xyz": [-1.78, 1.58, -0.15],
+      "normal": [1, 0, 0],
+      "diameter": 0.088,
+      "description": "气液分离器右侧切向气液混流入口法兰"
+    },
+    {
+      "portId": "P-SEP-GAS-OUT",
+      "partId": "part-separator",
+      "meshNode": "SEP_TANK_BODY",
+      "code": "SEP-GAS-OUT",
+      "role": "outlet",
+      "defaultMaterial": "vacuum",
+      "xyz": [-2.15, 2.28, -0.15],
+      "normal": [0, 1, 0],
+      "diameter": 0.078,
+      "description": "气液分离器顶部除雾后抽气法兰"
+    },
+    {
+      "portId": "P-SEP-LIQ-OUT",
+      "partId": "part-separator",
+      "meshNode": "SEP_TANK_BODY",
+      "code": "SEP-LIQ-OUT",
+      "role": "outlet",
+      "defaultMaterial": "filtrate",
+      "xyz": [-2.15, 0.57, -0.15],
+      "normal": [0, -1, 0],
+      "diameter": 0.062,
+      "description": "气液分离器底封头清液排液法兰"
+    },
+    {
+      "portId": "P-VAC-SUCTION",
+      "partId": "part-vac-pump",
+      "meshNode": "VAC_PUMP_BODY",
+      "code": "6#-GAS-IN",
+      "role": "inlet",
+      "defaultMaterial": "vacuum",
+      "xyz": [-2.8, 0.86, -0.15],
+      "normal": [0, 1, 0],
+      "diameter": 0.078,
+      "description": "6# 水环真空泵顶部偏右吸气法兰"
+    },
+    {
+      "portId": "P-VAC-SEAL-IN",
+      "partId": "part-vac-pump",
+      "meshNode": "VAC_PUMP_BODY",
+      "code": "6#-SEAL-IN",
+      "role": "inlet",
+      "defaultMaterial": "water",
+      "xyz": [-3.18, 0.58, -0.15],
+      "normal": [-1, 0, 0],
+      "diameter": 0.045,
+      "description": "6# 水环真空泵左侧水环密封水入口法兰"
+    },
+    {
+      "portId": "P-WT-OUT",
+      "partId": "part-water-tank",
+      "meshNode": "WATER_TANK_SIMPLE",
+      "code": "WT-OUT",
+      "role": "outlet",
+      "defaultMaterial": "water",
+      "xyz": [-3.37, 0.58, -0.15],
+      "normal": [1, 0, 0],
+      "diameter": 0.045,
+      "description": "循环水罐右侧密封水供给法兰"
+    },
+    {
+      "portId": "P-WT-DRAIN",
+      "partId": "part-water-tank",
+      "meshNode": "WATER_TANK_SIMPLE",
+      "code": "WT-DRN",
+      "role": "drain",
+      "defaultMaterial": "waste",
+      "xyz": [-3.65, 0.37, -0.15],
+      "normal": [0, -1, 0],
+      "diameter": 0.042,
+      "description": "循环水罐底 5-3 换水排污法兰"
+    },
+    {
+      "portId": "P-P5-IN",
+      "partId": "part-pump-5",
+      "meshNode": "PUMP_5_FILTRATE",
+      "code": "5#-IN",
+      "role": "inlet",
+      "defaultMaterial": "filtrate",
+      "xyz": [-2.45, 0.32, 0.36],
+      "normal": [0, 0, -1],
+      "diameter": 0.062,
+      "description": "5# 滤液泵后侧低 NPSH 吸入法兰"
+    },
+    {
+      "portId": "P-P5-OUT",
+      "partId": "part-pump-5",
+      "meshNode": "PUMP_5_FILTRATE",
+      "code": "5#-OUT",
+      "role": "outlet",
+      "defaultMaterial": "filtrate",
+      "xyz": [-2.45, 0.52, 0.55],
+      "normal": [0, 1, 0],
+      "diameter": 0.056,
+      "description": "5# 滤液泵顶部排出法兰（分支至 e-1 / e-2）"
+    },
+    {
+      "portId": "PORT_6A",
+      "partId": "battery-limit",
+      "meshNode": null,
+      "code": "6-A",
+      "role": "battery_limit_out",
+      "defaultMaterial": "filtrate",
+      "xyz": [-2.45, 0.52, 1.35],
+      "normal": [0, 0, -1],
+      "diameter": 0.056,
+      "description": "6-A 合格滤液成品出口"
+    },
+    {
+      "portId": "P-DRUM-DRAIN",
+      "partId": "part-trough",
+      "meshNode": "DRUM_TROUGH_SHELL",
+      "code": "DRUM-DRN",
+      "role": "drain",
+      "defaultMaterial": "waste",
+      "xyz": [0.0, 0.7, 0.0],
+      "normal": [0, -1, 0],
+      "diameter": 0.06,
+      "description": "转鼓 U 型储液槽底部最低点 5-2 排污法兰"
+    },
+    {
+      "portId": "PORT_5A",
+      "partId": "battery-limit",
+      "meshNode": null,
+      "code": "5-A",
+      "role": "battery_limit_out",
+      "defaultMaterial": "waste",
+      "xyz": [0.0, 0.14, -1.85],
+      "normal": [0, 0, 1],
+      "diameter": 0.062,
+      "description": "5-A 排污收集池总接口（汇集 5-1 / 5-2 / 5-3）"
+    }
+  ],
+  "routes": [
+    {
+      "pipeId": "pipe-1A-p1",
+      "name": "清水进泵管",
+      "role": "auxiliary",
+      "defaultMaterial": "water",
+      "diameter": 0.055,
+      "fromPort": "PORT_1A",
+      "toPort": "P-P1-IN",
+      "valves": [
+        { "valveId": "valve-1-1", "code": "1-1", "type": "manual", "xyz": [4.6, 0.28, -0.35] }
+      ],
+      "waypoints": [
+        [4.85, 0.28, -0.35],
+        [4.35, 0.28, -0.35]
+      ]
+    },
+    {
+      "pipeId": "pipe-p1-agitator",
+      "name": "助剂罐注水管",
+      "role": "auxiliary",
+      "defaultMaterial": "water",
+      "diameter": 0.052,
+      "fromPort": "P-P1-OUT",
+      "toPort": "P-AUX-WATER-IN",
+      "valves": [
+        { "valveId": "valve-1-2", "code": "1-2", "type": "manual", "xyz": [4.0, 1.62, -0.35] }
+      ],
+      "waypoints": [
+        [4.15, 0.46, -0.35],
+        [4.15, 1.62, -0.35],
+        [3.86, 1.62, -0.35]
+      ]
+    },
+    {
+      "pipeId": "pipe-p1-wash",
+      "name": "主机冲洗水支管",
+      "role": "auxiliary",
+      "defaultMaterial": "water",
+      "diameter": 0.045,
+      "fromPort": "P-P1-OUT",
+      "toPort": "P-DRUM-WASH-IN",
+      "valves": [
+        { "valveId": "valve-1-3", "code": "1-3", "type": "manual", "xyz": [4.15, 2.05, -0.95] }
+      ],
+      "waypoints": [
+        [4.15, 1.62, -0.35],
+        [4.15, 1.62, -0.95],
+        [4.15, 2.48, -0.95],
+        [0.92, 2.48, -0.95],
+        [0.92, 2.48, -0.58]
+      ]
+    },
+    {
+      "pipeId": "pipe-agitator-p2",
+      "name": "硅藻土吸料管",
+      "role": "secondary",
+      "defaultMaterial": "diatomite",
+      "diameter": 0.06,
+      "fromPort": "P-AUX-SLURRY-OUT",
+      "toPort": "P-P2-IN",
+      "valves": [
+        { "valveId": "valve-2-1", "code": "2-1", "type": "manual", "xyz": [2.72, 0.32, 0.05] }
+      ],
+      "waypoints": [
+        [2.84, 0.48, -0.35],
+        [2.72, 0.48, -0.35],
+        [2.72, 0.32, 0.25],
+        [2.57, 0.32, 0.25]
+      ]
+    },
+    {
+      "pipeId": "pipe-p2-bypass",
+      "name": "硅藻土旁通回流管",
+      "role": "auxiliary",
+      "defaultMaterial": "diatomite",
+      "diameter": 0.042,
+      "fromPort": "P-P2-OUT",
+      "toPort": "P-AUX-BYPASS-IN",
+      "valves": [
+        { "valveId": "valve-2-2", "code": "2-2", "type": "manual", "xyz": [2.68, 1.35, -0.05] }
+      ],
+      "waypoints": [
+        [2.35, 0.85, 0.25],
+        [2.68, 0.85, 0.25],
+        [2.68, 2.02, -0.35],
+        [3.35, 2.02, -0.35],
+        [3.35, 1.89, -0.35]
+      ]
+    },
+    {
+      "pipeId": "pipe-p2-drum",
+      "name": "预涂硅藻土进料管",
+      "role": "core",
+      "defaultMaterial": "diatomite",
+      "diameter": 0.058,
+      "fromPort": "P-P2-OUT",
+      "toPort": "P-DRUM-PRECOAT-IN",
+      "valves": [
+        { "valveId": "valve-d-3", "code": "d-3", "type": "auto", "xyz": [1.55, 1.24, -0.18] }
+      ],
+      "waypoints": [
+        [2.35, 0.52, 0.25],
+        [2.35, 1.24, 0.25],
+        [2.05, 1.24, -0.18],
+        [1.02, 1.24, -0.18]
+      ]
+    },
+    {
+      "pipeId": "pipe-3A-drum",
+      "name": "待滤原浆进料管",
+      "role": "core",
+      "defaultMaterial": "slurry",
+      "diameter": 0.062,
+      "fromPort": "PORT_3A",
+      "toPort": "P-DRUM-SLURRY-IN",
+      "valves": [
+        { "valveId": "valve-4-1", "code": "4-1", "type": "throttle", "xyz": [0.85, 1.06, -1.35] },
+        { "valveId": "valve-c-1", "code": "c-1", "type": "auto", "xyz": [0.45, 1.25, -1.12] }
+      ],
+      "waypoints": [
+        [0.85, 0.28, -2.1],
+        [0.85, 0.28, -1.56],
+        [0.85, 0.28, -1.35],
+        [0.85, 0.8, -1.35],
+        [0.85, 1.25, -1.35],
+        [0.45, 1.25, -1.35],
+        [0.45, 1.25, -0.88]
+      ]
+    },
+    {
+      "pipeId": "pipe-drum-p3",
+      "name": "主机残液吸料管",
+      "role": "core",
+      "defaultMaterial": "slurry",
+      "diameter": 0.058,
+      "fromPort": "P-DRUM-RESIDUAL-OUT",
+      "toPort": "P-P3-IN",
+      "valves": [
+        { "valveId": "valve-a-1", "code": "a-1", "type": "auto", "xyz": [1.22, 0.65, 0.36] }
+      ],
+      "waypoints": [
+        [1.02, 0.96, 0.28],
+        [1.22, 0.96, 0.28],
+        [1.22, 0.32, 0.45],
+        [1.43, 0.32, 0.45]
+      ]
+    },
+    {
+      "pipeId": "pipe-p3-agitator",
+      "name": "硅藻土余液回罐管",
+      "role": "secondary",
+      "defaultMaterial": "diatomite",
+      "diameter": 0.055,
+      "fromPort": "P-P3-OUT",
+      "toPort": "P-AUX-RET-3-IN",
+      "valves": [
+        { "valveId": "valve-a-2", "code": "a-2", "type": "auto", "xyz": [2.05, 1.65, 0.45] }
+      ],
+      "waypoints": [
+        [1.65, 0.52, 0.45],
+        [1.65, 1.65, 0.45],
+        [2.62, 1.65, 0.45],
+        [2.62, 1.65, -0.35],
+        [2.84, 1.65, -0.35]
+      ]
+    },
+    {
+      "pipeId": "pipe-p3-2A",
+      "name": "残余原浆回收管",
+      "role": "secondary",
+      "defaultMaterial": "slurry",
+      "diameter": 0.055,
+      "fromPort": "P-P3-OUT",
+      "toPort": "PORT_2A",
+      "valves": [
+        { "valveId": "valve-a-3", "code": "a-3", "type": "auto", "xyz": [1.65, 0.72, 0.95] }
+      ],
+      "waypoints": [
+        [1.65, 0.72, 0.45],
+        [1.65, 0.72, 1.35],
+        [1.65, 0.52, 1.35]
+      ]
+    },
+    {
+      "pipeId": "pipe-drum-sep",
+      "name": "真空抽滤气液总管",
+      "role": "core",
+      "defaultMaterial": "vacuum",
+      "diameter": 0.088,
+      "fromPort": "P-DRUM-VAC-OUT",
+      "toPort": "P-SEP-IN",
+      "valves": [],
+      "waypoints": [
+        [-1.25, 2.02, 0.0],
+        [-1.25, 2.25, 0.0],
+        [-1.58, 2.25, -0.15],
+        [-1.58, 1.58, -0.15],
+        [-1.78, 1.58, -0.15]
+      ]
+    },
+    {
+      "pipeId": "pipe-sep-p6",
+      "name": "真空抽气总管",
+      "role": "core",
+      "defaultMaterial": "vacuum",
+      "diameter": 0.078,
+      "fromPort": "P-SEP-GAS-OUT",
+      "toPort": "P-VAC-SUCTION",
+      "valves": [],
+      "waypoints": [
+        [-2.15, 2.28, -0.15],
+        [-2.15, 2.48, -0.15],
+        [-2.8, 2.48, -0.15],
+        [-2.8, 0.86, -0.15]
+      ]
+    },
+    {
+      "pipeId": "pipe-wt-p6",
+      "name": "真空泵密封进水管",
+      "role": "secondary",
+      "defaultMaterial": "water",
+      "diameter": 0.045,
+      "fromPort": "P-WT-OUT",
+      "toPort": "P-VAC-SEAL-IN",
+      "valves": [
+        { "valveId": "valve-6-1", "code": "6-1", "type": "throttle", "xyz": [-3.275, 0.58, -0.15] }
+      ],
+      "waypoints": [
+        [-3.37, 0.58, -0.15],
+        [-3.18, 0.58, -0.15]
+      ]
+    },
+    {
+      "pipeId": "pipe-sep-p5",
+      "name": "分离器底清液抽吸管",
+      "role": "core",
+      "defaultMaterial": "filtrate",
+      "diameter": 0.062,
+      "fromPort": "P-SEP-LIQ-OUT",
+      "toPort": "P-P5-IN",
+      "valves": [],
+      "waypoints": [
+        [-2.15, 0.57, -0.15],
+        [-2.15, 0.32, -0.15],
+        [-2.15, 0.32, 0.36],
+        [-2.45, 0.32, 0.36]
+      ]
+    },
+    {
+      "pipeId": "pipe-p5-agitator",
+      "name": "预涂清液顶管回流线",
+      "role": "secondary",
+      "defaultMaterial": "water",
+      "diameter": 0.052,
+      "fromPort": "P-P5-OUT",
+      "toPort": "P-AUX-RET-5-IN",
+      "valves": [
+        { "valveId": "valve-e-1", "code": "e-1", "type": "auto", "xyz": [-2.62, 1.55, -1.12] }
+      ],
+      "waypoints": [
+        [-2.45, 0.52, 0.55],
+        [-2.45, 0.72, 0.55],
+        [-2.62, 0.72, 0.55],
+        [-2.62, 0.72, -1.12],
+        [-2.62, 2.86, -1.12],
+        [3.18, 2.86, -1.12],
+        [3.18, 2.86, -0.35],
+        [3.18, 1.89, -0.35]
+      ]
+    },
+    {
+      "pipeId": "pipe-p5-6A",
+      "name": "合格滤液外排成品管",
+      "role": "core",
+      "defaultMaterial": "filtrate",
+      "diameter": 0.056,
+      "fromPort": "P-P5-OUT",
+      "toPort": "PORT_6A",
+      "valves": [
+        { "valveId": "valve-e-2", "code": "e-2", "type": "auto", "xyz": [-2.45, 0.72, 0.96] }
+      ],
+      "waypoints": [
+        [-2.45, 0.72, 0.55],
+        [-2.45, 0.72, 1.35],
+        [-2.45, 0.52, 1.35]
+      ]
+    },
+    {
+      "pipeId": "pipe-drain-drum",
+      "name": "主机槽底排污管",
+      "role": "core",
+      "defaultMaterial": "waste",
+      "diameter": 0.06,
+      "fromPort": "P-DRUM-DRAIN",
+      "toPort": "PORT_5A",
+      "valves": [
+        { "valveId": "valve-5-2", "code": "5-2", "type": "manual", "xyz": [0.0, 0.42, 0.0] }
+      ],
+      "waypoints": [
+        [0.0, 0.7, 0.0],
+        [0.0, 0.14, 0.0],
+        [0.0, 0.14, -1.85]
+      ]
+    },
+    {
+      "pipeId": "pipe-drain-agitator",
+      "name": "助剂罐排污支管",
+      "role": "auxiliary",
+      "defaultMaterial": "waste",
+      "diameter": 0.045,
+      "fromPort": "P-AUX-DRAIN",
+      "toPort": "PORT_5A",
+      "valves": [
+        { "valveId": "valve-5-1", "code": "5-1", "type": "manual", "xyz": [3.35, 0.14, -0.95] }
+      ],
+      "waypoints": [
+        [3.35, 0.24, -0.35],
+        [3.35, 0.14, -0.35],
+        [3.35, 0.14, -1.65],
+        [0.0, 0.14, -1.65]
+      ]
+    },
+    {
+      "pipeId": "pipe-drain-wt",
+      "name": "循环水罐排污支管",
+      "role": "auxiliary",
+      "defaultMaterial": "waste",
+      "diameter": 0.042,
+      "fromPort": "P-WT-DRAIN",
+      "toPort": "PORT_5A",
+      "valves": [
+        { "valveId": "valve-5-3", "code": "5-3", "type": "throttle", "xyz": [-3.65, 0.14, -0.95] }
+      ],
+      "waypoints": [
+        [-3.65, 0.37, -0.15],
+        [-3.65, 0.14, -0.15],
+        [-3.65, 0.14, -1.65],
+        [0.0, 0.14, -1.65]
+      ]
+    }
+  ]
+}

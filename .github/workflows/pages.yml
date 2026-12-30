@@ -27,10 +27,18 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: projects/deacidification-pilot-twin/package-lock.json
+          cache-dependency-path: |
+            projects/deacidification-pilot-twin/package-lock.json
+            projects/precoat-drum-twin/package-lock.json
 
       - name: Install dependencies and build deacidification-pilot-twin
         working-directory: projects/deacidification-pilot-twin
+        run: |
+          npm ci
+          npm run build
+
+      - name: Install dependencies and build precoat-drum-twin
+        working-directory: projects/precoat-drum-twin
         run: |
           npm ci
           npm run build
@@ -39,11 +47,14 @@ jobs:
         run: |
           rm -rf _site
           mkdir -p _site/projects/deacidification-pilot-twin
+          mkdir -p _site/projects/precoat-drum-twin
           cp index.html _site/index.html
           cp -r projects/deacidification-pilot-twin/dist/. _site/projects/deacidification-pilot-twin/
+          cp -r projects/precoat-drum-twin/dist/. _site/projects/precoat-drum-twin/
           touch _site/.nojekyll
           ls -la _site
           ls -la _site/projects/deacidification-pilot-twin
+          ls -la _site/projects/precoat-drum-twin
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

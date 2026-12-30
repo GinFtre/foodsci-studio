@@ -1,0 +1,944 @@
+{
+  "schemaVersion": 1,
+  "project": "precoat-drum-twin",
+  "title": "硅藻土预涂式转鼓真空过滤机 — 3D 精密结构数字孪生",
+  "units": "meter",
+  "coordinateSystem": {
+    "threeJs": {
+      "handedness": "right-handed",
+      "upAxis": "+Y",
+      "origin": [0, 0, 0],
+      "originDescription": "转鼓真空过滤机主机安装地面正中心 (y = 0.000 m 为车间地坪基准面)",
+      "xAxis": "+X 指向右侧辅助配浆与供水侧，-X 指向左侧气液分离与真空泵单元",
+      "yAxis": "+Y 垂直向上，转鼓中心主轴高度 y = 1.650 m",
+      "zAxis": "+Z 指向正前方观察侧（微米刮刀与螺旋输送机位于 +Z，正对默认镜头）"
+    },
+    "blenderToThree": "three(x, y, z) = blender(x, z, -y)",
+    "threeToBlender": "blender(x, y, z) = three(x, -z, y)",
+    "gltfExportNote": "Blender glTF 2.0 Exporter 启用默认 Y-up (export_yup=True) 时会自动执行上述坐标轴转换。"
+  },
+  "datumDimensions": {
+    "floorY": 0.0,
+    "drumAxisY": 1.65,
+    "drumAxisZ": 0.0,
+    "drumLength": 1.8,
+    "drumXRange": [-0.9, 0.9],
+    "drumShaftRadius": 0.14,
+    "drumSkeletonRadius": 0.715,
+    "drumFilterClothRadius": 0.72,
+    "drumPrecoatRadius": 0.77,
+    "drumPrecoatThickness": 0.05,
+    "drumCakeRadius": 0.79,
+    "drumCakeThickness": 0.02,
+    "drumSectorCount": 16,
+    "troughInnerRadius": 0.86,
+    "troughOuterRadius": 0.89,
+    "troughRimY": 1.52,
+    "troughXRange": [-0.98, 0.98],
+    "agitatorRakeRadius": 0.825,
+    "valveHeadXRange": [-1.38, -1.04],
+    "valveHeadOuterRadius": 0.32,
+    "driveMotorXRange": [1.04, 1.48],
+    "scraperBladeTipY": 1.62,
+    "scraperBladeTipZ": 0.775,
+    "scraperZRange": [0.775, 1.32],
+    "screwConveyorAxisY": 1.02,
+    "screwConveyorAxisZ": 0.96,
+    "screwConveyorRadius": 0.15,
+    "washSprayHeaderY": 2.48,
+    "washSprayHeaderZ": -0.58,
+    "separatorCenterXZ": [-2.15, -0.15],
+    "separatorRadius": 0.34,
+    "vacPumpCenterXZ": [-2.95, -0.15],
+    "vacPumpAxisY": 0.58,
+    "vacPumpCasingRadius": 0.2,
+    "waterTankCenterXZ": [-3.65, -0.15],
+    "waterTankRadius": 0.25,
+    "pump5CenterXZ": [-2.45, 0.55],
+    "pump4CenterXZ": [0.85, -1.35],
+    "pump3CenterXZ": [1.65, 0.45],
+    "pump2CenterXZ": [2.35, 0.25],
+    "auxMixTankCenterXZ": [3.35, -0.35],
+    "auxMixTankRadius": 0.48,
+    "pump1CenterXZ": [4.15, -0.35]
+  },
+  "cameraPresets": {
+    "overview": {
+      "id": "overview",
+      "label": "总览",
+      "position": [0.35, 3.05, 6.2],
+      "target": [-0.15, 1.42, 0.05],
+      "fov": 38,
+      "description": "整机四分之三英雄视角，转鼓主机与正面刮刀居 C 位，左侧真空分离、远右侧柔和带过简略助剂罐"
+    },
+    "drum-core": {
+      "id": "drum-core",
+      "label": "转鼓核心",
+      "position": [1.35, 2.35, 3.25],
+      "target": [0.0, 1.58, 0.12],
+      "fov": 36,
+      "description": "转鼓真空过滤机主机精密特写"
+    },
+    "valve-head": {
+      "id": "valve-head",
+      "label": "错气盘阀头",
+      "position": [-2.18, 2.02, 1.38],
+      "target": [-1.22, 1.65, 0.0],
+      "fov": 34,
+      "description": "左侧旋转错气盘青铜耐磨盘、16 孔转盘与压缩弹簧端盖特写"
+    },
+    "drum-cutaway": {
+      "id": "drum-cutaway",
+      "label": "内部管束剖面",
+      "position": [-0.72, 2.75, 2.28],
+      "target": [-0.08, 1.72, 0.02],
+      "fov": 35,
+      "description": "前上方俯视四层阶梯工程剖面、16 扇区滤室骨架与 16 根弯曲内置集液抽吸管束"
+    },
+    "scraper-cut": {
+      "id": "scraper-cut",
+      "label": "微米刮刀口",
+      "position": [1.12, 1.88, 2.42],
+      "target": [0.05, 1.38, 0.92],
+      "fov": 34,
+      "description": "滚珠丝杠、双直线导轨、斜刃刮刀削饼口与下部螺旋输送机特写"
+    },
+    "trough-rake": {
+      "id": "trough-rake",
+      "label": "搅拌耙剖面",
+      "position": [-0.35, 1.48, 2.55],
+      "target": [0.0, 1.12, 0.15],
+      "fov": 35,
+      "description": "U 型储液槽前剖面、半浸没转鼓底部与同心弧形摆动搅拌耙特写"
+    },
+    "vacuum-sep": {
+      "id": "vacuum-sep",
+      "label": "气液分离",
+      "position": [-2.65, 1.98, 2.85],
+      "target": [-2.68, 1.18, -0.1],
+      "fov": 36,
+      "description": "立式气液分离器半剖双层除雾折流板、6# 水环真空泵偏心转子与 5# 滤液泵特写"
+    }
+  },
+  "units": [
+    {
+      "unitId": "CORE_DRUM_FILTER",
+      "name": "转鼓真空过滤机主机",
+      "role": "core",
+      "detailTier": "hero",
+      "boundsThree": {
+        "min": [-1.38, 0.0, -0.94],
+        "max": [1.48, 2.56, 1.35]
+      },
+      "description": "C 位核心主角：含 12 大精密结构部件，承担预涂成膜、负压抽滤、微米削饼与螺旋排渣核心任务。"
+    },
+    {
+      "unitId": "VACUUM_SEPARATION_UNIT",
+      "name": "真空与气液分离单元",
+      "role": "secondary",
+      "detailTier": "standard",
+      "boundsThree": {
+        "min": [-3.9, 0.0, -0.72],
+        "max": [-1.78, 2.28, 0.72]
+      },
+      "description": "次核心真空分离单元：立式气液分离器、6# 水环真空泵与消音筒、紧凑循环水罐。"
+    },
+    {
+      "unitId": "PROCESS_PUMPS_UNIT",
+      "name": "工艺进料与回流泵阀单元",
+      "role": "secondary",
+      "detailTier": "standard",
+      "boundsThree": {
+        "min": [-2.65, 0.0, -1.56],
+        "max": [2.57, 0.8, 0.72]
+      },
+      "description": "紧凑贴近主机的 4# 潜污泵、5# 滤液泵、3# 残液回流泵与 2# 硅藻土泵。"
+    },
+    {
+      "unitId": "AUXILIARY_MIXING_UNIT",
+      "name": "辅助混合与供水单元（简略）",
+      "role": "auxiliary",
+      "detailTier": "simplified",
+      "boundsThree": {
+        "min": [2.84, 0.0, -0.83],
+        "max": [4.35, 2.3, 0.13]
+      },
+      "description": "远右侧低权重配角：简洁造型助剂搅拌罐与简化 1# 清水泵，不抢核心主机视觉焦点。"
+    }
+  ],
+  "lockedMeshNodes": [
+    "DRUM_FRAME_BASE",
+    "DRUM_TROUGH_SHELL",
+    "DRUM_TROUGH_CUT_FRONT",
+    "DRUM_AGITATOR_RAKE",
+    "DRUM_ROTOR_SKELETON",
+    "DRUM_FILTER_CLOTH_FULL",
+    "DRUM_FILTER_CLOTH_CUT",
+    "DRUM_PRECOAT_FULL",
+    "DRUM_PRECOAT_CUT",
+    "DRUM_CAKE_FULL",
+    "DRUM_CAKE_CUT",
+    "VALVE_HEAD_STATOR",
+    "VALVE_HEAD_WEARPLATE",
+    "VALVE_HEAD_ROTOR",
+    "VALVE_HEAD_COVER",
+    "SCRAPER_ASSEMBLY",
+    "SCREW_CONVEYOR_SHELL",
+    "SCREW_CONVEYOR_CUT_COVER",
+    "SCREW_CONVEYOR_AUGER",
+    "WASH_SPRAY_HEADER",
+    "DRUM_DRIVE_MOTOR",
+    "SEP_TANK_BODY",
+    "SEP_TANK_CUT_SHELL",
+    "SEP_INTERNALS",
+    "VAC_PUMP_BODY",
+    "VAC_PUMP_ROTOR",
+    "VAC_SILENCER",
+    "WATER_TANK_SIMPLE",
+    "PUMP_4_SLURRY",
+    "PUMP_5_FILTRATE",
+    "PUMP_3_RETURN",
+    "PUMP_2_DIATOMITE",
+    "AUX_MIX_TANK_SIMPLE",
+    "PUMP_1_WATER_SIMPLE"
+  ],
+  "parts": [
+    {
+      "id": "part-frame-base",
+      "name": "重型机架底座与轴承座",
+      "unit": "CORE_DRUM_FILTER",
+      "role": "core",
+      "detailTier": "hero",
+      "layer": "shell",
+      "originThree": [0.0, 0.82, 0.0],
+      "boundsThree": { "min": [-1.36, 0.0, -0.82], "max": [1.36, 1.82, 0.82] },
+      "meshes": {
+        "assembled": ["DRUM_FRAME_BASE"],
+        "halfCut": ["DRUM_FRAME_BASE"],
+        "fullCut": ["DRUM_FRAME_BASE"],
+        "exploded": ["DRUM_FRAME_BASE"],
+        "all": ["DRUM_FRAME_BASE"]
+      },
+      "explodeOffset": [0.0, 0.0, 0.0],
+      "nodeExplodeOffsets": {
+        "DRUM_FRAME_BASE": [0.0, 0.0, 0.0]
+      },
+      "nodeBoundsThree": {
+        "DRUM_FRAME_BASE": { "min": [-1.36, 0.0, -0.82], "max": [1.36, 1.82, 0.82] }
+      },
+      "movables": [],
+      "cameraPreset": "drum-core",
+      "summary": "承托转鼓重型转子、U 型储液槽与前部刮刀导轨的刚性槽钢框架与左右调心轴承座。",
+      "engineeringDetail": "整体退火焊接底架配 4 组调平地脚与加强筋铸造轴承座（x = ±1.00 m, y = 1.65 m），配合重型调心滚子轴承保证两米级转鼓满载径向跳动 <= 0.15 mm，为微米级刮刀切削提供刚性基准。",
+      "barrierIds": ["B-02"]
+    },
+    {
+      "id": "part-trough",
+      "name": "U 型储液槽与液位视窗",
+      "unit": "CORE_DRUM_FILTER",
+      "role": "core",
+      "detailTier": "hero",
+      "layer": "shell",
+      "originThree": [0.0, 1.15, 0.0],
+      "boundsThree": { "min": [-0.98, 0.7, -0.89], "max": [1.02, 1.54, 0.89] },
+      "meshes": {
+        "assembled": ["DRUM_TROUGH_SHELL", "DRUM_TROUGH_CUT_FRONT"],
+        "halfCut": ["DRUM_TROUGH_SHELL"],
+        "fullCut": ["DRUM_TROUGH_SHELL"],
+        "exploded": ["DRUM_TROUGH_SHELL", "DRUM_TROUGH_CUT_FRONT"],
+        "all": ["DRUM_TROUGH_SHELL", "DRUM_TROUGH_CUT_FRONT"]
+      },
+      "explodeOffset": [0.0, 0.12, -1.42],
+      "nodeExplodeOffsets": {
+        "DRUM_TROUGH_SHELL": [0.0, 0.12, -1.42],
+        "DRUM_TROUGH_CUT_FRONT": [0.0, 0.0, 0.35]
+      },
+      "nodeBoundsThree": {
+        "DRUM_TROUGH_SHELL": { "min": [-0.98, 0.7, -0.89], "max": [1.02, 1.54, 0.55] },
+        "DRUM_TROUGH_CUT_FRONT": { "min": [-0.96, 0.82, 0.55], "max": [0.96, 1.54, 0.89] }
+      },
+      "movables": [],
+      "cameraPreset": "trough-rake",
+      "summary": "容纳硅藻土预涂浆液或待滤原浆的圆底不锈钢液槽，使转鼓下半部保持 30%~40% 浸没过滤。",
+      "engineeringDetail": "内半径 R = 0.86 m、外半径 R = 0.89 m、槽沿高 y = 1.52 m；底部最低点设 5-2 排污法兰口（[0, 0.70, 0]）消除死角积泥，前壁独立分件并嵌厚壁玻璃视窗，半剖时隐藏即可透视槽内液位与搅拌耙。",
+      "barrierIds": ["B-03", "B-06"]
+    },
+    {
+      "id": "part-agitator-rake",
+      "name": "槽底弧形摆动搅拌耙",
+      "unit": "CORE_DRUM_FILTER",
+      "role": "core",
+      "detailTier": "hero",
+      "layer": "internals",
+      "originThree": [0.0, 1.65, 0.0],
+      "boundsThree": { "min": [-0.92, 0.81, -0.62], "max": [0.92, 1.68, 0.62] },
+      "meshes": {
+        "assembled": ["DRUM_AGITATOR_RAKE"],
+        "halfCut": ["DRUM_AGITATOR_RAKE"],
+        "fullCut": ["DRUM_AGITATOR_RAKE"],
+        "exploded": ["DRUM_AGITATOR_RAKE"],
+        "all": ["DRUM_AGITATOR_RAKE"]
+      },
+      "explodeOffset": [0.0, 0.95, -1.5],
+      "nodeExplodeOffsets": {
+        "DRUM_AGITATOR_RAKE": [0.0, 0.95, -1.5]
+      },
+      "nodeBoundsThree": {
+        "DRUM_AGITATOR_RAKE": { "min": [-0.92, 0.81, -0.62], "max": [0.92, 1.68, 0.62] }
+      },
+      "movables": [
+        {
+          "node": "DRUM_AGITATOR_RAKE",
+          "motion": "oscillate",
+          "axis": "X",
+          "pivotWorld": [0.0, 1.65, 0.0],
+          "amplitudeDeg": 28,
+          "frequencyHz": 0.45,
+          "drivenBy": "TROUGH_AGITATOR_ON"
+        }
+      ],
+      "cameraPreset": "trough-rake",
+      "summary": "浸没在转鼓与 U 型槽底 70 mm 间隙内低速往复摆动，防止硅藻土与重质固相沉底板结。",
+      "engineeringDetail": "枢轴严格与转鼓主轴同心（y = 1.65 m, z = 0），弧形耙梁半径 R = 0.825 m，带多层防沉降刮齿，在鼓壁（R = 0.79 m）与槽内壁（R = 0.86 m）之间做 ±28° 无干涉摆动，维持悬浮液轴向浓度一致。",
+      "barrierIds": ["B-01", "B-05"]
+    },
+    {
+      "id": "part-drum-skeleton",
+      "name": "16 扇区转鼓骨架与内置集液管束",
+      "unit": "CORE_DRUM_FILTER",
+      "role": "core",
+      "detailTier": "hero",
+      "layer": "internals",
+      "originThree": [0.0, 1.65, 0.0],
+      "boundsThree": { "min": [-1.04, 0.935, -0.715], "max": [1.04, 2.365, 0.715] },
+      "meshes": {
+        "assembled": ["DRUM_ROTOR_SKELETON"],
+        "halfCut": ["DRUM_ROTOR_SKELETON"],
+        "fullCut": ["DRUM_ROTOR_SKELETON"],
+        "exploded": ["DRUM_ROTOR_SKELETON"],
+        "all": ["DRUM_ROTOR_SKELETON"]
+      },
+      "explodeOffset": [0.0, 0.95, 0.0],
+      "nodeExplodeOffsets": {
+        "DRUM_ROTOR_SKELETON": [0.0, 0.95, 0.0]
+      },
+      "nodeBoundsThree": {
+        "DRUM_ROTOR_SKELETON": { "min": [-1.04, 0.935, -0.715], "max": [1.04, 2.365, 0.715] }
+      },
+      "movables": [
+        {
+          "node": "DRUM_ROTOR_SKELETON",
+          "motion": "rotate",
+          "axis": "X",
+          "pivotWorld": [0.0, 1.65, 0.0],
+          "drivenBy": "SI-01"
+        }
+      ],
+      "cameraPreset": "drum-cutaway",
+      "summary": "过滤机心脏结构：圆周均分 16 个独立真空滤室，每个滤室底引出专属弯管汇聚至左端分配头。",
+      "engineeringDetail": "鼓长 L = 1.80 m、骨架外径 R = 0.715 m，含空心主轴、加强筋辐板、16 扇区隔条支撑格网与 16 根弯曲不锈钢集液抽吸导管。分区独立抽吸使转鼓浸没区、吸干区、刮料区与死区各自受控，绝不互串漏气。",
+      "barrierIds": ["B-01", "B-02"]
+    },
+    {
+      "id": "part-filter-cloth",
+      "name": "精密编织滤布与螺旋压紧环",
+      "unit": "CORE_DRUM_FILTER",
+      "role": "core",
+      "detailTier": "hero",
+      "layer": "shell",
+      "originThree": [0.0, 1.65, 0.0],
+      "boundsThree": { "min": [-0.9, 0.93, -0.72], "max": [0.9, 2.37, 0.72] },
+      "meshes": {
+        "assembled": ["DRUM_FILTER_CLOTH_FULL"],
+        "halfCut": ["DRUM_FILTER_CLOTH_CUT"],
+        "fullCut": ["DRUM_FILTER_CLOTH_CUT"],
+        "exploded": ["DRUM_FILTER_CLOTH_CUT"],
+        "all": ["DRUM_FILTER_CLOTH_FULL", "DRUM_FILTER_CLOTH_CUT"]
+      },
+      "explodeOffset": [0.0, 2.45, -0.95],
+      "nodeExplodeOffsets": {
+        "DRUM_FILTER_CLOTH_FULL": [0.0, 2.45, -0.95],
+        "DRUM_FILTER_CLOTH_CUT": [0.0, 2.45, -0.95]
+      },
+      "nodeBoundsThree": {
+        "DRUM_FILTER_CLOTH_FULL": { "min": [-0.9, 0.93, -0.72], "max": [0.9, 2.37, 0.72] },
+        "DRUM_FILTER_CLOTH_CUT": { "min": [-0.9, 0.93, -0.72], "max": [0.9, 2.37, 0.72] }
+      },
+      "movables": [
+        {
+          "node": "DRUM_FILTER_CLOTH_FULL",
+          "motion": "rotate",
+          "axis": "X",
+          "pivotWorld": [0.0, 1.65, 0.0],
+          "drivenBy": "SI-01"
+        },
+        {
+          "node": "DRUM_FILTER_CLOTH_CUT",
+          "motion": "rotate",
+          "axis": "X",
+          "pivotWorld": [0.0, 1.65, 0.0],
+          "drivenBy": "SI-01"
+        }
+      ],
+      "cameraPreset": "drum-cutaway",
+      "summary": "包裹在 16 扇区骨架外周的支撑滤布，充当 50 mm 硅藻土预涂层的承托基底。",
+      "engineeringDetail": "外半径 R = 0.720 m，通过轴向压条与不锈钢螺旋绕线紧固于转鼓表面；剖切版在前上方切出 130° 工程剖口，与外侧预涂层（110°）、滤饼（90°）构成清晰的四层同心阶梯剖面。",
+      "barrierIds": ["B-02"]
+    },
+    {
+      "id": "part-precoat-layer",
+      "name": "50 mm 硅藻土预涂层",
+      "unit": "CORE_DRUM_FILTER",
+      "role": "core",
+      "detailTier": "hero",
+      "layer": "precoat",
+      "originThree": [0.0, 1.65, 0.0],
+      "boundsThree": { "min": [-0.9, 0.88, -0.77], "max": [0.9, 2.42, 0.77] },
+      "meshes": {
+        "assembled": ["DRUM_PRECOAT_FULL"],
+        "halfCut": ["DRUM_PRECOAT_CUT"],
+        "fullCut": ["DRUM_PRECOAT_CUT"],
+        "exploded": ["DRUM_PRECOAT_CUT"],
+        "all": ["DRUM_PRECOAT_FULL", "DRUM_PRECOAT_CUT"]
+      },
+      "explodeOffset": [0.0, 2.5, 0.95],
+      "nodeExplodeOffsets": {
+        "DRUM_PRECOAT_FULL": [0.0, 2.5, 0.95],
+        "DRUM_PRECOAT_CUT": [0.0, 2.5, 0.95]
+      },
+      "nodeBoundsThree": {
+        "DRUM_PRECOAT_FULL": { "min": [-0.9, 0.88, -0.77], "max": [0.9, 2.42, 0.77] },
+        "DRUM_PRECOAT_CUT": { "min": [-0.9, 0.88, -0.77], "max": [0.9, 2.42, 0.77] }
+      },
+      "movables": [
+        {
+          "node": "DRUM_PRECOAT_FULL",
+          "motion": "rotate",
+          "axis": "X",
+          "pivotWorld": [0.0, 1.65, 0.0],
+          "drivenBy": "SI-01"
+        },
+        {
+          "node": "DRUM_PRECOAT_CUT",
+          "motion": "rotate",
+          "axis": "X",
+          "pivotWorld": [0.0, 1.65, 0.0],
+          "drivenBy": "SI-01"
+        }
+      ],
+      "cameraPreset": "drum-cutaway",
+      "summary": "阶段 2A 真空吸附形成的 50 mm 厚暖金琥珀色硅藻土多孔滤层，作为可牺牲的精密微米滤芯。",
+      "engineeringDetail": "径向跨度 R = 0.720~0.770 m（满厚 50 mm），过滤期随微米刮刀逐圈削薄至 5 mm 安全底膜；换液窗口期全靠 6# 真空泵持续负压吸附防垮塌。剖切版切出 110° 阶梯剖口暴露断面颗粒质感。",
+      "barrierIds": ["B-01", "B-02"]
+    },
+    {
+      "id": "part-filter-cake",
+      "name": "待滤原浆滤饼表层",
+      "unit": "CORE_DRUM_FILTER",
+      "role": "core",
+      "detailTier": "hero",
+      "layer": "cake",
+      "originThree": [0.0, 1.65, 0.0],
+      "boundsThree": { "min": [-0.9, 0.86, -0.79], "max": [0.9, 2.44, 0.79] },
+      "meshes": {
+        "assembled": ["DRUM_CAKE_FULL"],
+        "halfCut": ["DRUM_CAKE_CUT"],
+        "fullCut": ["DRUM_CAKE_CUT"],
+        "exploded": ["DRUM_CAKE_CUT"],
+        "all": ["DRUM_CAKE_FULL", "DRUM_CAKE_CUT"]
+      },
+      "explodeOffset": [0.0, 1.85, 2.6],
+      "nodeExplodeOffsets": {
+        "DRUM_CAKE_FULL": [0.0, 1.85, 2.6],
+        "DRUM_CAKE_CUT": [0.0, 1.85, 2.6]
+      },
+      "nodeBoundsThree": {
+        "DRUM_CAKE_FULL": { "min": [-0.9, 0.86, -0.79], "max": [0.9, 2.44, 0.79] },
+        "DRUM_CAKE_CUT": { "min": [-0.9, 0.86, -0.79], "max": [0.9, 2.44, 0.79] }
+      },
+      "movables": [
+        {
+          "node": "DRUM_CAKE_FULL",
+          "motion": "rotate",
+          "axis": "X",
+          "pivotWorld": [0.0, 1.65, 0.0],
+          "drivenBy": "SI-01"
+        },
+        {
+          "node": "DRUM_CAKE_CUT",
+          "motion": "rotate",
+          "axis": "X",
+          "pivotWorld": [0.0, 1.65, 0.0],
+          "drivenBy": "SI-01"
+        }
+      ],
+      "cameraPreset": "scraper-cut",
+      "summary": "阶段 3 正式过滤期间被截留在硅藻土最表层的梅绛紫色微细杂质滤饼，至刮刀口被实时剥离。",
+      "engineeringDetail": "径向跨度 R = 0.770~0.790 m，在刮刀前沿自然终止以呈现“削饼后露出新鲜琥珀硅藻土”的真实连续过滤机理；剖切版切出 90° 阶梯缺口。",
+      "barrierIds": ["B-02", "B-03"]
+    },
+    {
+      "id": "part-valve-head",
+      "name": "旋转错气盘与真空分配阀头总成",
+      "unit": "CORE_DRUM_FILTER",
+      "role": "core",
+      "detailTier": "hero",
+      "layer": "mechanical",
+      "originThree": [-1.21, 1.65, 0.0],
+      "boundsThree": { "min": [-1.38, 1.33, -0.32], "max": [-1.04, 2.02, 0.32] },
+      "meshes": {
+        "assembled": ["VALVE_HEAD_ROTOR", "VALVE_HEAD_WEARPLATE", "VALVE_HEAD_STATOR", "VALVE_HEAD_COVER"],
+        "halfCut": ["VALVE_HEAD_ROTOR", "VALVE_HEAD_WEARPLATE", "VALVE_HEAD_STATOR", "VALVE_HEAD_COVER"],
+        "fullCut": ["VALVE_HEAD_ROTOR", "VALVE_HEAD_WEARPLATE", "VALVE_HEAD_STATOR", "VALVE_HEAD_COVER"],
+        "exploded": ["VALVE_HEAD_ROTOR", "VALVE_HEAD_WEARPLATE", "VALVE_HEAD_STATOR", "VALVE_HEAD_COVER"],
+        "all": ["VALVE_HEAD_ROTOR", "VALVE_HEAD_WEARPLATE", "VALVE_HEAD_STATOR", "VALVE_HEAD_COVER"]
+      },
+      "explodeOffset": [-0.65, 0.95, 0.0],
+      "nodeExplodeOffsets": {
+        "VALVE_HEAD_ROTOR": [-0.22, 0.95, 0.0],
+        "VALVE_HEAD_WEARPLATE": [-0.5, 0.95, 0.0],
+        "VALVE_HEAD_STATOR": [-0.78, 0.95, 0.0],
+        "VALVE_HEAD_COVER": [-1.12, 0.95, 0.0]
+      },
+      "nodeBoundsThree": {
+        "VALVE_HEAD_ROTOR": { "min": [-1.14, 1.35, -0.3], "max": [-1.04, 1.95, 0.3] },
+        "VALVE_HEAD_WEARPLATE": { "min": [-1.19, 1.36, -0.29], "max": [-1.14, 1.94, 0.29] },
+        "VALVE_HEAD_STATOR": { "min": [-1.31, 1.33, -0.32], "max": [-1.19, 2.02, 0.32] },
+        "VALVE_HEAD_COVER": { "min": [-1.38, 1.35, -0.3], "max": [-1.31, 1.95, 0.3] }
+      },
+      "fullCutSlideOffsets": {
+        "VALVE_HEAD_COVER": [-0.36, 0.0, 0.0],
+        "VALVE_HEAD_STATOR": [-0.18, 0.0, 0.0]
+      },
+      "movables": [
+        {
+          "node": "VALVE_HEAD_ROTOR",
+          "motion": "rotate",
+          "axis": "X",
+          "pivotWorld": [-1.09, 1.65, 0.0],
+          "drivenBy": "SI-01"
+        }
+      ],
+      "cameraPreset": "valve-head",
+      "summary": "转鼓左端精密真空分配核心：通过旋转 16 孔转盘与静止 4 分区青铜错气盘贴合，实现自动分区抽真空。",
+      "engineeringDetail": "由 16 孔集液转盘（ROTOR）、青铜/碳石墨 4 肾形腔道耐磨错气盘（WEARPLATE，划分过滤吸液区/吸干区/刮料保压区/隔断死区）、顶部出气法兰固定阀座（STATOR，端口 [-1.25, 2.02, 0]）及 4 组压缩弹簧预紧端盖（COVER）组成，深度全剖可沿 -X 滑开端盖透视内部腔道。",
+      "barrierIds": ["B-01", "B-04"]
+    },
+    {
+      "id": "part-scraper",
+      "name": "微米级自动进给刮刀总成",
+      "unit": "CORE_DRUM_FILTER",
+      "role": "core",
+      "detailTier": "hero",
+      "layer": "mechanical",
+      "originThree": [0.0, 1.48, 1.05],
+      "boundsThree": { "min": [-0.94, 1.18, 0.775], "max": [0.94, 1.78, 1.34] },
+      "meshes": {
+        "assembled": ["SCRAPER_ASSEMBLY"],
+        "halfCut": ["SCRAPER_ASSEMBLY"],
+        "fullCut": ["SCRAPER_ASSEMBLY"],
+        "exploded": ["SCRAPER_ASSEMBLY"],
+        "all": ["SCRAPER_ASSEMBLY"]
+      },
+      "explodeOffset": [0.0, 0.58, 0.85],
+      "nodeExplodeOffsets": {
+        "SCRAPER_ASSEMBLY": [0.0, 0.58, 0.85]
+      },
+      "nodeBoundsThree": {
+        "SCRAPER_ASSEMBLY": { "min": [-0.94, 1.18, 0.775], "max": [0.94, 1.78, 1.34] }
+      },
+      "movables": [
+        {
+          "node": "SCRAPER_ASSEMBLY",
+          "motion": "translate",
+          "axis": "Z",
+          "range": [-0.045, 0.0],
+          "drivenBy": "TI-PRECOAT"
+        }
+      ],
+      "cameraPreset": "scraper-cut",
+      "summary": "正对主视角的伺服滚珠丝杠微进给削饼机构，每转精确切削 20~100 μm 滤饼与表层硅藻土。",
+      "engineeringDetail": "采用双镀铬直线光轴导轨（x = ±0.84 m）、中央无背隙滚珠丝杠、伺服步进电机与碳化钨斜刃刀片，刀刃精准对准转鼓 +Z 表面（y = 1.62 m, z = +0.775 m），剩余 5 mm 硅藻土安全底膜时硬限位自动退刀保护滤布。",
+      "barrierIds": ["B-02"]
+    },
+    {
+      "id": "part-screw-conveyor",
+      "name": "滤渣螺旋输送机总成",
+      "unit": "CORE_DRUM_FILTER",
+      "role": "core",
+      "detailTier": "hero",
+      "layer": "mechanical",
+      "originThree": [0.0, 1.02, 0.96],
+      "boundsThree": { "min": [-0.98, 0.55, 0.8], "max": [1.2, 1.22, 1.14] },
+      "meshes": {
+        "assembled": ["SCREW_CONVEYOR_SHELL", "SCREW_CONVEYOR_CUT_COVER", "SCREW_CONVEYOR_AUGER"],
+        "halfCut": ["SCREW_CONVEYOR_SHELL", "SCREW_CONVEYOR_AUGER"],
+        "fullCut": ["SCREW_CONVEYOR_SHELL", "SCREW_CONVEYOR_AUGER"],
+        "exploded": ["SCREW_CONVEYOR_SHELL", "SCREW_CONVEYOR_CUT_COVER", "SCREW_CONVEYOR_AUGER"],
+        "all": ["SCREW_CONVEYOR_SHELL", "SCREW_CONVEYOR_CUT_COVER", "SCREW_CONVEYOR_AUGER"]
+      },
+      "explodeOffset": [0.0, 0.0, 0.75],
+      "nodeExplodeOffsets": {
+        "SCREW_CONVEYOR_SHELL": [0.0, 0.0, 0.75],
+        "SCREW_CONVEYOR_AUGER": [0.0, 0.05, 1.35],
+        "SCREW_CONVEYOR_CUT_COVER": [0.0, 0.32, 0.75]
+      },
+      "nodeBoundsThree": {
+        "SCREW_CONVEYOR_SHELL": { "min": [-0.98, 0.55, 0.8], "max": [1.2, 1.12, 1.14] },
+        "SCREW_CONVEYOR_CUT_COVER": { "min": [-0.95, 1.08, 0.82], "max": [0.98, 1.22, 1.12] },
+        "SCREW_CONVEYOR_AUGER": { "min": [-0.92, 0.895, 0.835], "max": [0.98, 1.145, 1.085] }
+      },
+      "movables": [
+        {
+          "node": "SCREW_CONVEYOR_AUGER",
+          "motion": "rotate",
+          "axis": "X",
+          "pivotWorld": [0.0, 1.02, 0.96],
+          "drivenBy": "SCRAPER_ACTIVE"
+        }
+      ],
+      "cameraPreset": "scraper-cut",
+      "summary": "承接微米刮刀削下的滤饼与废硅藻土，由连续螺旋叶片轴输送至左端溜口外排。",
+      "engineeringDetail": "轴心位于 y = 1.02 m, z = +0.96 m（与 U 型储液槽外壁留有 171 mm 结构净空），半剖态隐藏顶部透明护罩即可清晰观察螺旋叶片转动与落渣输送。",
+      "barrierIds": ["B-02"]
+    },
+    {
+      "id": "part-wash-header",
+      "name": "滤布高压冲洗喷淋集管",
+      "unit": "CORE_DRUM_FILTER",
+      "role": "core",
+      "detailTier": "hero",
+      "layer": "mechanical",
+      "originThree": [0.0, 2.48, -0.58],
+      "boundsThree": { "min": [-0.92, 2.38, -0.68], "max": [0.92, 2.56, -0.48] },
+      "meshes": {
+        "assembled": ["WASH_SPRAY_HEADER"],
+        "halfCut": ["WASH_SPRAY_HEADER"],
+        "fullCut": ["WASH_SPRAY_HEADER"],
+        "exploded": ["WASH_SPRAY_HEADER"],
+        "all": ["WASH_SPRAY_HEADER"]
+      },
+      "explodeOffset": [0.0, 1.7, -1.75],
+      "nodeExplodeOffsets": {
+        "WASH_SPRAY_HEADER": [0.0, 1.7, -1.75]
+      },
+      "nodeBoundsThree": {
+        "WASH_SPRAY_HEADER": { "min": [-0.92, 2.38, -0.68], "max": [0.92, 2.56, -0.48] }
+      },
+      "movables": [],
+      "cameraPreset": "drum-core",
+      "summary": "布置在转鼓后上方的不锈钢扇形喷淋清洗集管，用于批次结束排污后的滤布再生原位清洗（CIP）。",
+      "engineeringDetail": "轴线位于 y = 2.48 m, z = -0.58 m（距转鼓外缘 220 mm），配置 6 只扇形不锈钢喷嘴，右端法兰口 [0.92, 2.48, -0.58] 衔接 1-3 冲洗支路。",
+      "barrierIds": ["B-06"]
+    },
+    {
+      "id": "part-drive-motor",
+      "name": "主轴变频驱动与蜗轮减速机",
+      "unit": "CORE_DRUM_FILTER",
+      "role": "core",
+      "detailTier": "hero",
+      "layer": "mechanical",
+      "originThree": [1.26, 1.65, 0.0],
+      "boundsThree": { "min": [1.04, 1.4, -0.24], "max": [1.48, 1.9, 0.24] },
+      "meshes": {
+        "assembled": ["DRUM_DRIVE_MOTOR"],
+        "halfCut": ["DRUM_DRIVE_MOTOR"],
+        "fullCut": ["DRUM_DRIVE_MOTOR"],
+        "exploded": ["DRUM_DRIVE_MOTOR"],
+        "all": ["DRUM_DRIVE_MOTOR"]
+      },
+      "explodeOffset": [0.55, 0.95, 0.0],
+      "nodeExplodeOffsets": {
+        "DRUM_DRIVE_MOTOR": [0.55, 0.95, 0.0]
+      },
+      "nodeBoundsThree": {
+        "DRUM_DRIVE_MOTOR": { "min": [1.04, 1.4, -0.24], "max": [1.48, 1.9, 0.24] }
+      },
+      "movables": [],
+      "cameraPreset": "drum-core",
+      "summary": "为大惯量转鼓提供 0.5~3.5 rpm 低速高扭矩平稳无级变频驱动。",
+      "engineeringDetail": "含散热翅片变频电机、重型蜗轮减速箱与弹性联轴器护罩，安装于转鼓右端轴头（x = 1.04~1.48 m, y = 1.65 m），与储液槽右端面进出料法兰留有 0.40 m 以上垂直净空。",
+      "barrierIds": ["B-02"]
+    },
+    {
+      "id": "part-separator",
+      "name": "立式气液分离器与双层除雾器",
+      "unit": "VACUUM_SEPARATION_UNIT",
+      "role": "secondary",
+      "detailTier": "standard",
+      "layer": "shell",
+      "originThree": [-2.15, 1.4, -0.15],
+      "boundsThree": { "min": [-2.49, 0.0, -0.49], "max": [-1.78, 2.28, 0.19] },
+      "meshes": {
+        "assembled": ["SEP_TANK_BODY", "SEP_TANK_CUT_SHELL", "SEP_INTERNALS"],
+        "halfCut": ["SEP_TANK_BODY", "SEP_INTERNALS"],
+        "fullCut": ["SEP_TANK_BODY", "SEP_INTERNALS"],
+        "exploded": ["SEP_TANK_BODY", "SEP_TANK_CUT_SHELL", "SEP_INTERNALS"],
+        "all": ["SEP_TANK_BODY", "SEP_TANK_CUT_SHELL", "SEP_INTERNALS"]
+      },
+      "explodeOffset": [-0.85, 0.0, 0.0],
+      "nodeExplodeOffsets": {
+        "SEP_TANK_BODY": [-0.85, 0.0, 0.0],
+        "SEP_TANK_CUT_SHELL": [-0.85, 0.0, 0.55],
+        "SEP_INTERNALS": [-0.85, 1.12, 0.0]
+      },
+      "nodeBoundsThree": {
+        "SEP_TANK_BODY": { "min": [-2.49, 0.0, -0.49], "max": [-1.78, 2.28, 0.02] },
+        "SEP_TANK_CUT_SHELL": { "min": [-2.45, 0.8, 0.02], "max": [-1.85, 2.05, 0.19] },
+        "SEP_INTERNALS": { "min": [-2.43, 1.25, -0.43], "max": [-1.87, 1.98, 0.13] }
+      },
+      "vesselShellYRange": [0.57, 2.28],
+      "movables": [],
+      "cameraPreset": "vacuum-sep",
+      "summary": "在 -0.08 MPa 强负压下将转鼓抽出的气液混流彻底分离：洁净气体向上至 6# 真空泵，清液向下至 5# 滤液泵。",
+      "engineeringDetail": "筒径 R = 0.34 m，内部建模切向进气导流筒、双层人字折流板与丝网除沫垫，半剖隐藏前 120° 壳体后清晰可见内部除雾结构与实时液位。",
+      "barrierIds": ["B-04"]
+    },
+    {
+      "id": "part-vac-pump",
+      "name": "6# 水环真空泵与排气消音筒",
+      "unit": "VACUUM_SEPARATION_UNIT",
+      "role": "secondary",
+      "detailTier": "standard",
+      "layer": "mechanical",
+      "originThree": [-2.95, 0.58, -0.15],
+      "boundsThree": { "min": [-3.22, 0.0, -0.72], "max": [-2.75, 1.8, 0.12] },
+      "meshes": {
+        "assembled": ["VAC_PUMP_BODY", "VAC_PUMP_ROTOR", "VAC_SILENCER"],
+        "halfCut": ["VAC_PUMP_BODY", "VAC_PUMP_ROTOR", "VAC_SILENCER"],
+        "fullCut": ["VAC_PUMP_BODY", "VAC_PUMP_ROTOR", "VAC_SILENCER"],
+        "exploded": ["VAC_PUMP_BODY", "VAC_PUMP_ROTOR", "VAC_SILENCER"],
+        "all": ["VAC_PUMP_BODY", "VAC_PUMP_ROTOR", "VAC_SILENCER"]
+      },
+      "explodeOffset": [-0.95, 0.0, 0.0],
+      "nodeExplodeOffsets": {
+        "VAC_PUMP_BODY": [-0.95, 0.0, 0.0],
+        "VAC_PUMP_ROTOR": [-0.95, 0.0, 0.48],
+        "VAC_SILENCER": [-0.95, 0.45, 0.0]
+      },
+      "nodeBoundsThree": {
+        "VAC_PUMP_BODY": { "min": [-3.18, 0.0, -0.72], "max": [-2.75, 0.86, 0.1] },
+        "VAC_PUMP_ROTOR": { "min": [-3.1, 0.44, -0.24], "max": [-2.8, 0.74, 0.06] },
+        "VAC_SILENCER": { "min": [-3.22, 0.88, -0.27], "max": [-2.98, 1.8, -0.03] }
+      },
+      "movables": [
+        {
+          "node": "VAC_PUMP_ROTOR",
+          "motion": "rotate",
+          "axis": "Z",
+          "pivotWorld": [-2.95, 0.58, -0.15],
+          "drivenBy": "PUMP_6_RUN"
+        }
+      ],
+      "cameraPreset": "vacuum-sep",
+      "summary": "全系统负压心脏，从阶段 2A 至 4A 全程保压运行以稳住 50 mm 硅藻土预涂层不垮塌。",
+      "engineeringDetail": "前端透视玻璃端盖直视内部偏心多叶片转子（绕 Z 轴旋转，枢轴 [-2.95, 0.58, -0.15]），配立式百叶排气消音筒；停机必须同步关严 6-1 密封水阀防倒灌。",
+      "barrierIds": ["B-01", "B-04"]
+    },
+    {
+      "id": "part-water-tank",
+      "name": "真空泵循环水罐",
+      "unit": "VACUUM_SEPARATION_UNIT",
+      "role": "secondary",
+      "detailTier": "standard",
+      "layer": "shell",
+      "originThree": [-3.65, 0.95, -0.15],
+      "boundsThree": { "min": [-3.9, 0.0, -0.4], "max": [-3.37, 1.58, 0.1] },
+      "meshes": {
+        "assembled": ["WATER_TANK_SIMPLE"],
+        "halfCut": ["WATER_TANK_SIMPLE"],
+        "fullCut": ["WATER_TANK_SIMPLE"],
+        "exploded": ["WATER_TANK_SIMPLE"],
+        "all": ["WATER_TANK_SIMPLE"]
+      },
+      "explodeOffset": [-1.05, 0.0, 0.0],
+      "nodeExplodeOffsets": {
+        "WATER_TANK_SIMPLE": [-1.05, 0.0, 0.0]
+      },
+      "nodeBoundsThree": {
+        "WATER_TANK_SIMPLE": { "min": [-3.9, 0.0, -0.4], "max": [-3.37, 1.58, 0.1] }
+      },
+      "vesselShellYRange": [0.37, 1.58],
+      "movables": [],
+      "cameraPreset": "vacuum-sep",
+      "summary": "经 6-1 调节阀向 6# 水环真空泵连续供给冷却密封工作液，底部设 5-3 换水排污口。",
+      "engineeringDetail": "紧凑立式不锈钢罐（R = 0.25 m，椭圆封头 + 玻璃液位计），工业实际闭式系统配气水回流冷却，此处依原图纸作单向补水呈现并在纠错说明中标注。",
+      "barrierIds": ["B-04"]
+    },
+    {
+      "id": "part-pump-4",
+      "name": "4# 待滤原浆潜污泵",
+      "unit": "PROCESS_PUMPS_UNIT",
+      "role": "secondary",
+      "detailTier": "standard",
+      "layer": "mechanical",
+      "originThree": [0.85, 0.4, -1.35],
+      "boundsThree": { "min": [0.67, 0.0, -1.56], "max": [1.03, 0.8, -1.17] },
+      "meshes": {
+        "assembled": ["PUMP_4_SLURRY"],
+        "halfCut": ["PUMP_4_SLURRY"],
+        "fullCut": ["PUMP_4_SLURRY"],
+        "exploded": ["PUMP_4_SLURRY"],
+        "all": ["PUMP_4_SLURRY"]
+      },
+      "explodeOffset": [0.15, 0.0, -0.65],
+      "nodeExplodeOffsets": {
+        "PUMP_4_SLURRY": [0.15, 0.0, -0.65]
+      },
+      "nodeBoundsThree": {
+        "PUMP_4_SLURRY": { "min": [0.67, 0.0, -1.56], "max": [1.03, 0.8, -1.17] }
+      },
+      "movables": [],
+      "cameraPreset": "drum-core",
+      "summary": "从 3-A 抽取待滤原浆，经 4-1 调流截止阀与 c-1 自动阀送入转鼓储液槽。",
+      "engineeringDetail": "阶段 3 核心进料动力源，与 4-1 节流阀组成液位平衡调控回路，使原浆进料速率与转鼓抽滤通量动态持平。",
+      "barrierIds": ["B-03"]
+    },
+    {
+      "id": "part-pump-5",
+      "name": "5# 低 NPSH 真空滤液泵",
+      "unit": "PROCESS_PUMPS_UNIT",
+      "role": "secondary",
+      "detailTier": "standard",
+      "layer": "mechanical",
+      "originThree": [-2.45, 0.32, 0.55],
+      "boundsThree": { "min": [-2.65, 0.0, 0.36], "max": [-2.25, 0.52, 0.72] },
+      "meshes": {
+        "assembled": ["PUMP_5_FILTRATE"],
+        "halfCut": ["PUMP_5_FILTRATE"],
+        "fullCut": ["PUMP_5_FILTRATE"],
+        "exploded": ["PUMP_5_FILTRATE"],
+        "all": ["PUMP_5_FILTRATE"]
+      },
+      "explodeOffset": [-0.85, 0.0, 0.25],
+      "nodeExplodeOffsets": {
+        "PUMP_5_FILTRATE": [-0.85, 0.0, 0.25]
+      },
+      "nodeBoundsThree": {
+        "PUMP_5_FILTRATE": { "min": [-2.65, 0.0, 0.36], "max": [-2.25, 0.52, 0.72] }
+      },
+      "movables": [],
+      "cameraPreset": "vacuum-sep",
+      "summary": "克服气液分离器内强负压持续抽出清液：预涂期走 e-1 闭路回罐，过滤期走 e-2 送 6-A 成品口。",
+      "engineeringDetail": "针对高真空防汽蚀设计的低必需汽蚀余量特种离心泵，属原纸质图纸文字漏写但在工艺中必须全程联动的关键设备。",
+      "barrierIds": ["B-03", "B-04"]
+    },
+    {
+      "id": "part-pump-3",
+      "name": "3# 残液回流泵",
+      "unit": "PROCESS_PUMPS_UNIT",
+      "role": "secondary",
+      "detailTier": "standard",
+      "layer": "mechanical",
+      "originThree": [1.65, 0.32, 0.45],
+      "boundsThree": { "min": [1.43, 0.0, 0.28], "max": [1.85, 0.52, 0.62] },
+      "meshes": {
+        "assembled": ["PUMP_3_RETURN"],
+        "halfCut": ["PUMP_3_RETURN"],
+        "fullCut": ["PUMP_3_RETURN"],
+        "exploded": ["PUMP_3_RETURN"],
+        "all": ["PUMP_3_RETURN"]
+      },
+      "explodeOffset": [0.35, 0.0, 0.2],
+      "nodeExplodeOffsets": {
+        "PUMP_3_RETURN": [0.35, 0.0, 0.2]
+      },
+      "nodeBoundsThree": {
+        "PUMP_3_RETURN": { "min": [1.43, 0.0, 0.28], "max": [1.85, 0.52, 0.62] }
+      },
+      "movables": [],
+      "cameraPreset": "drum-core",
+      "summary": "一泵两用残液回收泵：阶段 2B 经 a-2 回收硅藻土回助剂罐，阶段 4A 经 a-3 回收原浆至 2-A。",
+      "engineeringDetail": "进口接 a-1 自动阀，出口 a-2 与 a-3 强制 PLC 互斥联锁，严禁同时开启导致原浆与助滤剂串料污染。",
+      "barrierIds": ["B-01", "B-05", "B-06"]
+    },
+    {
+      "id": "part-pump-2",
+      "name": "2# 硅藻土输送泵",
+      "unit": "PROCESS_PUMPS_UNIT",
+      "role": "secondary",
+      "detailTier": "standard",
+      "layer": "mechanical",
+      "originThree": [2.35, 0.32, 0.25],
+      "boundsThree": { "min": [2.15, 0.0, 0.08], "max": [2.57, 0.52, 0.42] },
+      "meshes": {
+        "assembled": ["PUMP_2_DIATOMITE"],
+        "halfCut": ["PUMP_2_DIATOMITE"],
+        "fullCut": ["PUMP_2_DIATOMITE"],
+        "exploded": ["PUMP_2_DIATOMITE"],
+        "all": ["PUMP_2_DIATOMITE"]
+      },
+      "explodeOffset": [0.45, 0.0, 0.15],
+      "nodeExplodeOffsets": {
+        "PUMP_2_DIATOMITE": [0.45, 0.0, 0.15]
+      },
+      "nodeBoundsThree": {
+        "PUMP_2_DIATOMITE": { "min": [2.15, 0.0, 0.08], "max": [2.57, 0.52, 0.42] }
+      },
+      "movables": [],
+      "cameraPreset": "overview",
+      "summary": "阶段 2A 经 2-1 与 d-3 将硅藻土悬浮液送入转鼓储液槽挂层，附带 2-2 防沉降旁通回罐线。",
+      "engineeringDetail": "耐磨浆料泵，预涂达到 50 mm 后立即停泵并锁定关闭 2-1 与 d-3，杜绝后续过滤期原浆倒串。",
+      "barrierIds": ["B-01", "B-05"]
+    },
+    {
+      "id": "part-aux-mix-tank",
+      "name": "助剂搅拌罐（简略辅助）",
+      "unit": "AUXILIARY_MIXING_UNIT",
+      "role": "auxiliary",
+      "detailTier": "simplified",
+      "layer": "auxiliary",
+      "originThree": [3.35, 1.15, -0.35],
+      "boundsThree": { "min": [2.84, 0.0, -0.83], "max": [3.86, 2.3, 0.13] },
+      "meshes": {
+        "assembled": ["AUX_MIX_TANK_SIMPLE"],
+        "halfCut": ["AUX_MIX_TANK_SIMPLE"],
+        "fullCut": ["AUX_MIX_TANK_SIMPLE"],
+        "exploded": ["AUX_MIX_TANK_SIMPLE"],
+        "all": ["AUX_MIX_TANK_SIMPLE"]
+      },
+      "explodeOffset": [0.55, 0.0, 0.0],
+      "nodeExplodeOffsets": {
+        "AUX_MIX_TANK_SIMPLE": [0.55, 0.0, 0.0]
+      },
+      "nodeBoundsThree": {
+        "AUX_MIX_TANK_SIMPLE": { "min": [2.84, 0.0, -0.83], "max": [3.86, 2.3, 0.13] }
+      },
+      "vesselShellYRange": [0.24, 1.89],
+      "movables": [],
+      "cameraPreset": "overview",
+      "summary": "远右侧简略呈现的硅藻土配浆搅拌罐，完成阶段 1 清水混料与阶段 2 闭路循环接液。",
+      "engineeringDetail": "遵照主次分明策略采用简洁哑光不锈钢圆柱体与简化顶置搅拌架（R = 0.48 m），支持图层一键隐藏以聚焦主机核心机械结构。",
+      "barrierIds": ["B-05"]
+    },
+    {
+      "id": "part-pump-1",
+      "name": "1# 清水泵（简略辅助）",
+      "unit": "AUXILIARY_MIXING_UNIT",
+      "role": "auxiliary",
+      "detailTier": "simplified",
+      "layer": "auxiliary",
+      "originThree": [4.15, 0.28, -0.35],
+      "boundsThree": { "min": [3.98, 0.0, -0.5], "max": [4.35, 0.46, -0.2] },
+      "meshes": {
+        "assembled": ["PUMP_1_WATER_SIMPLE"],
+        "halfCut": ["PUMP_1_WATER_SIMPLE"],
+        "fullCut": ["PUMP_1_WATER_SIMPLE"],
+        "exploded": ["PUMP_1_WATER_SIMPLE"],
+        "all": ["PUMP_1_WATER_SIMPLE"]
+      },
+      "explodeOffset": [0.65, 0.0, 0.0],
+      "nodeExplodeOffsets": {
+        "PUMP_1_WATER_SIMPLE": [0.65, 0.0, 0.0]
+      },
+      "nodeBoundsThree": {
+        "PUMP_1_WATER_SIMPLE": { "min": [3.98, 0.0, -0.5], "max": [4.35, 0.46, -0.2] }
+      },
+      "movables": [],
+      "cameraPreset": "overview",
+      "summary": "远右侧简略呈现的供水泵，阶段 1 经 1-1/1-2 向助剂罐注水，清洗期经 1-3 向主机喷淋管供水。",
+      "engineeringDetail": "紧凑公用供水辅助单元，与助剂搅拌罐同属 auxiliary 辅助图层。",
+      "barrierIds": ["B-06"]
+    }
+  ]
+}
