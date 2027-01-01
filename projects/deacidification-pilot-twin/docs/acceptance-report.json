@@ -43,7 +43,7 @@
       "durationMs": 2272,
       "exitCode": 0,
       "status": "PASS",
-      "outputSummary": "JSON report written to D:/ANTYGRITIVE/小玩意/reactor-twin/docs/.vitest-last.json"
+      "outputSummary": "JSON report written to docs/.vitest-last.json"
     }
   ],
   "vitestSummary": {
@@ -155,8 +155,8 @@
       "zeroExternalRequests": true
     },
     "screenshots": [
-      "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\fb3b4d53-fdeb-47b5-81a6-678e5a915a8c\\scratch\\dark-showroom-v2\\02_r201_cutaway120_vortex_v2.png",
-      "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\fb3b4d53-fdeb-47b5-81a6-678e5a915a8c\\scratch\\dark-showroom-v2\\03_r201_explode_v2.png"
+      "<local-verification-artifacts>/dark-showroom-v2/02_r201_cutaway120_vortex_v2.png",
+      "<local-verification-artifacts>/dark-showroom-v2/03_r201_explode_v2.png"
     ],
     "consoleErrors": [],
     "pageErrors": [],
